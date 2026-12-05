@@ -1,13 +1,13 @@
-//! Password-protected encrypted storage for SolQrypt private keys.
+//! Encrypted private-key storage using Argon2id and AES-256-GCM.
 //!
-//! The file format uses Argon2id and AES-256-GCM. Header metadata is
-//! authenticated as additional associated data.
+//! This crate provides authenticated encryption, bounded input parsing,
+//! and password-based key derivation for private-key persistence.
 
 use std::{str, str::FromStr};
 
 use aes_gcm::{
     Aes256Gcm, Nonce,
-    aead::{Aead, Key, KeyInit, Payload},
+    aead::{Aead, KeyInit, Payload},
 };
 use argon2::{Algorithm, Argon2, Params, Version};
 use solqrypt_core::{AlgorithmId, PrivateKey, SecretBytes};
@@ -127,8 +127,9 @@ pub fn seal_private_key<K: PrivateKey>(key: &K, password: &[u8]) -> Result<Vec<u
     header.extend_from_slice(&nonce_bytes);
     header.extend_from_slice(&ciphertext_len_u32.to_be_bytes());
 
-    let aes_key = Key::<Aes256Gcm>::from(*derived_key);
-    let cipher = Aes256Gcm::new(&aes_key);
+    let cipher =
+        Aes256Gcm::new_from_slice(&*derived_key).map_err(|_| KeystoreError::InvalidFormat)?;
+
     let nonce = Nonce::from(nonce_bytes);
 
     let ciphertext = cipher
@@ -180,8 +181,8 @@ pub fn open_private_key<K: PrivateKey>(
     let parsed = parse_keystore(encrypted)?;
     let derived_key = derive_key(password, parsed.salt)?;
 
-    let aes_key = Key::<Aes256Gcm>::from(*derived_key);
-    let cipher = Aes256Gcm::new(&aes_key);
+    let cipher =
+        Aes256Gcm::new_from_slice(&*derived_key).map_err(|_| KeystoreError::InvalidFormat)?;
 
     let nonce_bytes: [u8; NONCE_LEN] = parsed
         .nonce
@@ -190,7 +191,7 @@ pub fn open_private_key<K: PrivateKey>(
 
     let nonce = Nonce::from(nonce_bytes);
 
-    let plaintext = Zeroizing::new(
+    let mut plaintext = Zeroizing::new(
         cipher
             .decrypt(
                 &nonce,
@@ -206,7 +207,7 @@ pub fn open_private_key<K: PrivateKey>(
         return Err(KeystoreError::InvalidPrivateKey);
     }
 
-    let secret = SecretBytes::new(plaintext.to_vec());
+    let secret = SecretBytes::new(core::mem::take(&mut *plaintext));
 
     K::import(parsed.algorithm, &secret).map_err(|_| KeystoreError::InvalidPrivateKey)
 }
