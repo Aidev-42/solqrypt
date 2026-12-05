@@ -365,6 +365,7 @@ dependencies = [
  "aes-gcm",
  "argon2",
  "getrandom",
+ "solqrypt-backend-fips204",
  "solqrypt-core",
  "thiserror",
  "zeroize",

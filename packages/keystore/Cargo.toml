@@ -16,5 +16,8 @@ getrandom.workspace = true
 zeroize.workspace = true
 thiserror.workspace = true
 
+[dev-dependencies]
+solqrypt-backend-fips204 = { path = "../backend-fips204" }
+
 [lints]
 workspace = true

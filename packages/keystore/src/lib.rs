@@ -3,7 +3,7 @@
 //! The file format uses Argon2id and AES-256-GCM. Header metadata is
 //! authenticated as additional associated data.
 
-use std::str;
+use std::{str, str::FromStr};
 
 use aes_gcm::{
     Aes256Gcm, Nonce,
@@ -11,9 +11,8 @@ use aes_gcm::{
 };
 use argon2::{Algorithm, Argon2, Params, Version};
 use solqrypt_core::{AlgorithmId, PrivateKey, SecretBytes};
-use std::str::FromStr;
 use thiserror::Error;
-use zeroize::{Zeroize, Zeroizing};
+use zeroize::Zeroizing;
 
 const MAGIC: &[u8; 8] = b"SQKSTORE";
 const FORMAT_VERSION: u16 = 1;
@@ -95,6 +94,9 @@ pub fn seal_private_key<K: PrivateKey>(key: &K, password: &[u8]) -> Result<Vec<u
         return Err(KeystoreError::UnsupportedAlgorithm);
     }
 
+    let algorithm_len =
+        u8::try_from(algorithm_bytes.len()).map_err(|_| KeystoreError::UnsupportedAlgorithm)?;
+
     let mut salt = [0_u8; SALT_LEN];
     let mut nonce_bytes = [0_u8; NONCE_LEN];
 
@@ -102,7 +104,7 @@ pub fn seal_private_key<K: PrivateKey>(key: &K, password: &[u8]) -> Result<Vec<u
 
     getrandom::getrandom(&mut nonce_bytes).map_err(|_| KeystoreError::RandomnessUnavailable)?;
 
-    let mut derived_key = derive_key(password, &salt)?;
+    let derived_key = derive_key(password, &salt)?;
 
     let ciphertext_len = plaintext
         .len()
@@ -119,7 +121,7 @@ pub fn seal_private_key<K: PrivateKey>(key: &K, password: &[u8]) -> Result<Vec<u
     header.extend_from_slice(&FORMAT_VERSION.to_be_bytes());
     header.push(KDF_ARGON2ID);
     header.push(CIPHER_AES256_GCM);
-    header.push(algorithm_bytes.len() as u8);
+    header.push(algorithm_len);
     header.extend_from_slice(algorithm_bytes);
     header.extend_from_slice(&salt);
     header.extend_from_slice(&nonce_bytes);
@@ -138,8 +140,6 @@ pub fn seal_private_key<K: PrivateKey>(key: &K, password: &[u8]) -> Result<Vec<u
             },
         )
         .map_err(|_| KeystoreError::AuthenticationFailed)?;
-
-    derived_key.zeroize();
 
     if ciphertext.len() != ciphertext_len {
         return Err(KeystoreError::InvalidFormat);
@@ -178,10 +178,11 @@ pub fn open_private_key<K: PrivateKey>(
     validate_password(password)?;
 
     let parsed = parse_keystore(encrypted)?;
-    let mut derived_key = derive_key(password, parsed.salt)?;
+    let derived_key = derive_key(password, parsed.salt)?;
 
     let aes_key = Key::<Aes256Gcm>::from(*derived_key);
     let cipher = Aes256Gcm::new(&aes_key);
+
     let nonce_bytes: [u8; NONCE_LEN] = parsed
         .nonce
         .try_into()
@@ -189,23 +190,23 @@ pub fn open_private_key<K: PrivateKey>(
 
     let nonce = Nonce::from(nonce_bytes);
 
-    let plaintext = cipher
-        .decrypt(
-            &nonce,
-            Payload {
-                msg: parsed.ciphertext,
-                aad: parsed.header,
-            },
-        )
-        .map_err(|_| KeystoreError::AuthenticationFailed)?;
-
-    derived_key.zeroize();
+    let plaintext = Zeroizing::new(
+        cipher
+            .decrypt(
+                &nonce,
+                Payload {
+                    msg: parsed.ciphertext,
+                    aad: parsed.header,
+                },
+            )
+            .map_err(|_| KeystoreError::AuthenticationFailed)?,
+    );
 
     if plaintext.is_empty() || plaintext.len() > MAX_PLAINTEXT_LEN {
         return Err(KeystoreError::InvalidPrivateKey);
     }
 
-    let secret = SecretBytes::new(plaintext);
+    let secret = SecretBytes::new(plaintext.to_vec());
 
     K::import(parsed.algorithm, &secret).map_err(|_| KeystoreError::InvalidPrivateKey)
 }
@@ -313,8 +314,7 @@ fn parse_keystore(encrypted: &[u8]) -> Result<ParsedKeystore<'_>, KeystoreError>
     let ciphertext_len = usize::try_from(u32::from_be_bytes(ciphertext_len_bytes))
         .map_err(|_| KeystoreError::InvalidFormat)?;
 
-    if ciphertext_len < TAG_LEN
-        || ciphertext_len > MAX_PLAINTEXT_LEN + TAG_LEN
+    if !(TAG_LEN..=MAX_PLAINTEXT_LEN + TAG_LEN).contains(&ciphertext_len)
         || ciphertext_len != encrypted.len().saturating_sub(offset)
     {
         return Err(KeystoreError::InvalidFormat);
@@ -352,6 +352,12 @@ mod tests {
     }
 
     impl zeroize::ZeroizeOnDrop for TestPrivateKey {}
+
+    impl Drop for TestPrivateKey {
+        fn drop(&mut self) {
+            self.zeroize();
+        }
+    }
 
     impl PrivateKey for TestPrivateKey {
         fn algorithm(&self) -> AlgorithmId {
