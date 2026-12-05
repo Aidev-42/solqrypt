@@ -1,0 +1,19 @@
+
+[package]
+name = "solqrypt-backend-fips203"
+description = "FIPS 203 ML-KEM-768 cryptographic backend for SolQrypt."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish = false
+
+[dependencies]
+solqrypt-core.workspace = true
+ml-kem.workspace = true
+zeroize.workspace = true
+getrandom = { version = "0.4", features = ["sys_rng"] }
+
+[lints]
+workspace = true
