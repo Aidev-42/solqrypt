@@ -496,6 +496,8 @@ dependencies = [
 name = "solqrypt-cli"
 version = "0.1.0"
 dependencies = [
+ "solqrypt-backend-fips203",
+ "solqrypt-backend-fips204",
  "solqrypt-core",
 ]
 
