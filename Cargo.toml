@@ -19,7 +19,7 @@ fips204 = { version = "0.5.0", default-features = false, features = ["default-rn
 ml-kem = { version = "0.3.4", default-features = false, features = ["alloc", "getrandom", "zeroize"] }
 argon2 = { version = "0.6.0", default-features = false, features = ["alloc", "zeroize"] }
 aes-gcm = { version = "0.11.1", default-features = false, features = ["aes", "alloc", "zeroize"] }
-getrandom = "=0.2.17"
+getrandom = "=0.4.3"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
