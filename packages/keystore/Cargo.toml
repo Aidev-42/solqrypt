@@ -18,6 +18,7 @@ thiserror.workspace = true
 
 [dev-dependencies]
 solqrypt-backend-fips204 = { path = "../backend-fips204" }
+solqrypt-backend-fips203 = { path = "../backend-fips203" }
 
 [lints]
 workspace = true
