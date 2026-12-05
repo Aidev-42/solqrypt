@@ -1,0 +1,45 @@
+name: Rust
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+  RUSTDOCFLAGS: -D warnings
+
+jobs:
+  checks:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: format
+            command: cargo fmt --all -- --check
+          - name: compile
+            command: cargo check --workspace --all-targets --locked
+          - name: test
+            command: cargo test --workspace --locked
+          - name: clippy
+            command: cargo clippy --workspace --all-targets --locked -- -D warnings
+          - name: docs
+            command: cargo doc --workspace --no-deps --locked
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned toolchain
+        run: rustup toolchain install
+      - run: ${{ matrix.command }}

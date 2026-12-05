@@ -1,0 +1,77 @@
+# Architecture
+
+Status: Milestone 1. This document describes boundaries; no cryptography exists.
+
+## Goals
+
+- One place that defines what an algorithm, key and signature are.
+- Cryptography supplied by replaceable backends built on established libraries.
+- Rust as the source of truth, TypeScript as the developer-facing SDK.
+- Honest surface: anything not implemented is absent, not simulated.
+
+## Components
+
+| Component         | Depends on             | Responsibility                    |
+| ----------------- | ---------------------- | --------------------------------- |
+| `solqrypt-core`   | `thiserror`, `zeroize` | Identifiers, interfaces, errors   |
+| `solqrypt-solana` | core                   | Solana limits; later, integration |
+| `solqrypt-cli`    | core                   | Command-line interface            |
+| `@solqrypt/sdk`   | none at runtime        | TypeScript types and validation   |
+
+Dependencies point towards the core. The core knows nothing about Solana.
+
+## Core module boundaries
+
+| Concern                  | Rust                 | TypeScript                   |
+| ------------------------ | -------------------- | ---------------------------- |
+| Algorithm identification | `algorithm`          | `algorithms.ts`              |
+| Keys                     | `keys`, `secret`     | `keys.ts`                    |
+| Signatures               | `signature`          | `signature.ts`, `context.ts` |
+| Key encapsulation        | `kem`                | `kem.ts`                     |
+| Serialization            | `serialization`      | `serialization.ts`           |
+| Errors                   | `error`              | `errors.ts`                  |
+| Backend seam             | implement the traits | `backend.ts`                 |
+
+`solqrypt-core` is declared `no_std` (with `alloc`) to keep future constrained
+targets possible. This has not been verified by cross-compiling, and does not
+imply that it, or any backend, can run on Solana.
+
+## Interface design
+
+- **Signatures and KEMs are different types.** ML-KEM cannot be used as a signer.
+- **Verification returns a result**, never a boolean.
+- **Context strings** (up to 255 bytes) are part of the signature interface, as
+  in FIPS 204 and 205. Pre-hash variants (HashML-DSA, HashSLH-DSA) are not modelled.
+- **Private keys** are not `Clone` or `Debug` by contract, must wipe on drop,
+  and export only into `SecretBytes`.
+- **Serialization** covers raw fixed-length FIPS encodings. A tagged container
+  format, and PKCS#8 / X.509 encodings, are deferred.
+- **Errors** carry public metadata only.
+
+## Parameter sizes (bytes)
+
+| Algorithm               | Public key | Private key | Signature | Ciphertext | Shared secret |
+| ----------------------- | ---------- | ----------- | --------- | ---------- | ------------- |
+| ML-DSA-65               | 1952       | 4032        | 3309      |            |               |
+| SLH-DSA-SHA2/SHAKE-128s | 32         | 64          | 7856      |            |               |
+| ML-KEM-768              | 1184       | 2400        |           | 1088       | 32            |
+
+Cross-checked on 2026-12-04 against the constants of the `fips203`, `fips204`
+and `fips205` crates (used for the check only; they are not dependencies).
+
+## Testing
+
+- Unit tests next to the code.
+- Integration tests in each crate's `tests/` directory and in `sdk/typescript/test/`.
+- `tests/fixtures/algorithms.tsv` keeps the Rust and TypeScript registries equal.
+- The traits have no implementation, so their ergonomics are **unvalidated**.
+  Expect adjustments when the first backend is written. No mock cryptography is
+  used to exercise them.
+
+## Open decisions
+
+- Library for ML-DSA, and whether to support ML-DSA-44 next to ML-DSA-65.
+- Final SLH-DSA and ML-KEM parameter sets.
+- Seeded key generation for known-answer tests.
+- Hedged or deterministic signing.
+- Binding technology (WebAssembly or native addon).

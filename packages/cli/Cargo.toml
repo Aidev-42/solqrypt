@@ -1,0 +1,19 @@
+[package]
+name = "solqrypt-cli"
+description = "SolQrypt command-line interface."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "solqrypt"
+path = "src/main.rs"
+
+[dependencies]
+solqrypt-core.workspace = true
+
+[lints]
+workspace = true

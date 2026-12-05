@@ -1,0 +1,255 @@
+//! Algorithm identification.
+//!
+//! Signature and key-encapsulation algorithms are separate types, so a KEM can
+//! never be passed where a signature algorithm is required. Listing an
+//! algorithm here does **not** mean it is implemented.
+
+use core::fmt;
+use core::str::FromStr;
+
+use crate::error::Error;
+
+/// The NIST standard that defines an algorithm.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+pub enum Standard {
+    /// FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism.
+    Fips203,
+    /// FIPS 204: Module-Lattice-Based Digital Signature Algorithm.
+    Fips204,
+    /// FIPS 205: Stateless Hash-Based Digital Signature Algorithm.
+    Fips205,
+}
+
+/// Encoded sizes, in bytes, of the objects of a signature algorithm.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct SignatureSizes {
+    /// Public key length.
+    pub public_key: usize,
+    /// Private key length.
+    pub private_key: usize,
+    /// Signature length.
+    pub signature: usize,
+}
+
+/// Encoded sizes, in bytes, of the objects of a key-encapsulation mechanism.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct KemSizes {
+    /// Encapsulation (public) key length.
+    pub public_key: usize,
+    /// Decapsulation (private) key length.
+    pub private_key: usize,
+    /// Ciphertext length.
+    pub ciphertext: usize,
+    /// Shared secret length.
+    pub shared_secret: usize,
+}
+
+/// Identifiers of digital signature parameter sets.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+pub enum SignatureAlgorithm {
+    /// ML-DSA-65 (FIPS 204).
+    MlDsa65,
+    /// SLH-DSA-SHA2-128s (FIPS 205).
+    SlhDsaSha2_128s,
+    /// SLH-DSA-SHAKE-128s (FIPS 205).
+    SlhDsaShake128s,
+}
+
+impl SignatureAlgorithm {
+    /// Every signature algorithm known to this version.
+    pub const ALL: &'static [Self] = &[Self::MlDsa65, Self::SlhDsaSha2_128s, Self::SlhDsaShake128s];
+
+    /// Canonical name, as written in the defining standard.
+    #[must_use]
+    pub const fn name(self) -> &'static str {
+        match self {
+            Self::MlDsa65 => "ML-DSA-65",
+            Self::SlhDsaSha2_128s => "SLH-DSA-SHA2-128s",
+            Self::SlhDsaShake128s => "SLH-DSA-SHAKE-128s",
+        }
+    }
+
+    /// Defining standard.
+    #[must_use]
+    pub const fn standard(self) -> Standard {
+        match self {
+            Self::MlDsa65 => Standard::Fips204,
+            Self::SlhDsaSha2_128s | Self::SlhDsaShake128s => Standard::Fips205,
+        }
+    }
+
+    /// Encoded object sizes defined by the standard.
+    #[must_use]
+    pub const fn sizes(self) -> SignatureSizes {
+        match self {
+            Self::MlDsa65 => SignatureSizes {
+                public_key: 1952,
+                private_key: 4032,
+                signature: 3309,
+            },
+            Self::SlhDsaSha2_128s | Self::SlhDsaShake128s => SignatureSizes {
+                public_key: 32,
+                private_key: 64,
+                signature: 7856,
+            },
+        }
+    }
+}
+
+/// Identifiers of key-encapsulation parameter sets.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[non_exhaustive]
+pub enum KemAlgorithm {
+    /// ML-KEM-768 (FIPS 203).
+    MlKem768,
+}
+
+impl KemAlgorithm {
+    /// Every key-encapsulation algorithm known to this version.
+    pub const ALL: &'static [Self] = &[Self::MlKem768];
+
+    /// Canonical name, as written in the defining standard.
+    #[must_use]
+    pub const fn name(self) -> &'static str {
+        match self {
+            Self::MlKem768 => "ML-KEM-768",
+        }
+    }
+
+    /// Defining standard.
+    #[must_use]
+    pub const fn standard(self) -> Standard {
+        match self {
+            Self::MlKem768 => Standard::Fips203,
+        }
+    }
+
+    /// Encoded object sizes defined by the standard.
+    #[must_use]
+    pub const fn sizes(self) -> KemSizes {
+        match self {
+            Self::MlKem768 => KemSizes {
+                public_key: 1184,
+                private_key: 2400,
+                ciphertext: 1088,
+                shared_secret: 32,
+            },
+        }
+    }
+}
+
+/// Any algorithm identifier.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum AlgorithmId {
+    /// A digital signature algorithm.
+    Signature(SignatureAlgorithm),
+    /// A key-encapsulation mechanism.
+    Kem(KemAlgorithm),
+}
+
+impl AlgorithmId {
+    /// Iterates over every known algorithm, signatures first.
+    pub fn all() -> impl Iterator<Item = Self> {
+        let signatures = SignatureAlgorithm::ALL.iter().copied().map(Self::Signature);
+        let kems = KemAlgorithm::ALL.iter().copied().map(Self::Kem);
+        signatures.chain(kems)
+    }
+
+    /// Canonical name, as written in the defining standard.
+    #[must_use]
+    pub const fn name(self) -> &'static str {
+        match self {
+            Self::Signature(algorithm) => algorithm.name(),
+            Self::Kem(algorithm) => algorithm.name(),
+        }
+    }
+
+    /// Defining standard.
+    #[must_use]
+    pub const fn standard(self) -> Standard {
+        match self {
+            Self::Signature(algorithm) => algorithm.standard(),
+            Self::Kem(algorithm) => algorithm.standard(),
+        }
+    }
+}
+
+impl From<SignatureAlgorithm> for AlgorithmId {
+    fn from(algorithm: SignatureAlgorithm) -> Self {
+        Self::Signature(algorithm)
+    }
+}
+
+impl From<KemAlgorithm> for AlgorithmId {
+    fn from(algorithm: KemAlgorithm) -> Self {
+        Self::Kem(algorithm)
+    }
+}
+
+/// Parsing is exact and case-sensitive: there are no aliases.
+impl FromStr for AlgorithmId {
+    type Err = Error;
+
+    fn from_str(name: &str) -> Result<Self, Self::Err> {
+        Self::all()
+            .find(|algorithm| algorithm.name() == name)
+            .ok_or(Error::UnknownAlgorithm)
+    }
+}
+
+impl fmt::Display for SignatureAlgorithm {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.name())
+    }
+}
+
+impl fmt::Display for KemAlgorithm {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.name())
+    }
+}
+
+impl fmt::Display for AlgorithmId {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.name())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn names_are_unique_and_round_trip() {
+        for algorithm in AlgorithmId::all() {
+            assert_eq!(algorithm.name().parse::<AlgorithmId>(), Ok(algorithm));
+            let matches = AlgorithmId::all()
+                .filter(|other| other.name() == algorithm.name())
+                .count();
+            assert_eq!(matches, 1);
+        }
+    }
+
+    #[test]
+    fn parsing_rejects_unknown_and_inexact_names() {
+        for name in ["", "ml-dsa-65", "ML-DSA-65 ", "Ed25519", "ML-DSA"] {
+            assert_eq!(name.parse::<AlgorithmId>(), Err(Error::UnknownAlgorithm));
+        }
+    }
+
+    #[test]
+    fn standards_match_algorithm_families() {
+        assert_eq!(SignatureAlgorithm::MlDsa65.standard(), Standard::Fips204);
+        assert_eq!(
+            SignatureAlgorithm::SlhDsaSha2_128s.standard(),
+            Standard::Fips205
+        );
+        assert_eq!(
+            SignatureAlgorithm::SlhDsaShake128s.standard(),
+            Standard::Fips205
+        );
+        assert_eq!(KemAlgorithm::MlKem768.standard(), Standard::Fips203);
+    }
+}

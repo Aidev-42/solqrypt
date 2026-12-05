@@ -1,0 +1,45 @@
+[workspace]
+resolver = "3"
+members = ["packages/core", "packages/solana", "packages/cli", "packages/backend-fips204", "packages/keystore"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+authors = ["SolQrypt Contributors"]
+publish = false
+
+[workspace.dependencies]
+solqrypt-core = { path = "packages/core", version = "0.1.0" }
+solqrypt-solana = { path = "packages/solana", version = "0.1.0" }
+thiserror = { version = "2.0.21", default-features = false }
+zeroize = { version = "1.9.0", default-features = false, features = ["alloc"] }
+fips204 = { version = "0.5.0", default-features = false, features = ["default-rng", "ml-dsa-65"] }
+argon2 = { version = "0.6.0", default-features = false, features = ["alloc", "zeroize"] }
+aes-gcm = { version = "0.11.1", default-features = false, features = ["aes", "alloc", "zeroize"] }
+getrandom = "=0.2.17"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+unused_qualifications = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+print_stdout = "warn"
+
+[profile.release]
+overflow-checks = true
+lto = "thin"
+codegen-units = 1

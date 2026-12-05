@@ -1,0 +1,20 @@
+﻿[package]
+name = "solqrypt-keystore"
+description = "Password-protected encrypted storage for SolQrypt cryptographic keys."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+solqrypt-core.workspace = true
+argon2.workspace = true
+aes-gcm.workspace = true
+getrandom.workspace = true
+zeroize.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

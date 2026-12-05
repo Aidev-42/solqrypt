@@ -1,0 +1,15 @@
+[package]
+name = "solqrypt-solana"
+description = "Solana runtime limits relevant to post-quantum objects. No on-chain or wallet functionality."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+solqrypt-core.workspace = true
+
+[lints]
+workspace = true
