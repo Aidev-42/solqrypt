@@ -212,6 +212,22 @@ pub fn open_private_key<K: PrivateKey>(
     K::import(parsed.algorithm, &secret).map_err(|_| KeystoreError::InvalidPrivateKey)
 }
 
+/// Reads the algorithm declared by a keystore without decrypting it.
+///
+/// This validates the structure of the file (magic, version, identifiers and
+/// lengths) but **does not authenticate it**: no password is involved, so the
+/// returned value must be treated as a routing hint only. The same header is
+/// authenticated as associated data when the file is opened with
+/// [`open_private_key`], which fails if the header was altered.
+///
+/// # Errors
+///
+/// Returns an error if the file is malformed, uses an unsupported version, or
+/// declares an unknown algorithm.
+pub fn peek_algorithm(encrypted: &[u8]) -> Result<AlgorithmId, KeystoreError> {
+    Ok(parse_keystore(encrypted)?.algorithm)
+}
+
 fn validate_password(password: &[u8]) -> Result<(), KeystoreError> {
     if password.is_empty() || password.len() > MAX_PASSWORD_LEN {
         return Err(KeystoreError::InvalidPassword);
@@ -436,5 +452,49 @@ mod tests {
         let result = open_private_key::<TestPrivateKey>(&encrypted, b"test password");
 
         assert!(matches!(result, Err(KeystoreError::InvalidFormat)));
+    }
+
+    #[test]
+    fn peeks_the_declared_algorithm_without_a_password() {
+        let original = TestPrivateKey(vec![1_u8; 128]);
+        let encrypted =
+            seal_private_key(&original, b"test password").expect("encryption should succeed");
+
+        assert_eq!(
+            peek_algorithm(&encrypted),
+            Ok(AlgorithmId::Signature(SignatureAlgorithm::MlDsa65))
+        );
+    }
+
+    #[test]
+    fn peek_rejects_malformed_input() {
+        assert_eq!(peek_algorithm(&[]), Err(KeystoreError::InvalidFormat));
+        assert_eq!(
+            peek_algorithm(b"NOTAKEYSTORE-----"),
+            Err(KeystoreError::InvalidFormat)
+        );
+
+        let original = TestPrivateKey(vec![1_u8; 128]);
+        let mut encrypted =
+            seal_private_key(&original, b"test password").expect("encryption should succeed");
+        encrypted.pop();
+
+        assert_eq!(
+            peek_algorithm(&encrypted),
+            Err(KeystoreError::InvalidFormat)
+        );
+    }
+
+    #[test]
+    fn peek_reports_unsupported_versions() {
+        let original = TestPrivateKey(vec![1_u8; 128]);
+        let mut encrypted =
+            seal_private_key(&original, b"test password").expect("encryption should succeed");
+        encrypted[9] = 2;
+
+        assert_eq!(
+            peek_algorithm(&encrypted),
+            Err(KeystoreError::UnsupportedVersion)
+        );
     }
 }

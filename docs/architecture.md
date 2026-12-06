@@ -1,6 +1,7 @@
 # Architecture
 
-Status: Milestone 1. This document describes boundaries; no cryptography exists.
+Status: Milestone 2 (under review). This document describes boundaries. The
+runtime layers added in Milestone 2 are described in [runtimes.md](runtimes.md).
 
 ## Goals
 
@@ -54,7 +55,12 @@ imply that it, or any backend, can run on Solana.
 | ----------------------- | ---------- | ----------- | --------- | ---------- | ------------- |
 | ML-DSA-65               | 1952       | 4032        | 3309      |            |               |
 | SLH-DSA-SHA2/SHAKE-128s | 32         | 64          | 7856      |            |               |
-| ML-KEM-768              | 1184       | 2400        |           | 1088       | 32            |
+| ML-KEM-768              | 1184       | 64 (seed)   |           | 1088       | 32            |
+
+The ML-KEM-768 private key is the 64-byte seed (`d || z`, FIPS 203). The 2400-byte
+expanded decapsulation key is listed in the registry as `expandedPrivateKey` for
+information only: it is never imported or exported by SolQrypt. See
+[runtimes.md](runtimes.md#ml-kem-768-private-key-formats).
 
 Cross-checked on 2026-12-04 against the constants of the `fips203`, `fips204`
 and `fips205` crates (used for the check only; they are not dependencies).

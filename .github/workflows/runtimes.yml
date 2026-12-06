@@ -1,0 +1,57 @@
+# Milestone 2 runtime checks. CI status is pending until this workflow runs.
+name: Runtimes
+
+on:
+  push:
+    branches: [main, milestone-2]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  node-and-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install the pinned toolchain and the WebAssembly target
+        run: |
+          rustup toolchain install
+          rustup target add wasm32-unknown-unknown
+      - name: Install the wasm-bindgen CLI matching the pinned library
+        run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
+      - run: bash scripts/check-unsafe.sh
+      - run: bash scripts/check-lint-parity.sh
+      - run: npm ci
+      - run: npm run build:node
+      - run: npm run build:wasm
+      - run: npm run test
+      - name: Install Chrome for Testing
+        uses: browser-actions/setup-chrome@48ad923757ca74d66703209fe939badbdf80f2f4 # v2.2.0
+        id: setup-chrome
+        with:
+          chrome-version: stable
+          install-dependencies: true
+      - name: Verify Chrome installation
+        env:
+          CHROME: ${{ steps.setup-chrome.outputs.chrome-path }}
+        run: |
+          "$CHROME" --version
+      - name: Browser tests
+        env:
+          CHROME: ${{ steps.setup-chrome.outputs.chrome-path }}
+        run: npm run test:browser

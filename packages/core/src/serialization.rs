@@ -18,8 +18,16 @@ use crate::error::{Error, Result};
 pub enum ObjectKind {
     /// Public key, or ML-KEM encapsulation key.
     PublicKey,
-    /// Private key, or ML-KEM decapsulation key.
+    /// Canonical private key as exported, imported and stored by `SolQrypt`.
+    ///
+    /// For ML-KEM this is the 64-byte seed `d || z`, not the expanded
+    /// decapsulation key.
     PrivateKey,
+    /// Expanded ML-KEM decapsulation key (`dk`) as defined by FIPS 203.
+    ///
+    /// Informational: it has a defined length so that it can be recognised and
+    /// rejected with a precise error, but it is never imported or exported.
+    ExpandedPrivateKey,
     /// Digital signature.
     Signature,
     /// KEM ciphertext.
@@ -33,6 +41,7 @@ impl fmt::Display for ObjectKind {
         f.write_str(match self {
             Self::PublicKey => "public key",
             Self::PrivateKey => "private key",
+            Self::ExpandedPrivateKey => "expanded private key",
             Self::Signature => "signature",
             Self::Ciphertext => "ciphertext",
             Self::SharedSecret => "shared secret",
@@ -71,7 +80,9 @@ pub const fn expected_len(algorithm: AlgorithmId, object: ObjectKind) -> Option<
                 ObjectKind::PublicKey => Some(sizes.public_key),
                 ObjectKind::PrivateKey => Some(sizes.private_key),
                 ObjectKind::Signature => Some(sizes.signature),
-                ObjectKind::Ciphertext | ObjectKind::SharedSecret => None,
+                ObjectKind::Ciphertext
+                | ObjectKind::SharedSecret
+                | ObjectKind::ExpandedPrivateKey => None,
             }
         }
         AlgorithmId::Kem(algorithm) => {
@@ -79,6 +90,7 @@ pub const fn expected_len(algorithm: AlgorithmId, object: ObjectKind) -> Option<
             match object {
                 ObjectKind::PublicKey => Some(sizes.public_key),
                 ObjectKind::PrivateKey => Some(sizes.private_key),
+                ObjectKind::ExpandedPrivateKey => Some(sizes.expanded_private_key),
                 ObjectKind::Ciphertext => Some(sizes.ciphertext),
                 ObjectKind::SharedSecret => Some(sizes.shared_secret),
                 ObjectKind::Signature => None,
@@ -131,6 +143,39 @@ mod tests {
                 })
             );
         }
+    }
+
+    #[test]
+    fn ml_kem_private_key_is_the_seed_and_the_expanded_form_is_separate() {
+        let kem = AlgorithmId::from(KemAlgorithm::MlKem768);
+        assert_eq!(expected_len(kem, ObjectKind::PrivateKey), Some(64));
+        assert_eq!(
+            expected_len(kem, ObjectKind::ExpandedPrivateKey),
+            Some(2400)
+        );
+        assert_eq!(KemAlgorithm::MlKem768.sizes().private_key, 64);
+        assert_eq!(KemAlgorithm::MlKem768.sizes().expanded_private_key, 2400);
+        // A 2400-byte blob is not an acceptable canonical private key.
+        assert_eq!(
+            validate_len(kem, ObjectKind::PrivateKey, &vec![0; 2400]),
+            Err(Error::InvalidLength {
+                algorithm: kem,
+                object: ObjectKind::PrivateKey,
+                expected: 64,
+                actual: 2400,
+            })
+        );
+        assert!(validate_len(kem, ObjectKind::ExpandedPrivateKey, &vec![0; 2400]).is_ok());
+    }
+
+    #[test]
+    fn signature_algorithms_have_no_expanded_private_key() {
+        let signature = AlgorithmId::from(SignatureAlgorithm::MlDsa65);
+        assert_eq!(
+            expected_len(signature, ObjectKind::ExpandedPrivateKey),
+            None
+        );
+        assert_eq!(expected_len(signature, ObjectKind::PrivateKey), Some(4032));
     }
 
     #[test]

@@ -34,6 +34,7 @@ fn describe(algorithm: AlgorithmId) -> String {
         size(ObjectKind::Signature),
         size(ObjectKind::Ciphertext),
         size(ObjectKind::SharedSecret),
+        size(ObjectKind::ExpandedPrivateKey),
     ]
     .join("\t")
 }

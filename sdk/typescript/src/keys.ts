@@ -6,12 +6,23 @@ export interface PublicKey<A extends AlgorithmName = AlgorithmName> {
 }
 
 /**
- * Opaque handle to a private key. Key bytes are intentionally not part of this
- * interface, so that a future backend can keep them in Rust-owned memory.
+ * Opaque handle to a private key held in memory owned by the Rust core. The key
+ * bytes are not part of this interface and cannot be read through it.
+ *
+ * A handle is tied to the backend that created it; using it with another backend
+ * fails with `FOREIGN_HANDLE`. Persist a key with `Keystore.seal`.
  */
 export interface PrivateKeyHandle<A extends AlgorithmName = AlgorithmName> {
   readonly algorithm: A;
-  /** Releases and wipes the key. The handle is unusable afterwards. */
+  /** Whether {@link PrivateKeyHandle.destroy} has been called. */
+  readonly isDestroyed: boolean;
+  /**
+   * Wipes and releases the key. Calling it again has no effect. Every later
+   * operation with the handle fails with `HANDLE_DESTROYED`.
+   *
+   * JavaScript offers no deterministic cleanup, so call this explicitly: relying
+   * on garbage collection leaves the key in memory for an unbounded time.
+   */
   destroy(): void;
 }
 

@@ -1,5 +1,5 @@
-# name	kind	standard	public_key	private_key	signature	ciphertext	shared_secret
-ML-DSA-65	signature	FIPS 204	1952	4032	3309	-	-
-SLH-DSA-SHA2-128s	signature	FIPS 205	32	64	7856	-	-
-SLH-DSA-SHAKE-128s	signature	FIPS 205	32	64	7856	-	-
-ML-KEM-768	kem	FIPS 203	1184	2400	-	1088	32
+# name	kind	standard	public_key	private_key	signature	ciphertext	shared_secret	expanded_private_key
+ML-DSA-65	signature	FIPS 204	1952	4032	3309	-	-	-
+SLH-DSA-SHA2-128s	signature	FIPS 205	32	64	7856	-	-	-
+SLH-DSA-SHAKE-128s	signature	FIPS 205	32	64	7856	-	-	-
+ML-KEM-768	kem	FIPS 203	1184	64	-	1088	32	2400

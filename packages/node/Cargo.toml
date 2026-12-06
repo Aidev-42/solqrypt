@@ -1,0 +1,64 @@
+[package]
+name = "solqrypt-node"
+description = "Node.js native addon for SolQrypt. A thin adapter over solqrypt-runtime; it contains no cryptographic logic."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+# The cdylib leaves the Node-API symbols unresolved until it is loaded by Node.js, so
+# a Rust test harness cannot link against it. Behaviour is tested from Node.js instead
+# (sdk/typescript/test), against the compiled addon.
+test = false
+doctest = false
+
+[dependencies]
+solqrypt-core.workspace = true
+solqrypt-runtime = { path = "../runtime" }
+zeroize.workspace = true
+napi = { version = "=3.16.3", default-features = false, features = ["napi8"] }
+napi-derive = "=3.7.2"
+
+[build-dependencies]
+napi-build = "=2.7.0"
+
+# LINT EXCEPTION (decision D7, Milestone 2): this is the only crate in the workspace
+# that does not use `[lints] workspace = true`.
+#
+# The workspace sets `unsafe_code = "forbid"`. `forbid` cannot be overridden, and the
+# `#[napi]` procedural macros expand to code that contains `#[allow(unsafe_code)]`
+# (the Node-API boundary is inherently unsafe), which `forbid` rejects with E0453.
+# Measured against napi-derive 3.7.2. wasm-bindgen does not have this problem.
+#
+# Containment:
+#   * `unsafe_code = "deny"`: any `unsafe` written by hand in this crate is still an
+#     error, because only the macro-generated code carries an `allow`.
+#   * This crate has no handwritten `unsafe` and no cryptographic logic; every
+#     operation is a call into `solqrypt-runtime`, which stays under `forbid`.
+#   * `scripts/check-lint-parity.sh` fails if the lints below drift from the
+#     workspace, and `scripts/check-unsafe.sh` fails if `unsafe` appears in the
+#     source of this crate.
+#
+# Everything below is a copy of `[workspace.lints]` with that single change.
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+unused_qualifications = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+print_stdout = "warn"
