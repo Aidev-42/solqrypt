@@ -2,7 +2,7 @@ name: Security
 
 on:
   push:
-    branches: [main, milestone-2]
+    branches: [main, milestone-2, milestone-3-slh-dsa]
   pull_request:
   schedule:
     - cron: '23 5 * * 1'
