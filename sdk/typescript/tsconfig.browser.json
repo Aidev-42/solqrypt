@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "rootDir": ".",
+    "outDir": ".browser-build",
+    "lib": ["ES2023", "DOM"],
+    "sourceMap": false
+  },
+  "include": ["src", "test/conformance", "test-browser"]
+}

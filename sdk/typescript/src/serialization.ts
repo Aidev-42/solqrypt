@@ -1,7 +1,8 @@
 import { ALGORITHMS, type AlgorithmName } from './algorithms.js';
 import { SolQryptError } from './errors.js';
 
-export type ObjectKind = 'publicKey' | 'privateKey' | 'signature' | 'ciphertext' | 'sharedSecret';
+export type ObjectKind =
+  'publicKey' | 'privateKey' | 'expandedPrivateKey' | 'signature' | 'ciphertext' | 'sharedSecret';
 
 /** Encoded length of an object, or `undefined` if the algorithm has no such object. */
 export function expectedLength(algorithm: AlgorithmName, object: ObjectKind): number | undefined {

@@ -9,6 +9,7 @@ const OBJECTS: readonly ObjectKind[] = [
   'signature',
   'ciphertext',
   'sharedSecret',
+  'expandedPrivateKey',
 ];
 
 const fixture = readFileSync(

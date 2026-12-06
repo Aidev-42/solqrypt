@@ -12,6 +12,11 @@ version = 2
 allow = ["MIT", "Apache-2.0", "Unicode-3.0"]
 confidence-threshold = 0.9
 
+# Milestone 2: libloading (ISC, permissive, OSI approved) is pulled in by napi-sys,
+# which only the Node.js addon crate uses. The exception is limited to that crate
+# and must be confirmed by the maintainer.
+exceptions = [{ allow = ["ISC"], crate = "libloading" }]
+
 [licenses.private]
 ignore = false
 

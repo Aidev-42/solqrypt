@@ -1,0 +1,207 @@
+//! Cryptographic operations, dispatched to the backends and the keystore.
+
+use solqrypt_backend_fips203::{
+    MlKem768Backend, MlKem768Ciphertext, MlKem768PrivateKey, MlKem768PublicKey,
+};
+use solqrypt_backend_fips204::{MlDsa65, MlDsa65PrivateKey, MlDsa65PublicKey, MlDsa65Signature};
+use solqrypt_core::serialization::{Decode, Encode};
+use solqrypt_core::{
+    AlgorithmId, Context, KemAlgorithm, KeyEncapsulation, KeyPair, SignatureAlgorithm,
+    SignatureScheme,
+};
+use solqrypt_keystore as keystore;
+
+use crate::error::{ErrorCode, Result, RuntimeError};
+use crate::handle::{KeyMaterial, PrivateKeyHandle, SharedSecretHandle};
+
+pub(crate) fn not_implemented(algorithm: AlgorithmId) -> RuntimeError {
+    RuntimeError::new(
+        ErrorCode::AlgorithmNotImplemented,
+        format!("{algorithm} is not implemented in this build"),
+    )
+}
+
+fn wrong_operation(message: &str) -> RuntimeError {
+    RuntimeError::new(ErrorCode::AlgorithmMismatch, message)
+}
+
+/// Parses a canonical algorithm name such as `ML-DSA-65`.
+///
+/// Parsing is exact and case-sensitive; there are no aliases.
+///
+/// # Errors
+///
+/// [`ErrorCode::UnknownAlgorithm`] if the name is not in the registry.
+pub fn parse_algorithm(name: &str) -> Result<AlgorithmId> {
+    Ok(name.parse::<AlgorithmId>()?)
+}
+
+/// Generates a key pair, returning the encoded public key and a private key handle.
+///
+/// # Errors
+///
+/// [`ErrorCode::AlgorithmNotImplemented`] for algorithms without a backend,
+/// [`ErrorCode::RandomnessUnavailable`] or [`ErrorCode::Backend`] on failure.
+pub fn generate_key_pair(algorithm: AlgorithmId) -> Result<(Vec<u8>, PrivateKeyHandle)> {
+    match algorithm {
+        AlgorithmId::Signature(SignatureAlgorithm::MlDsa65) => {
+            let KeyPair { public, private } = MlDsa65::generate_keypair()?;
+            Ok((
+                public.as_bytes().to_vec(),
+                PrivateKeyHandle::new(algorithm, KeyMaterial::MlDsa65(Box::new(private))),
+            ))
+        }
+        AlgorithmId::Kem(KemAlgorithm::MlKem768) => {
+            let KeyPair { public, private } = MlKem768Backend::generate_keypair()?;
+            Ok((
+                public.as_bytes().to_vec(),
+                PrivateKeyHandle::new(algorithm, KeyMaterial::MlKem768(private)),
+            ))
+        }
+        AlgorithmId::Signature(_) | AlgorithmId::Kem(_) => Err(not_implemented(algorithm)),
+    }
+}
+
+/// Signs `message` under `context` (at most 255 bytes).
+///
+/// # Errors
+///
+/// [`ErrorCode::HandleDestroyed`], [`ErrorCode::AlgorithmMismatch`] if the key
+/// is not a signature key, [`ErrorCode::ContextTooLong`], or a backend failure.
+pub fn sign(key: &PrivateKeyHandle, message: &[u8], context: &[u8]) -> Result<Vec<u8>> {
+    let material = key.material()?;
+    let context = Context::new(context)?;
+
+    match material {
+        KeyMaterial::MlDsa65(private) => {
+            let signature = MlDsa65::sign(private, message, context)?;
+            Ok(signature.as_bytes().to_vec())
+        }
+        KeyMaterial::MlKem768(_) => Err(wrong_operation("signing requires a signature key")),
+    }
+}
+
+/// Verifies a signature. Returns `Ok(())` only if it is valid.
+///
+/// # Errors
+///
+/// [`ErrorCode::VerificationFailed`] for an invalid signature, and encoding,
+/// length, algorithm or context errors for malformed input.
+pub fn verify(
+    algorithm: AlgorithmId,
+    public_key: &[u8],
+    message: &[u8],
+    signature: &[u8],
+    context: &[u8],
+) -> Result<()> {
+    let context = Context::new(context)?;
+
+    match algorithm {
+        AlgorithmId::Signature(SignatureAlgorithm::MlDsa65) => {
+            let public_key = MlDsa65PublicKey::decode(algorithm, public_key)?;
+            let signature = MlDsa65Signature::decode(algorithm, signature)?;
+            Ok(MlDsa65::verify(&public_key, message, context, &signature)?)
+        }
+        AlgorithmId::Kem(_) => Err(wrong_operation(
+            "verification requires a signature algorithm",
+        )),
+        AlgorithmId::Signature(_) => Err(not_implemented(algorithm)),
+    }
+}
+
+/// Encapsulates a fresh shared secret to `public_key`.
+///
+/// # Errors
+///
+/// Encoding, length or algorithm errors for malformed input, or a randomness
+/// or backend failure.
+pub fn encapsulate(
+    algorithm: AlgorithmId,
+    public_key: &[u8],
+) -> Result<(Vec<u8>, SharedSecretHandle)> {
+    match algorithm {
+        AlgorithmId::Kem(KemAlgorithm::MlKem768) => {
+            let public_key = MlKem768PublicKey::decode(algorithm, public_key)?;
+            let (ciphertext, secret) = MlKem768Backend::encapsulate(&public_key)?;
+            Ok((
+                ciphertext.as_bytes().to_vec(),
+                SharedSecretHandle::new(secret),
+            ))
+        }
+        AlgorithmId::Signature(_) => Err(wrong_operation("encapsulation requires a KEM algorithm")),
+        AlgorithmId::Kem(_) => Err(not_implemented(algorithm)),
+    }
+}
+
+/// Recovers the shared secret from `ciphertext`.
+///
+/// ML-KEM uses implicit rejection: a modified ciphertext of the correct length
+/// yields an unrelated secret rather than an error.
+///
+/// # Errors
+///
+/// [`ErrorCode::HandleDestroyed`], [`ErrorCode::AlgorithmMismatch`] if the key
+/// is not a KEM key, or length and encoding errors for the ciphertext.
+pub fn decapsulate(key: &PrivateKeyHandle, ciphertext: &[u8]) -> Result<SharedSecretHandle> {
+    match key.material()? {
+        KeyMaterial::MlKem768(private) => {
+            let ciphertext = MlKem768Ciphertext::decode(key.algorithm(), ciphertext)?;
+            let secret = MlKem768Backend::decapsulate(private, &ciphertext)?;
+            Ok(SharedSecretHandle::new(secret))
+        }
+        KeyMaterial::MlDsa65(_) => Err(wrong_operation("decapsulation requires a KEM key")),
+    }
+}
+
+/// Encrypts a private key into a Keystore v1 file.
+///
+/// # Errors
+///
+/// [`ErrorCode::HandleDestroyed`], [`ErrorCode::InvalidPassword`] and the
+/// other keystore errors.
+pub fn seal_private_key(key: &PrivateKeyHandle, password: &[u8]) -> Result<Vec<u8>> {
+    let sealed = match key.material()? {
+        KeyMaterial::MlDsa65(private) => keystore::seal_private_key(private.as_ref(), password),
+        KeyMaterial::MlKem768(private) => keystore::seal_private_key(private, password),
+    };
+
+    Ok(sealed?)
+}
+
+/// Decrypts a Keystore v1 file into a private key handle.
+///
+/// The algorithm is read from the file header, which is authenticated when the
+/// file is decrypted.
+///
+/// # Errors
+///
+/// [`ErrorCode::KeystoreAuthenticationFailed`] for a wrong password or a
+/// modified file, and the other keystore errors for malformed input.
+pub fn open_private_key(encrypted: &[u8], password: &[u8]) -> Result<PrivateKeyHandle> {
+    let algorithm = keystore::peek_algorithm(encrypted)?;
+
+    let material = match algorithm {
+        AlgorithmId::Signature(SignatureAlgorithm::MlDsa65) => KeyMaterial::MlDsa65(Box::new(
+            keystore::open_private_key::<MlDsa65PrivateKey>(encrypted, password)?,
+        )),
+        AlgorithmId::Kem(KemAlgorithm::MlKem768) => KeyMaterial::MlKem768(
+            keystore::open_private_key::<MlKem768PrivateKey>(encrypted, password)?,
+        ),
+        AlgorithmId::Signature(_) | AlgorithmId::Kem(_) => {
+            return Err(not_implemented(algorithm));
+        }
+    };
+
+    Ok(PrivateKeyHandle::new(algorithm, material))
+}
+
+/// Reads the algorithm declared by a keystore file without decrypting it.
+///
+/// The result is not authenticated; see [`solqrypt_keystore::peek_algorithm`].
+///
+/// # Errors
+///
+/// Keystore format errors.
+pub fn peek_keystore_algorithm(encrypted: &[u8]) -> Result<AlgorithmId> {
+    Ok(keystore::peek_algorithm(encrypted)?)
+}

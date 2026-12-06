@@ -337,4 +337,52 @@ mod tests {
 
         assert!(result.is_err());
     }
+
+    #[test]
+    fn exported_private_key_is_the_seed_declared_by_the_registry()
+    -> core::result::Result<(), Box<dyn std::error::Error>> {
+        use solqrypt_core::serialization::expected_len;
+
+        let keypair = MlKem768Backend::generate_keypair()?;
+        let exported = keypair.private.export()?;
+
+        assert_eq!(
+            expected_len(algorithm(), ObjectKind::PrivateKey),
+            Some(exported.len())
+        );
+        assert_eq!(exported.len(), 64);
+
+        Ok(())
+    }
+
+    #[test]
+    fn private_key_import_rejects_the_expanded_decapsulation_key_form() {
+        use solqrypt_core::serialization::expected_len;
+
+        let expanded_length = expected_len(algorithm(), ObjectKind::ExpandedPrivateKey);
+        assert_eq!(expanded_length, Some(2400));
+
+        let expanded_form = SecretBytes::new(vec![0_u8; 2400]);
+        let result = MlKem768PrivateKey::import(algorithm(), &expanded_form);
+
+        assert!(matches!(
+            result,
+            Err(Error::InvalidLength {
+                expected: 64,
+                actual: 2400,
+                ..
+            })
+        ));
+    }
+
+    #[test]
+    fn private_key_import_rejects_other_algorithms() {
+        let seed = SecretBytes::new(vec![0_u8; 64]);
+        let other = AlgorithmId::Signature(solqrypt_core::SignatureAlgorithm::MlDsa65);
+
+        assert!(matches!(
+            MlKem768PrivateKey::import(other, &seed),
+            Err(Error::AlgorithmMismatch { .. })
+        ));
+    }
 }

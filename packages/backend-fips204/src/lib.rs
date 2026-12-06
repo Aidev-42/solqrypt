@@ -127,6 +127,26 @@ impl Encode for MlDsa65Signature {
     }
 }
 
+impl Decode for MlDsa65Signature {
+    fn decode(algorithm: AlgorithmId, bytes: &[u8]) -> Result<Self> {
+        if algorithm != algorithm_id() {
+            return Err(Error::AlgorithmMismatch {
+                expected: algorithm_id(),
+                actual: algorithm,
+            });
+        }
+
+        validate_len(algorithm, ObjectKind::Signature, bytes)?;
+
+        let mut encoded = [0_u8; SIGNATURE_LEN];
+        encoded.copy_from_slice(bytes);
+
+        // Any byte string of the right length is a well-formed encoding at this
+        // layer. Whether it is a valid signature is decided by `verify`.
+        Ok(Self(encoded))
+    }
+}
+
 /// FIPS 204 ML-DSA-65 signature scheme.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct MlDsa65;
@@ -198,6 +218,52 @@ mod tests {
 
         assert_eq!(
             MlDsa65::verify(&keypair.public, message, context, &signature),
+            Err(Error::VerificationFailed)
+        );
+
+        Ok(())
+    }
+
+    #[test]
+    fn signature_decoding_round_trips_and_verifies() -> Result<()> {
+        let keypair = MlDsa65::generate_keypair()?;
+        let message = b"Signature decoding test";
+        let signature = MlDsa65::sign(&keypair.private, message, Context::EMPTY)?;
+
+        let decoded = MlDsa65Signature::decode(algorithm_id(), signature.as_bytes())?;
+
+        assert_eq!(decoded.as_bytes(), signature.as_bytes());
+        assert_eq!(
+            MlDsa65::verify(&keypair.public, message, Context::EMPTY, &decoded),
+            Ok(())
+        );
+
+        Ok(())
+    }
+
+    #[test]
+    fn signature_decoding_rejects_wrong_length_and_algorithm() {
+        for length in [0, 3308, 3310] {
+            assert!(matches!(
+                MlDsa65Signature::decode(algorithm_id(), &vec![0_u8; length]),
+                Err(Error::InvalidLength { expected: 3309, .. })
+            ));
+        }
+
+        let other = AlgorithmId::Signature(SignatureAlgorithm::SlhDsaSha2_128s);
+        assert!(matches!(
+            MlDsa65Signature::decode(other, &[0_u8; SIGNATURE_LEN]),
+            Err(Error::AlgorithmMismatch { .. })
+        ));
+    }
+
+    #[test]
+    fn arbitrary_signature_bytes_decode_but_fail_verification() -> Result<()> {
+        let keypair = MlDsa65::generate_keypair()?;
+        let forged = MlDsa65Signature::decode(algorithm_id(), &[0_u8; SIGNATURE_LEN])?;
+
+        assert_eq!(
+            MlDsa65::verify(&keypair.public, b"message", Context::EMPTY, &forged),
             Err(Error::VerificationFailed)
         );
 

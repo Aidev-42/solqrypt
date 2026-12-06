@@ -1,6 +1,9 @@
 target/
 node_modules/
 dist/
+sdk/typescript/native/
+sdk/typescript/wasm/
 package-lock.json
 Cargo.lock
 LICENSE
+sdk/typescript/.browser-build/

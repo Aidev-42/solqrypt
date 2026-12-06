@@ -37,8 +37,17 @@ pub struct SignatureSizes {
 pub struct KemSizes {
     /// Encapsulation (public) key length.
     pub public_key: usize,
-    /// Decapsulation (private) key length.
+    /// Canonical private key length: the 64-byte seed `d || z` of FIPS 203
+    /// (Section 3.3, `ML-KEM.KeyGen_internal`). This is the only private key
+    /// form that `SolQrypt` exports, imports and stores.
     pub private_key: usize,
+    /// Length of the expanded decapsulation key defined by FIPS 203 (`dk`).
+    ///
+    /// **Informational only.** `SolQrypt` neither exports nor imports this
+    /// form: the seed is smaller, is sufficient to rebuild the key, and avoids
+    /// accepting an expanded key whose internal consistency cannot be checked
+    /// against a seed.
+    pub expanded_private_key: usize,
     /// Ciphertext length.
     pub ciphertext: usize,
     /// Shared secret length.
@@ -132,7 +141,8 @@ impl KemAlgorithm {
         match self {
             Self::MlKem768 => KemSizes {
                 public_key: 1184,
-                private_key: 2400,
+                private_key: 64,
+                expanded_private_key: 2400,
                 ciphertext: 1088,
                 shared_secret: 32,
             },

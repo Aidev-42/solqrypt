@@ -2,7 +2,7 @@ name: TypeScript
 
 on:
   push:
-    branches: [main]
+    branches: [main, milestone-2]
   pull_request:
 
 permissions:

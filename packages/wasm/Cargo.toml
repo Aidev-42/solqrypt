@@ -1,0 +1,45 @@
+[package]
+name = "solqrypt-wasm"
+description = "WebAssembly module for SolQrypt. A thin adapter over solqrypt-runtime; it contains no cryptographic logic."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+# Browser behaviour is tested by loading the compiled module in a real browser
+# (sdk/typescript/test-browser); a Rust test harness cannot run a cdylib on the host.
+test = false
+doctest = false
+
+[dependencies]
+solqrypt-core.workspace = true
+solqrypt-runtime = { path = "../runtime" }
+zeroize.workspace = true
+# The `wasm-bindgen` CLI used to post-process the module must have exactly this version.
+wasm-bindgen = "=0.2.130"
+js-sys = "=0.3.107"
+
+# Randomness on `wasm32-unknown-unknown`.
+#
+# Neither `getrandom` release used by the cryptographic backends can build for this
+# target without an explicit backend, and the build fails when none is selected, so
+# there is no silent fallback. Both backends read `crypto.getRandomValues()`, the
+# browser (and Node.js) cryptographically secure generator. Nothing else is acceptable:
+# no `Math.random()`, no custom generator.
+#
+#   * getrandom 0.2.17 serves fips204 (through rand_core 0.6) and the keystore.
+#   * getrandom 0.4.3 serves ml-kem and the AEAD crates.
+#
+# The features are enabled only for this target and only in this crate, so native
+# builds and every other crate are unaffected. The renamed dependencies exist only to
+# switch features on; they are not used from Rust code.
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+getrandom_02 = { package = "getrandom", version = "=0.2.17", features = ["js"] }
+getrandom_04 = { package = "getrandom", version = "=0.4.3", features = ["wasm_js"] }
+
+[lints]
+workspace = true

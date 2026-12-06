@@ -1,0 +1,18 @@
+[package]
+name = "solqrypt-runtime"
+description = "Runtime-agnostic cryptographic facade shared by the SolQrypt Node.js and WebAssembly bindings."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+solqrypt-core.workspace = true
+solqrypt-backend-fips204 = { path = "../backend-fips204" }
+solqrypt-backend-fips203 = { path = "../backend-fips203" }
+solqrypt-keystore = { path = "../keystore" }
+
+[lints]
+workspace = true

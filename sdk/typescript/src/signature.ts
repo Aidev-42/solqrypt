@@ -1,7 +1,7 @@
 import type { SignatureAlgorithmName } from './algorithms.js';
 import type { KeyPair, PrivateKeyHandle, PublicKey } from './keys.js';
 
-/** A digital signature scheme. The SDK ships no implementation of it. */
+/** A digital signature scheme, backed by the Rust core. */
 export interface SignatureScheme<A extends SignatureAlgorithmName = SignatureAlgorithmName> {
   readonly algorithm: A;
   generateKeyPair(): Promise<KeyPair<A>>;

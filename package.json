@@ -11,6 +11,9 @@
   },
   "scripts": {
     "build": "npm run build --workspaces",
+    "build:node": "node scripts/build-node-addon.mjs",
+    "build:wasm": "node scripts/build-wasm.mjs",
+    "test:browser": "node scripts/run-browser-tests.mjs",
     "typecheck": "npm run typecheck --workspaces",
     "test": "npm run test --workspaces",
     "lint": "eslint . --max-warnings 0",

@@ -1,3 +1,4 @@
+
 [package]
 name = "solqrypt-cli"
 description = "SolQrypt command-line interface."
@@ -16,6 +17,9 @@ path = "src/main.rs"
 solqrypt-core.workspace = true
 solqrypt-backend-fips204 = { path = "../backend-fips204" }
 solqrypt-backend-fips203 = { path = "../backend-fips203" }
+solqrypt-keystore = { path = "../keystore" }
+zeroize.workspace = true
+rpassword = "7.4"
 
 [lints]
 workspace = true
