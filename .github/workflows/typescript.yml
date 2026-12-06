@@ -28,7 +28,15 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           cache: npm
+      - name: Install the pinned toolchain and WebAssembly target
+        run: |
+          rustup toolchain install
+          rustup target add wasm32-unknown-unknown
+      - name: Install the wasm-bindgen CLI matching the pinned library
+        run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
       - run: npm ci
+      - run: npm run build:node
+      - run: npm run build:wasm
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
