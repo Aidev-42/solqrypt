@@ -10,6 +10,7 @@
 
 import {
   ALGORITHMS,
+  type SignatureAlgorithmName,
   type Backend,
   type PrivateKeyHandle,
   type RuntimeKind,
@@ -48,6 +49,7 @@ export interface ConformanceCase {
 
 const encoder = new TextEncoder();
 const text = (value: string): Uint8Array => encoder.encode(value);
+
 /** Compares names as plain strings, which the type checker cannot fold into a constant. */
 function sameName(actual: string, expected: string): boolean {
   return actual === expected;
@@ -56,8 +58,11 @@ function sameName(actual: string, expected: string): boolean {
 const PASSWORD = text('a conformance test password that is long enough');
 const MESSAGE = text('SolQrypt conformance message');
 
-async function signatureKeys(backend: Backend) {
-  const scheme = await backend.signatureScheme('ML-DSA-65');
+async function signatureKeys<A extends SignatureAlgorithmName = 'ML-DSA-65'>(
+  backend: Backend,
+  algorithm: A = 'ML-DSA-65' as A,
+) {
+  const scheme = await backend.signatureScheme(algorithm);
   return { scheme, pair: await scheme.generateKeyPair() };
 }
 
@@ -87,7 +92,6 @@ export const conformanceCases: readonly ConformanceCase[] = [
         check(entry.known, `${entry.algorithm} is known`);
         const implemented = IMPLEMENTED_ALGORITHMS.includes(entry.algorithm);
         check(entry.implemented === implemented, `${entry.algorithm} implemented flag`);
-        // The artifact must link exactly what this SDK version says is implemented.
         check(entry.available === implemented, `${entry.algorithm} available flag`);
         check(entry.runtimeSupported === implemented, `${entry.algorithm} runtimeSupported flag`);
         check(entry.unsupportedReason === undefined, `${entry.algorithm} has no failure reason`);
@@ -110,18 +114,8 @@ export const conformanceCases: readonly ConformanceCase[] = [
     },
   },
   {
-    name: 'algorithms without a backend are rejected, unknown names too',
+    name: 'unknown algorithm names are rejected',
     async run({ backend }) {
-      await rejectsWith(
-        backend.signatureScheme('SLH-DSA-SHA2-128s'),
-        'ALGORITHM_NOT_IMPLEMENTED',
-        'SLH-DSA-SHA2-128s',
-      );
-      await rejectsWith(
-        backend.signatureScheme('SLH-DSA-SHAKE-128s'),
-        'ALGORITHM_NOT_IMPLEMENTED',
-        'SLH-DSA-SHAKE-128s',
-      );
       await rejectsWith(
         backend.signatureScheme('ML-DSA-44' as 'ML-DSA-65'),
         'UNKNOWN_ALGORITHM',
@@ -147,6 +141,41 @@ export const conformanceCases: readonly ConformanceCase[] = [
       check(pair.publicKey.bytes.constructor === Uint8Array, 'public key is a plain Uint8Array');
       await scheme.verify(pair.publicKey, MESSAGE, signature);
       pair.privateKey.destroy();
+    },
+  },
+  {
+    name: 'SLH-DSA algorithms sign and verify with the documented sizes',
+    async run({ backend }) {
+      for (const algorithm of ['SLH-DSA-SHA2-128s', 'SLH-DSA-SHAKE-128s'] as const) {
+        const { scheme, pair } = await signatureKeys(backend, algorithm);
+
+        check(sameName(pair.publicKey.algorithm, algorithm), `${algorithm} public key algorithm`);
+        check(
+          pair.publicKey.bytes.length === ALGORITHMS[algorithm].sizes.publicKey,
+          `${algorithm} public key size`,
+        );
+        check(sameName(pair.privateKey.algorithm, algorithm), `${algorithm} private key algorithm`);
+        check(!pair.privateKey.isDestroyed, `${algorithm} handle is alive`);
+
+        const context = text('SLH-DSA conformance');
+        const signature = await scheme.sign(pair.privateKey, MESSAGE, context);
+
+        check(
+          signature.length === ALGORITHMS[algorithm].sizes.signature,
+          `${algorithm} signature size`,
+        );
+        check(signature.constructor === Uint8Array, `${algorithm} signature is a plain Uint8Array`);
+
+        await scheme.verify(pair.publicKey, MESSAGE, signature, context);
+
+        await rejectsWith(
+          scheme.verify(pair.publicKey, text('modified message'), signature, context),
+          'VERIFICATION_FAILED',
+          `${algorithm} modified message`,
+        );
+
+        pair.privateKey.destroy();
+      }
     },
   },
   {
@@ -427,6 +456,35 @@ export const conformanceCases: readonly ConformanceCase[] = [
 
       pair.privateKey.destroy();
       restored.destroy();
+    },
+  },
+  {
+    name: 'Keystore v1 round trips preserve both SLH-DSA keys',
+    async run({ backend }) {
+      for (const algorithm of ['SLH-DSA-SHA2-128s', 'SLH-DSA-SHAKE-128s'] as const) {
+        const { scheme, pair } = await signatureKeys(backend, algorithm);
+
+        const encrypted = await backend.keystore.seal(pair.privateKey, PASSWORD);
+
+        check(
+          backend.keystore.peekAlgorithm(encrypted) === algorithm,
+          `${algorithm} declared algorithm`,
+        );
+
+        const restored = await backend.keystore.open(encrypted, PASSWORD);
+
+        check(restored.algorithm === algorithm, `${algorithm} restored algorithm`);
+
+        const signature = await scheme.sign(
+          restored as PrivateKeyHandle<typeof algorithm>,
+          MESSAGE,
+        );
+
+        await scheme.verify(pair.publicKey, MESSAGE, signature);
+
+        pair.privateKey.destroy();
+        restored.destroy();
+      }
     },
   },
   {

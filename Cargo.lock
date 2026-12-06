@@ -262,7 +262,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4a5a5dcc490a93ad15deabf0534af8b2b6e9d20e01e8066f6fcba4da7e316100"
 dependencies = [
  "rand_core 0.6.4",
- "sha2 0.10.9",
+ "sha2",
  "sha3 0.10.9",
  "zeroize",
 ]
@@ -846,6 +846,7 @@ version = "0.1.0"
 dependencies = [
  "solqrypt-backend-fips203",
  "solqrypt-backend-fips204",
+ "solqrypt-backend-fips205",
  "solqrypt-core",
  "solqrypt-keystore",
 ]

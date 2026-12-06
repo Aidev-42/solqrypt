@@ -4,6 +4,10 @@ use solqrypt_backend_fips203::{
     MlKem768Backend, MlKem768Ciphertext, MlKem768PrivateKey, MlKem768PublicKey,
 };
 use solqrypt_backend_fips204::{MlDsa65, MlDsa65PrivateKey, MlDsa65PublicKey, MlDsa65Signature};
+use solqrypt_backend_fips205::{
+    SlhDsaSha2_128s, SlhDsaSha2_128sPrivateKey, SlhDsaSha2_128sPublicKey, SlhDsaSha2_128sSignature,
+    SlhDsaShake128s, SlhDsaShake128sPrivateKey, SlhDsaShake128sPublicKey, SlhDsaShake128sSignature,
+};
 use solqrypt_core::serialization::{Decode, Encode};
 use solqrypt_core::{
     AlgorithmId, Context, KemAlgorithm, KeyEncapsulation, KeyPair, SignatureAlgorithm,
@@ -51,6 +55,20 @@ pub fn generate_key_pair(algorithm: AlgorithmId) -> Result<(Vec<u8>, PrivateKeyH
                 PrivateKeyHandle::new(algorithm, KeyMaterial::MlDsa65(Box::new(private))),
             ))
         }
+        AlgorithmId::Signature(SignatureAlgorithm::SlhDsaSha2_128s) => {
+            let KeyPair { public, private } = SlhDsaSha2_128s::generate_keypair()?;
+            Ok((
+                public.as_bytes().to_vec(),
+                PrivateKeyHandle::new(algorithm, KeyMaterial::SlhDsaSha2_128s(private)),
+            ))
+        }
+        AlgorithmId::Signature(SignatureAlgorithm::SlhDsaShake128s) => {
+            let KeyPair { public, private } = SlhDsaShake128s::generate_keypair()?;
+            Ok((
+                public.as_bytes().to_vec(),
+                PrivateKeyHandle::new(algorithm, KeyMaterial::SlhDsaShake128s(private)),
+            ))
+        }
         AlgorithmId::Kem(KemAlgorithm::MlKem768) => {
             let KeyPair { public, private } = MlKem768Backend::generate_keypair()?;
             Ok((
@@ -77,6 +95,14 @@ pub fn sign(key: &PrivateKeyHandle, message: &[u8], context: &[u8]) -> Result<Ve
             let signature = MlDsa65::sign(private, message, context)?;
             Ok(signature.as_bytes().to_vec())
         }
+        KeyMaterial::SlhDsaSha2_128s(private) => {
+            let signature = SlhDsaSha2_128s::sign(private, message, context)?;
+            Ok(signature.as_bytes().to_vec())
+        }
+        KeyMaterial::SlhDsaShake128s(private) => {
+            let signature = SlhDsaShake128s::sign(private, message, context)?;
+            Ok(signature.as_bytes().to_vec())
+        }
         KeyMaterial::MlKem768(_) => Err(wrong_operation("signing requires a signature key")),
     }
 }
@@ -101,6 +127,26 @@ pub fn verify(
             let public_key = MlDsa65PublicKey::decode(algorithm, public_key)?;
             let signature = MlDsa65Signature::decode(algorithm, signature)?;
             Ok(MlDsa65::verify(&public_key, message, context, &signature)?)
+        }
+        AlgorithmId::Signature(SignatureAlgorithm::SlhDsaSha2_128s) => {
+            let public_key = SlhDsaSha2_128sPublicKey::decode(algorithm, public_key)?;
+            let signature = SlhDsaSha2_128sSignature::decode(algorithm, signature)?;
+            Ok(SlhDsaSha2_128s::verify(
+                &public_key,
+                message,
+                context,
+                &signature,
+            )?)
+        }
+        AlgorithmId::Signature(SignatureAlgorithm::SlhDsaShake128s) => {
+            let public_key = SlhDsaShake128sPublicKey::decode(algorithm, public_key)?;
+            let signature = SlhDsaShake128sSignature::decode(algorithm, signature)?;
+            Ok(SlhDsaShake128s::verify(
+                &public_key,
+                message,
+                context,
+                &signature,
+            )?)
         }
         AlgorithmId::Kem(_) => Err(wrong_operation(
             "verification requires a signature algorithm",
@@ -149,7 +195,11 @@ pub fn decapsulate(key: &PrivateKeyHandle, ciphertext: &[u8]) -> Result<SharedSe
             let secret = MlKem768Backend::decapsulate(private, &ciphertext)?;
             Ok(SharedSecretHandle::new(secret))
         }
-        KeyMaterial::MlDsa65(_) => Err(wrong_operation("decapsulation requires a KEM key")),
+        KeyMaterial::MlDsa65(_)
+        | KeyMaterial::SlhDsaSha2_128s(_)
+        | KeyMaterial::SlhDsaShake128s(_) => {
+            Err(wrong_operation("decapsulation requires a KEM key"))
+        }
     }
 }
 
@@ -163,6 +213,8 @@ pub fn seal_private_key(key: &PrivateKeyHandle, password: &[u8]) -> Result<Vec<u
     let sealed = match key.material()? {
         KeyMaterial::MlDsa65(private) => keystore::seal_private_key(private.as_ref(), password),
         KeyMaterial::MlKem768(private) => keystore::seal_private_key(private, password),
+        KeyMaterial::SlhDsaSha2_128s(private) => keystore::seal_private_key(private, password),
+        KeyMaterial::SlhDsaShake128s(private) => keystore::seal_private_key(private, password),
     };
 
     Ok(sealed?)
@@ -187,6 +239,16 @@ pub fn open_private_key(encrypted: &[u8], password: &[u8]) -> Result<PrivateKeyH
         AlgorithmId::Kem(KemAlgorithm::MlKem768) => KeyMaterial::MlKem768(
             keystore::open_private_key::<MlKem768PrivateKey>(encrypted, password)?,
         ),
+        AlgorithmId::Signature(SignatureAlgorithm::SlhDsaSha2_128s) => {
+            KeyMaterial::SlhDsaSha2_128s(keystore::open_private_key::<SlhDsaSha2_128sPrivateKey>(
+                encrypted, password,
+            )?)
+        }
+        AlgorithmId::Signature(SignatureAlgorithm::SlhDsaShake128s) => {
+            KeyMaterial::SlhDsaShake128s(keystore::open_private_key::<SlhDsaShake128sPrivateKey>(
+                encrypted, password,
+            )?)
+        }
         AlgorithmId::Signature(_) | AlgorithmId::Kem(_) => {
             return Err(not_implemented(algorithm));
         }

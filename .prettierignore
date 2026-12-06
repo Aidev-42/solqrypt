@@ -7,3 +7,4 @@ package-lock.json
 Cargo.lock
 LICENSE
 sdk/typescript/.browser-build/
+edge-browser-report*.json

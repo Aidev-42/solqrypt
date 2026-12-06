@@ -20,7 +20,7 @@ macro_rules! define_slh_dsa_backend {
         $algorithm_id:ident,
         $algorithm:ident
     ) => {
-        use fips205::$backend as $backend;
+        use fips205::$backend;
 
         fn $algorithm_id() -> AlgorithmId {
             SignatureAlgorithm::$algorithm.into()
@@ -242,18 +242,13 @@ mod tests {
             keypair.public.as_bytes(),
         )?;
         let exported = keypair.private.export()?;
-        let private_key = <S::PrivateKey as PrivateKey>::import(
-            AlgorithmId::from(S::ALGORITHM),
-            &exported,
-        )?;
+        let private_key =
+            <S::PrivateKey as PrivateKey>::import(AlgorithmId::from(S::ALGORITHM), &exported)?;
         let message = b"SLH-DSA backend round-trip test";
         let context = Context::new(b"SolQrypt test")?;
         let signature = S::sign(&private_key, message, context)?;
 
-        assert_eq!(
-            S::verify(&public_key, message, context, &signature),
-            Ok(())
-        );
+        assert_eq!(S::verify(&public_key, message, context, &signature), Ok(()));
         assert_eq!(
             S::verify(&public_key, b"modified message", context, &signature),
             Err(Error::VerificationFailed)

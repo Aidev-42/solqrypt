@@ -7,7 +7,7 @@ export type RuntimeKind = 'node-native' | 'wasm';
 /**
  * What a backend can do for one algorithm, from least to most specific.
  *
- * `known` ⊇ `implemented` ⊇ `available` ⊇ `runtimeSupported`. Only the last level
+ * `known` contains `implemented`, which contains `available`, which contains `runtimeSupported`. Only the last level
  * says anything about the machine the code is running on.
  */
 export interface AlgorithmCapability {
@@ -34,4 +34,6 @@ export interface AlgorithmCapability {
 export const IMPLEMENTED_ALGORITHMS: readonly AlgorithmName[] = Object.freeze([
   'ML-DSA-65',
   'ML-KEM-768',
+  'SLH-DSA-SHA2-128s',
+  'SLH-DSA-SHAKE-128s',
 ]);

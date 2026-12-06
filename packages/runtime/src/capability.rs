@@ -2,6 +2,7 @@
 
 use solqrypt_backend_fips203::MlKem768Backend;
 use solqrypt_backend_fips204::MlDsa65;
+use solqrypt_backend_fips205::{SlhDsaSha2_128s, SlhDsaShake128s};
 use solqrypt_core::{AlgorithmId, KeyEncapsulation, SignatureScheme};
 
 use crate::error::{ErrorCode, Result, RuntimeError};
@@ -23,7 +24,11 @@ pub struct Capability {
 
 fn is_linked(algorithm: AlgorithmId) -> bool {
     match algorithm {
-        AlgorithmId::Signature(signature) => signature == <MlDsa65 as SignatureScheme>::ALGORITHM,
+        AlgorithmId::Signature(signature) => {
+            signature == <MlDsa65 as SignatureScheme>::ALGORITHM
+                || signature == <SlhDsaSha2_128s as SignatureScheme>::ALGORITHM
+                || signature == <SlhDsaShake128s as SignatureScheme>::ALGORITHM
+        }
         AlgorithmId::Kem(kem) => kem == <MlKem768Backend as KeyEncapsulation>::ALGORITHM,
     }
 }
