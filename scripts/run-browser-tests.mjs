@@ -167,7 +167,7 @@ await reported;
 clearTimeout(timer);
 child.kill('SIGKILL');
 server.close();
-rmSync(profile, { recursive: true, force: true });
+rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
 
 if (!report) {
   fail('Chrome produced no report before the timeout');
