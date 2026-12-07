@@ -15,6 +15,13 @@ const text = (value: string): Uint8Array => new TextEncoder().encode(value);
 const EMPTY = new Uint8Array();
 const PASSWORD = text('a native test password that is long enough');
 
+const LINKED_ALGORITHMS = [
+  'ML-DSA-65',
+  'ML-KEM-768',
+  'SLH-DSA-SHA2-128s',
+  'SLH-DSA-SHAKE-128s',
+] as const;
+
 function failureCode(operation: () => unknown): string | undefined {
   try {
     operation();
@@ -55,31 +62,39 @@ describe('native addon surface', () => {
     expect(addon.nativeVersion()).toBe('0.1.0');
   });
 
-  it('links exactly ML-DSA-65 and ML-KEM-768', () => {
+  it('links exactly all four implemented algorithms', () => {
     const linked = addon
       .capabilities()
       .filter((capability) => capability.linked)
       .map((capability) => capability.algorithm);
-    expect(linked.sort()).toEqual(['ML-DSA-65', 'ML-KEM-768']);
+
+    expect(linked.sort()).toEqual([...LINKED_ALGORITHMS].sort());
     expect(addon.capabilities().map((capability) => capability.algorithm)).toHaveLength(4);
   });
 
-  it('passes its own round-trip self test for linked algorithms only', () => {
-    expect(
-      failureCode(() => {
-        addon.selfTest('ML-DSA-65');
-      }),
-    ).toBe('DID_NOT_THROW');
-    expect(
-      failureCode(() => {
-        addon.selfTest('ML-KEM-768');
-      }),
-    ).toBe('DID_NOT_THROW');
-    expect(
-      failureCode(() => {
-        addon.selfTest('SLH-DSA-SHA2-128s');
-      }),
-    ).toBe('ALGORITHM_NOT_IMPLEMENTED');
+  it('passes its own round-trip self test for every linked algorithm', () => {
+    for (const algorithm of LINKED_ALGORITHMS) {
+      expect(
+        failureCode(() => {
+          addon.selfTest(algorithm);
+        }),
+        `${algorithm} self-test`,
+      ).toBe('DID_NOT_THROW');
+    }
+  });
+
+  it('generates SLH-DSA key pairs through the native boundary', () => {
+    for (const algorithm of ['SLH-DSA-SHA2-128s', 'SLH-DSA-SHAKE-128s'] as const) {
+      const pair = addon.generateKeyPair(algorithm);
+      const key = pair.takePrivateKey();
+
+      expect(pair.publicKey).toHaveLength(32);
+      expect(key.algorithm).toBe(algorithm);
+      expect(key.isDestroyed).toBe(false);
+
+      key.destroy();
+      expect(key.isDestroyed).toBe(true);
+    }
   });
 });
 
@@ -104,9 +119,6 @@ describe('errors cross the boundary as exceptions', () => {
     expect(failureCode(() => addon.generateKeyPair('nope'))).toBe('UNKNOWN_ALGORITHM');
     expect(failureCode(() => addon.peekKeystoreAlgorithm(text('not a keystore')))).toBe(
       'KEYSTORE_INVALID_FORMAT',
-    );
-    expect(failureCode(() => addon.generateKeyPair('SLH-DSA-SHA2-128s'))).toBe(
-      'ALGORITHM_NOT_IMPLEMENTED',
     );
 
     key.destroy();

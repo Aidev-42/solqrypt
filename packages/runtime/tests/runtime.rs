@@ -99,36 +99,76 @@ fn capabilities_report_exactly_the_linked_backends() {
     assert_eq!(all.len(), AlgorithmId::all().count());
 
     for capability in all {
-        let expected = matches!(capability.algorithm.name(), "ML-DSA-65" | "ML-KEM-768");
+        let expected = matches!(
+            capability.algorithm.name(),
+            "ML-DSA-65" | "ML-KEM-768" | "SLH-DSA-SHA2-128s" | "SLH-DSA-SHAKE-128s"
+        );
         assert_eq!(capability.linked, expected, "{}", capability.algorithm);
     }
 }
 
 #[test]
-fn self_test_passes_for_linked_algorithms_and_refuses_the_others() -> TestResult {
-    self_test(algorithm("ML-DSA-65"))?;
-    self_test(algorithm("ML-KEM-768"))?;
-
-    assert_eq!(
-        code(self_test(algorithm("SLH-DSA-SHA2-128s"))),
-        ErrorCode::AlgorithmNotImplemented
-    );
+fn self_test_passes_for_all_linked_algorithms() -> TestResult {
+    for name in [
+        "ML-DSA-65",
+        "ML-KEM-768",
+        "SLH-DSA-SHA2-128s",
+        "SLH-DSA-SHAKE-128s",
+    ] {
+        self_test(algorithm(name))?;
+    }
 
     Ok(())
 }
 
 #[test]
-fn unimplemented_algorithms_are_rejected_not_downgraded() {
+fn slh_dsa_algorithms_round_trip_and_reject_modified_inputs() -> TestResult {
     for name in ["SLH-DSA-SHA2-128s", "SLH-DSA-SHAKE-128s"] {
+        let algorithm = algorithm(name);
+        let (public_key, key) = generate_key_pair(algorithm)?;
+
+        assert_eq!(public_key.len(), 32, "{name}");
+        assert_eq!(key.algorithm(), algorithm);
+
+        let message = b"SLH-DSA runtime integration test";
+        let signature = sign(&key, message, b"runtime-context")?;
+
+        assert_eq!(signature.len(), 7856, "{name}");
+
+        verify(
+            algorithm,
+            &public_key,
+            message,
+            &signature,
+            b"runtime-context",
+        )?;
+
         assert_eq!(
-            code(generate_key_pair(algorithm(name))),
-            ErrorCode::AlgorithmNotImplemented
+            code(verify(
+                algorithm,
+                &public_key,
+                b"modified message",
+                &signature,
+                b"runtime-context",
+            )),
+            ErrorCode::VerificationFailed,
+            "{name}"
         );
+
         assert_eq!(
-            code(verify(algorithm(name), &[0; 32], b"m", &[0; 7856], b"")),
-            ErrorCode::AlgorithmNotImplemented
+            code(verify(
+                algorithm,
+                &public_key,
+                message,
+                &signature,
+                b"wrong-context",
+            )),
+            ErrorCode::VerificationFailed,
+            "{name}"
         );
     }
+
+    Ok(())
 }
 
 #[test]
@@ -332,6 +372,27 @@ fn destroyed_private_key_handles_are_unusable() -> TestResult {
         ErrorCode::HandleDestroyed
     );
 
+    for name in ["SLH-DSA-SHA2-128s", "SLH-DSA-SHAKE-128s"] {
+        let (_, mut slh_key) = generate_key_pair(algorithm(name))?;
+        assert!(!slh_key.is_destroyed(), "{name}");
+
+        slh_key.destroy();
+        slh_key.destroy();
+
+        assert!(slh_key.is_destroyed(), "{name}");
+        assert_eq!(slh_key.algorithm(), algorithm(name));
+        assert_eq!(
+            code(sign(&slh_key, b"m", b"")),
+            ErrorCode::HandleDestroyed,
+            "{name}"
+        );
+        assert_eq!(
+            code(seal_private_key(&slh_key, PASSWORD)),
+            ErrorCode::HandleDestroyed,
+            "{name}"
+        );
+    }
+
     // Public operations do not depend on the private key.
     let (_other_public_key, other_key) = generate_key_pair(algorithm("ML-DSA-65"))?;
     let signature = sign(&other_key, b"m", b"")?;
@@ -403,6 +464,22 @@ fn keystore_round_trip_restores_working_keys() -> TestResult {
         &signature,
         b"",
     )?;
+
+    for name in ["SLH-DSA-SHA2-128s", "SLH-DSA-SHAKE-128s"] {
+        let slh_algorithm = algorithm(name);
+        let (slh_public_key, slh_key) = generate_key_pair(slh_algorithm)?;
+        let sealed = seal_private_key(&slh_key, PASSWORD)?;
+
+        assert_eq!(peek_keystore_algorithm(&sealed)?, slh_algorithm);
+
+        let reopened = open_private_key(&sealed, PASSWORD)?;
+        assert_eq!(reopened.algorithm(), slh_algorithm);
+
+        let message = b"SLH-DSA keystore round-trip";
+        let signature = sign(&reopened, message, b"")?;
+
+        verify(slh_algorithm, &slh_public_key, message, &signature, b"")?;
+    }
 
     let kem_algorithm = algorithm("ML-KEM-768");
     let (kem_public_key, kem_key) = generate_key_pair(kem_algorithm)?;

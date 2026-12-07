@@ -39,7 +39,12 @@ describe('package surface', () => {
     for (const algorithm of IMPLEMENTED_ALGORITHMS) {
       expect(known).toContain(algorithm);
     }
-    expect([...IMPLEMENTED_ALGORITHMS].sort()).toEqual(['ML-DSA-65', 'ML-KEM-768']);
+    expect([...IMPLEMENTED_ALGORITHMS].sort()).toEqual([
+      'ML-DSA-65',
+      'ML-KEM-768',
+      'SLH-DSA-SHA2-128s',
+      'SLH-DSA-SHAKE-128s',
+    ]);
   });
 
   it('keeps the error codes unique', () => {

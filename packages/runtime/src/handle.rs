@@ -4,6 +4,7 @@ use core::fmt;
 
 use solqrypt_backend_fips203::MlKem768PrivateKey;
 use solqrypt_backend_fips204::MlDsa65PrivateKey;
+use solqrypt_backend_fips205::{SlhDsaSha2_128sPrivateKey, SlhDsaShake128sPrivateKey};
 use solqrypt_core::{AlgorithmId, SecretBytes};
 
 use crate::error::{ErrorCode, Result, RuntimeError};
@@ -16,6 +17,8 @@ use crate::error::{ErrorCode, Result, RuntimeError};
 pub(crate) enum KeyMaterial {
     MlDsa65(Box<MlDsa65PrivateKey>),
     MlKem768(MlKem768PrivateKey),
+    SlhDsaSha2_128s(SlhDsaSha2_128sPrivateKey),
+    SlhDsaShake128s(SlhDsaShake128sPrivateKey),
 }
 
 /// Opaque handle to a private key held in Rust-owned memory.
