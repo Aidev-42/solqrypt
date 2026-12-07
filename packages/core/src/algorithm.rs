@@ -64,11 +64,45 @@ pub enum SignatureAlgorithm {
     SlhDsaSha2_128s,
     /// SLH-DSA-SHAKE-128s (FIPS 205).
     SlhDsaShake128s,
+    /// SLH-DSA-SHA2-128f (FIPS 205).
+    SlhDsaSha2_128f,
+    /// SLH-DSA-SHAKE-128f (FIPS 205).
+    SlhDsaShake128f,
+    /// SLH-DSA-SHA2-192s (FIPS 205).
+    SlhDsaSha2_192s,
+    /// SLH-DSA-SHAKE-192s (FIPS 205).
+    SlhDsaShake192s,
+    /// SLH-DSA-SHA2-192f (FIPS 205).
+    SlhDsaSha2_192f,
+    /// SLH-DSA-SHAKE-192f (FIPS 205).
+    SlhDsaShake192f,
+    /// SLH-DSA-SHA2-256s (FIPS 205).
+    SlhDsaSha2_256s,
+    /// SLH-DSA-SHAKE-256s (FIPS 205).
+    SlhDsaShake256s,
+    /// SLH-DSA-SHA2-256f (FIPS 205).
+    SlhDsaSha2_256f,
+    /// SLH-DSA-SHAKE-256f (FIPS 205).
+    SlhDsaShake256f,
 }
 
 impl SignatureAlgorithm {
     /// Every signature algorithm known to this version.
-    pub const ALL: &'static [Self] = &[Self::MlDsa65, Self::SlhDsaSha2_128s, Self::SlhDsaShake128s];
+    pub const ALL: &'static [Self] = &[
+        Self::MlDsa65,
+        Self::SlhDsaSha2_128s,
+        Self::SlhDsaShake128s,
+        Self::SlhDsaSha2_128f,
+        Self::SlhDsaShake128f,
+        Self::SlhDsaSha2_192s,
+        Self::SlhDsaShake192s,
+        Self::SlhDsaSha2_192f,
+        Self::SlhDsaShake192f,
+        Self::SlhDsaSha2_256s,
+        Self::SlhDsaShake256s,
+        Self::SlhDsaSha2_256f,
+        Self::SlhDsaShake256f,
+    ];
 
     /// Canonical name, as written in the defining standard.
     #[must_use]
@@ -77,6 +111,16 @@ impl SignatureAlgorithm {
             Self::MlDsa65 => "ML-DSA-65",
             Self::SlhDsaSha2_128s => "SLH-DSA-SHA2-128s",
             Self::SlhDsaShake128s => "SLH-DSA-SHAKE-128s",
+            Self::SlhDsaSha2_128f => "SLH-DSA-SHA2-128f",
+            Self::SlhDsaShake128f => "SLH-DSA-SHAKE-128f",
+            Self::SlhDsaSha2_192s => "SLH-DSA-SHA2-192s",
+            Self::SlhDsaShake192s => "SLH-DSA-SHAKE-192s",
+            Self::SlhDsaSha2_192f => "SLH-DSA-SHA2-192f",
+            Self::SlhDsaShake192f => "SLH-DSA-SHAKE-192f",
+            Self::SlhDsaSha2_256s => "SLH-DSA-SHA2-256s",
+            Self::SlhDsaShake256s => "SLH-DSA-SHAKE-256s",
+            Self::SlhDsaSha2_256f => "SLH-DSA-SHA2-256f",
+            Self::SlhDsaShake256f => "SLH-DSA-SHAKE-256f",
         }
     }
 
@@ -85,7 +129,18 @@ impl SignatureAlgorithm {
     pub const fn standard(self) -> Standard {
         match self {
             Self::MlDsa65 => Standard::Fips204,
-            Self::SlhDsaSha2_128s | Self::SlhDsaShake128s => Standard::Fips205,
+            Self::SlhDsaSha2_128s
+            | Self::SlhDsaShake128s
+            | Self::SlhDsaSha2_128f
+            | Self::SlhDsaShake128f
+            | Self::SlhDsaSha2_192s
+            | Self::SlhDsaShake192s
+            | Self::SlhDsaSha2_192f
+            | Self::SlhDsaShake192f
+            | Self::SlhDsaSha2_256s
+            | Self::SlhDsaShake256s
+            | Self::SlhDsaSha2_256f
+            | Self::SlhDsaShake256f => Standard::Fips205,
         }
     }
 
@@ -102,6 +157,31 @@ impl SignatureAlgorithm {
                 public_key: 32,
                 private_key: 64,
                 signature: 7856,
+            },
+            Self::SlhDsaSha2_128f | Self::SlhDsaShake128f => SignatureSizes {
+                public_key: 32,
+                private_key: 64,
+                signature: 17088,
+            },
+            Self::SlhDsaSha2_192s | Self::SlhDsaShake192s => SignatureSizes {
+                public_key: 48,
+                private_key: 96,
+                signature: 16224,
+            },
+            Self::SlhDsaSha2_192f | Self::SlhDsaShake192f => SignatureSizes {
+                public_key: 48,
+                private_key: 96,
+                signature: 35664,
+            },
+            Self::SlhDsaSha2_256s | Self::SlhDsaShake256s => SignatureSizes {
+                public_key: 64,
+                private_key: 128,
+                signature: 29792,
+            },
+            Self::SlhDsaSha2_256f | Self::SlhDsaShake256f => SignatureSizes {
+                public_key: 64,
+                private_key: 128,
+                signature: 49856,
             },
         }
     }

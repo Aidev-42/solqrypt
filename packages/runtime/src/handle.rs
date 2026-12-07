@@ -4,7 +4,12 @@ use core::fmt;
 
 use solqrypt_backend_fips203::MlKem768PrivateKey;
 use solqrypt_backend_fips204::MlDsa65PrivateKey;
-use solqrypt_backend_fips205::{SlhDsaSha2_128sPrivateKey, SlhDsaShake128sPrivateKey};
+use solqrypt_backend_fips205::{
+    SlhDsaSha2_128fPrivateKey, SlhDsaSha2_128sPrivateKey, SlhDsaSha2_192fPrivateKey,
+    SlhDsaSha2_192sPrivateKey, SlhDsaSha2_256fPrivateKey, SlhDsaSha2_256sPrivateKey,
+    SlhDsaShake128fPrivateKey, SlhDsaShake128sPrivateKey, SlhDsaShake192fPrivateKey,
+    SlhDsaShake192sPrivateKey, SlhDsaShake256fPrivateKey, SlhDsaShake256sPrivateKey,
+};
 use solqrypt_core::{AlgorithmId, SecretBytes};
 
 use crate::error::{ErrorCode, Result, RuntimeError};
@@ -19,6 +24,16 @@ pub(crate) enum KeyMaterial {
     MlKem768(MlKem768PrivateKey),
     SlhDsaSha2_128s(SlhDsaSha2_128sPrivateKey),
     SlhDsaShake128s(SlhDsaShake128sPrivateKey),
+    SlhDsaSha2_128f(SlhDsaSha2_128fPrivateKey),
+    SlhDsaShake128f(SlhDsaShake128fPrivateKey),
+    SlhDsaSha2_192s(SlhDsaSha2_192sPrivateKey),
+    SlhDsaShake192s(SlhDsaShake192sPrivateKey),
+    SlhDsaSha2_192f(SlhDsaSha2_192fPrivateKey),
+    SlhDsaShake192f(SlhDsaShake192fPrivateKey),
+    SlhDsaSha2_256s(SlhDsaSha2_256sPrivateKey),
+    SlhDsaShake256s(SlhDsaShake256sPrivateKey),
+    SlhDsaSha2_256f(SlhDsaSha2_256fPrivateKey),
+    SlhDsaShake256f(SlhDsaShake256fPrivateKey),
 }
 
 /// Opaque handle to a private key held in Rust-owned memory.
