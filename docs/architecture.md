@@ -1,7 +1,10 @@
 # Architecture
 
-Status: Milestone 2 (under review). This document describes boundaries. The
-runtime layers added in Milestone 2 are described in [runtimes.md](runtimes.md).
+Status: Milestone 3.3. Experimental and not independently security-audited. This
+document describes boundaries. The runtime layers added in Milestone 2 and the SLH-DSA
+backend added in Milestone 3 are described in [runtimes.md](runtimes.md). The
+FIPS 203, 204 and 205 backends follow the standards but are not FIPS validated or
+certified.
 
 ## Goals
 

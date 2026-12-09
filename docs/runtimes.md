@@ -1,6 +1,8 @@
 # Runtimes: Node.js and WebAssembly
 
-Status: Milestone 2, under review. Not audited.
+Status: Milestone 3.3. Experimental and not independently security-audited. The
+algorithms follow FIPS 203, 204 and 205; SolQrypt is not FIPS validated or certified and
+does not provide post-quantum protection for Solana accounts or wallets.
 
 SolQrypt performs all cryptography in the Rust core. The TypeScript SDK contains no
 cryptographic implementation. It reaches the Rust core through one of two bindings
@@ -119,17 +121,47 @@ missing. It runs the shared conformance cases inside the page, then exchanges ke
 signatures, ciphertexts and Keystore files with the Node.js addon in both directions.
 Only digests of shared secrets are compared.
 
-### Verification results (local review)
+### Verification results
 
-The standard `wasm32-unknown-unknown` release build completed successfully
-with Rust 1.97.0. No `-Zbuild-std` or `RUSTC_BOOTSTRAP` workaround was used.
+Results are listed by where they were obtained. Local counts and GitHub Actions
+results are different measurements and are not interchangeable.
 
-The browser conformance and interoperability suite passed 24/24 tests
-in Microsoft Edge 158 (Chromium, headless), including Node.js native
-addon interoperability.
+#### GitHub Actions
 
-The Milestone 2 GitHub Actions workflow has not yet been executed.
-Its CI status remains pending.
+Commit `97e0dcb126ef00d62d6bb44a75cfcc7b40002990` on the `milestone-3.2-slh-dsa`
+branch. The maintainer verified that all four workflows succeeded; this repository
+cannot re-observe a GitHub Actions run.
+
+- Rust: all jobs passed, including `test-fast` (debug build, every package except
+  `solqrypt-runtime` and `solqrypt-backend-fips205`) and `test-crypto` (release build of
+  those two packages).
+- TypeScript: the checks passed on Node.js 22 and Node.js 24.
+- Runtimes: `node-and-browser` passed. It builds the standard `wasm32-unknown-unknown`
+  target (no `-Zbuild-std` and no `RUSTC_BOOTSTRAP`) and runs the browser tests in Chrome.
+- Security: `cargo-deny` and `npm-audit` passed.
+
+This document records no CI test counts or durations, because none were observed here.
+
+#### Local review
+
+Run in a Linux container with Rust 1.97.0 before the commit above:
+
+- Rust workspace tests: 122 passed (85 in `test-fast` and 37 in `test-crypto`).
+- TypeScript SDK tests, native addon and WebAssembly under Node.js: 109 passed.
+- Browser conformance and interoperability: 26 passed in headless Chrome 158, including
+  interoperability with the Node.js native addon. The WebAssembly module used for these
+  local runs was built with a non-standard `-Zbuild-std` toolchain because the standard
+  target could not be installed in that container; it is not evidence about the standard
+  build, which is covered by the Runtimes workflow above.
+
+#### Test duration
+
+The runtime and FIPS 205 tests generate keys and sign with all 12 SLH-DSA variants.
+The runtime test binary alone took about 20 minutes in a debug build and about 20 seconds
+in a release build, so CI runs these tests in release mode (`overflow-checks` stay
+enabled). No test is skipped or reduced.
+
+A passing test suite is not a security audit and not a FIPS validation or certification.
 
 ## Dependencies added in Milestone 2
 

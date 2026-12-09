@@ -1,4 +1,4 @@
-# Milestone 2 runtime checks. CI status is pending until this workflow runs.
+# Runtime checks: native addon, WebAssembly (standard target) and browser tests.
 name: Runtimes
 
 on:
