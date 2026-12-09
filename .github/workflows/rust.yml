@@ -2,7 +2,7 @@ name: Rust
 
 on:
   push:
-    branches: [main, milestone-2, milestone-3-slh-dsa]
+    branches: [main, milestone-2, milestone-3-slh-dsa, milestone-3.2-slh-dsa]
   pull_request:
 
 permissions:
@@ -30,8 +30,10 @@ jobs:
             command: cargo fmt --all -- --check
           - name: compile
             command: cargo check --workspace --all-targets --locked
-          - name: test
-            command: cargo test --workspace --locked
+          # Every package is covered by exactly one of the two test jobs: test-fast runs the
+          # whole workspace except the two packages that test-crypto runs.
+          - name: test-fast
+            command: cargo test --workspace --locked --exclude solqrypt-runtime --exclude solqrypt-backend-fips205
           - name: clippy
             command: cargo clippy --workspace --all-targets --locked -- -D warnings
           - name: docs
@@ -43,3 +45,19 @@ jobs:
       - name: Install the pinned toolchain
         run: rustup toolchain install
       - run: ${{ matrix.command }}
+
+  # The runtime and FIPS 205 tests generate keys and sign with all 12 SLH-DSA variants.
+  # They are exhaustive and slow without compiler optimizations (about 20 minutes for the
+  # runtime tests alone in a debug build), so they run in release mode. The release profile
+  # keeps `overflow-checks = true`. No test is skipped or reduced.
+  test-crypto:
+    name: test-crypto
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned toolchain
+        run: rustup toolchain install
+      - run: cargo test --release --locked -p solqrypt-runtime -p solqrypt-backend-fips205

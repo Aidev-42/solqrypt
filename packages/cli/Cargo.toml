@@ -17,6 +17,7 @@ path = "src/main.rs"
 solqrypt-core.workspace = true
 solqrypt-backend-fips204 = { path = "../backend-fips204" }
 solqrypt-backend-fips203 = { path = "../backend-fips203" }
+solqrypt-backend-fips205 = { path = "../backend-fips205" }
 solqrypt-keystore = { path = "../keystore" }
 zeroize.workspace = true
 rpassword = "7.4"

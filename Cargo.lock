@@ -801,6 +801,7 @@ dependencies = [
  "rpassword",
  "solqrypt-backend-fips203",
  "solqrypt-backend-fips204",
+ "solqrypt-backend-fips205",
  "solqrypt-core",
  "solqrypt-keystore",
  "zeroize",

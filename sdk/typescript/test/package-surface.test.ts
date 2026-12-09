@@ -39,12 +39,9 @@ describe('package surface', () => {
     for (const algorithm of IMPLEMENTED_ALGORITHMS) {
       expect(known).toContain(algorithm);
     }
-    expect([...IMPLEMENTED_ALGORITHMS].sort()).toEqual([
-      'ML-DSA-65',
-      'ML-KEM-768',
-      'SLH-DSA-SHA2-128s',
-      'SLH-DSA-SHAKE-128s',
-    ]);
+    expect([...IMPLEMENTED_ALGORITHMS].sort()).toEqual([...known].sort());
+    expect(IMPLEMENTED_ALGORITHMS).toHaveLength(14);
+    expect(known.filter((name) => name.startsWith('SLH-DSA-'))).toHaveLength(12);
   });
 
   it('keeps the error codes unique', () => {

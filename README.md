@@ -22,20 +22,36 @@ financial functionality.
 - Interfaces for keys, signatures, key encapsulation, serialization and errors.
 - A wiping, redacted container for secret bytes (Rust).
 - Recorded Solana runtime limits that constrain post-quantum designs.
-- ML-DSA-65 (FIPS 204) and ML-KEM-768 (FIPS 203) backends, and the Keystore v1 format.
+- ML-DSA-65 (FIPS 204), ML-KEM-768 (FIPS 203) and all 12 SLH-DSA (FIPS 205) variants,
+  each with a linked backend, and the Keystore v1 format.
 - A shared Rust runtime with two bindings: a Node.js native addon and WebAssembly.
   See [docs/runtimes.md](docs/runtimes.md).
-- A CLI that lists known algorithms and generates keys.
+- A CLI that lists known algorithms and generates keys for all of them.
 - Tests, linting and CI configuration.
 
 | Algorithm identifier | Standard | Purpose           | Implemented |
 | -------------------- | -------- | ----------------- | ----------- |
 | ML-DSA-65            | FIPS 204 | Signature         | Yes         |
-| SLH-DSA-SHA2-128s    | FIPS 205 | Signature         | No          |
-| SLH-DSA-SHAKE-128s   | FIPS 205 | Signature         | No          |
+| SLH-DSA-SHA2-128s    | FIPS 205 | Signature         | Yes         |
+| SLH-DSA-SHAKE-128s   | FIPS 205 | Signature         | Yes         |
+| SLH-DSA-SHA2-128f    | FIPS 205 | Signature         | Yes         |
+| SLH-DSA-SHAKE-128f   | FIPS 205 | Signature         | Yes         |
+| SLH-DSA-SHA2-192s    | FIPS 205 | Signature         | Yes         |
+| SLH-DSA-SHAKE-192s   | FIPS 205 | Signature         | Yes         |
+| SLH-DSA-SHA2-192f    | FIPS 205 | Signature         | Yes         |
+| SLH-DSA-SHAKE-192f   | FIPS 205 | Signature         | Yes         |
+| SLH-DSA-SHA2-256s    | FIPS 205 | Signature         | Yes         |
+| SLH-DSA-SHAKE-256s   | FIPS 205 | Signature         | Yes         |
+| SLH-DSA-SHA2-256f    | FIPS 205 | Signature         | Yes         |
+| SLH-DSA-SHAKE-256f   | FIPS 205 | Signature         | Yes         |
 | ML-KEM-768           | FIPS 203 | Key encapsulation | Yes         |
 
-SLH-DSA is standardized in FIPS 205 but is not implemented in SolQrypt.
+"Implemented" means a backend is linked and passes the project's own tests. It does not
+mean that any implementation is FIPS-validated or certified: SolQrypt has not been
+through CMVP/CAVP validation, and the `fips205` crate it relies on is a third-party
+implementation that is not itself validated. SLH-DSA signing is pure (not pre-hash)
+and hedged (randomized). Signature sizes range from 7,856 bytes (`-128s`) to 49,856
+bytes (`-256f`), see [docs/architecture.md](docs/architecture.md).
 
 ## Architecture overview
 
@@ -148,7 +164,7 @@ Later items are proposals, each subject to approval.
 | --------- | ------------------------------------------------------------------------------------------- | ---------------------- |
 | 1         | Foundation and repository architecture                                                      | Delivered              |
 | 2         | Cross-platform SDK: Node.js native addon and WebAssembly; ML-DSA-65 and ML-KEM-768 backends | Delivered for review   |
-| 3         | SLH-DSA (ML-KEM is already covered by Milestone 2)                                          | Proposed               |
+| 3         | SLH-DSA: all 12 variants in the Rust backend, TypeScript SDK and CLI (ML-KEM is in M2)      | Implemented, in review |
 | 4         | TypeScript bindings to the Rust core                                                        | Covered by Milestone 2 |
 | 5         | On-chain verification research on local validator and devnet                                | Proposed               |
 
@@ -163,7 +179,7 @@ Milestone 2 verification status (see [docs/runtimes.md](docs/runtimes.md)):
 | Security and dependency checks                   | PASS (local review)                       |
 | GitHub Actions Milestone 2 workflow              | Pending execution                         |
 
-ML-DSA-44 and SLH-DSA are not implemented. Independent security review has not
+ML-DSA-44 is not implemented. Independent security review has not
 happened.
 
 ## Security disclaimer

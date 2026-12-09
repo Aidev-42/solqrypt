@@ -3,7 +3,7 @@ name: Runtimes
 
 on:
   push:
-    branches: [main, milestone-2]
+    branches: [main, milestone-2, milestone-3.2-slh-dsa]
   pull_request:
 
 permissions:

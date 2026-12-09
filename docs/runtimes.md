@@ -25,14 +25,17 @@ that expose the same interface:
 `backend.capabilities()` reports, per algorithm, four nested levels:
 
 1. **known**: the algorithm has a registry entry;
-2. **implemented**: the SDK ships an implementation (ML-DSA-65, ML-KEM-768);
+2. **implemented**: the SDK ships an implementation (ML-DSA-65, ML-KEM-768 and the 12 SLH-DSA variants of FIPS 205);
 3. **available**: the loaded artifact has a backend linked for it;
 4. **runtimeSupported**: a real round trip succeeded on this host (randomness,
    key generation, sign/verify or encapsulate/decapsulate). It is computed once
    and cached.
 
-SLH-DSA and ML-DSA-44 are not implemented in Milestone 2. Asking for them fails with
-`ALGORITHM_NOT_IMPLEMENTED`; there is no fallback to another algorithm.
+All 14 registry entries are implemented. "Implemented" describes software support in
+this repository; it is not a FIPS validation or certification. Algorithms outside the
+registry, such as ML-DSA-44, are not implemented, and asking for one fails with
+`UNKNOWN_ALGORITHM` or `ALGORITHM_NOT_IMPLEMENTED`; there is no fallback to another
+algorithm.
 
 ## ML-KEM-768 private key formats
 

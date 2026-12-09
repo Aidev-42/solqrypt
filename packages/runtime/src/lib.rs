@@ -4,8 +4,8 @@
 //! binding. The Node.js addon and the WebAssembly module are thin adapters
 //! that only translate between this API and the host runtime; they contain no
 //! cryptographic logic of their own. It performs no cryptography itself either:
-//! every operation is dispatched to the FIPS 203 and FIPS 204 backends and to
-//! the keystore.
+//! every operation is dispatched to the FIPS 203, FIPS 204 and FIPS 205 backends
+//! and to the keystore.
 //!
 //! # Handles
 //!

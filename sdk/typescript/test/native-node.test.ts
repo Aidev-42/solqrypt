@@ -7,20 +7,23 @@
  */
 import { describe, expect, it } from 'vitest';
 
+import { ALGORITHMS, type AlgorithmName } from '../src/index.js';
+
 import { loadAddon, nativeErrorCode } from './helpers/native-node.js';
 import { V1_CONTEXT, V1_FIXTURE_PASSWORD, V1_MESSAGE, loadV1Fixture } from './helpers/fixtures.js';
 
 const addon = loadAddon();
 const text = (value: string): Uint8Array => new TextEncoder().encode(value);
 const EMPTY = new Uint8Array();
+// Self tests run key generation and signing for every variant, including SLH-DSA-256s.
+const SLOW_TEST_TIMEOUT_MS = 120_000;
 const PASSWORD = text('a native test password that is long enough');
 
-const LINKED_ALGORITHMS = [
-  'ML-DSA-65',
-  'ML-KEM-768',
-  'SLH-DSA-SHA2-128s',
-  'SLH-DSA-SHAKE-128s',
-] as const;
+// Every registry entry is linked: ML-DSA-65, ML-KEM-768 and the 12 SLH-DSA variants.
+const LINKED_ALGORITHMS = Object.keys(ALGORITHMS) as AlgorithmName[];
+const SLH_DSA_ALGORITHMS = LINKED_ALGORITHMS.filter(
+  (name) => ALGORITHMS[name].standard === 'FIPS 205',
+);
 
 function failureCode(operation: () => unknown): string | undefined {
   try {
@@ -62,40 +65,52 @@ describe('native addon surface', () => {
     expect(addon.nativeVersion()).toBe('0.1.0');
   });
 
-  it('links exactly all four implemented algorithms', () => {
+  it('links exactly all 14 implemented algorithms', () => {
     const linked = addon
       .capabilities()
       .filter((capability) => capability.linked)
       .map((capability) => capability.algorithm);
 
     expect(linked.sort()).toEqual([...LINKED_ALGORITHMS].sort());
-    expect(addon.capabilities().map((capability) => capability.algorithm)).toHaveLength(4);
+    expect(addon.capabilities().map((capability) => capability.algorithm)).toHaveLength(14);
   });
 
-  it('passes its own round-trip self test for every linked algorithm', () => {
-    for (const algorithm of LINKED_ALGORITHMS) {
-      expect(
-        failureCode(() => {
-          addon.selfTest(algorithm);
-        }),
-        `${algorithm} self-test`,
-      ).toBe('DID_NOT_THROW');
-    }
+  it(
+    'passes its own round-trip self test for every linked algorithm',
+    () => {
+      for (const algorithm of LINKED_ALGORITHMS) {
+        expect(
+          failureCode(() => {
+            addon.selfTest(algorithm);
+          }),
+          `${algorithm} self-test`,
+        ).toBe('DID_NOT_THROW');
+      }
+    },
+    SLOW_TEST_TIMEOUT_MS,
+  );
+
+  it('links all 12 SLH-DSA variants', () => {
+    expect(SLH_DSA_ALGORITHMS).toHaveLength(12);
   });
 
-  it('generates SLH-DSA key pairs through the native boundary', () => {
-    for (const algorithm of ['SLH-DSA-SHA2-128s', 'SLH-DSA-SHAKE-128s'] as const) {
-      const pair = addon.generateKeyPair(algorithm);
-      const key = pair.takePrivateKey();
+  it(
+    'generates SLH-DSA key pairs through the native boundary',
+    () => {
+      for (const algorithm of SLH_DSA_ALGORITHMS) {
+        const pair = addon.generateKeyPair(algorithm);
+        const key = pair.takePrivateKey();
 
-      expect(pair.publicKey).toHaveLength(32);
-      expect(key.algorithm).toBe(algorithm);
-      expect(key.isDestroyed).toBe(false);
+        expect(pair.publicKey).toHaveLength(ALGORITHMS[algorithm].sizes.publicKey);
+        expect(key.algorithm).toBe(algorithm);
+        expect(key.isDestroyed).toBe(false);
 
-      key.destroy();
-      expect(key.isDestroyed).toBe(true);
-    }
-  });
+        key.destroy();
+        expect(key.isDestroyed).toBe(true);
+      }
+    },
+    SLOW_TEST_TIMEOUT_MS,
+  );
 });
 
 describe('errors cross the boundary as exceptions', () => {

@@ -55,6 +55,11 @@ imply that it, or any backend, can run on Solana.
 | ----------------------- | ---------- | ----------- | --------- | ---------- | ------------- |
 | ML-DSA-65               | 1952       | 4032        | 3309      |            |               |
 | SLH-DSA-SHA2/SHAKE-128s | 32         | 64          | 7856      |            |               |
+| SLH-DSA-SHA2/SHAKE-128f | 32         | 64          | 17088     |            |               |
+| SLH-DSA-SHA2/SHAKE-192s | 48         | 96          | 16224     |            |               |
+| SLH-DSA-SHA2/SHAKE-192f | 48         | 96          | 35664     |            |               |
+| SLH-DSA-SHA2/SHAKE-256s | 64         | 128         | 29792     |            |               |
+| SLH-DSA-SHA2/SHAKE-256f | 64         | 128         | 49856     |            |               |
 | ML-KEM-768              | 1184       | 64 (seed)   |           | 1088       | 32            |
 
 The ML-KEM-768 private key is the 64-byte seed (`d || z`, FIPS 203). The 2400-byte
@@ -77,7 +82,6 @@ and `fips205` crates (used for the check only; they are not dependencies).
 ## Open decisions
 
 - Library for ML-DSA, and whether to support ML-DSA-44 next to ML-DSA-65.
-- Final SLH-DSA and ML-KEM parameter sets.
 - Seeded key generation for known-answer tests.
 - Hedged or deterministic signing.
 - Binding technology (WebAssembly or native addon).
