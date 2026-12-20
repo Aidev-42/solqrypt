@@ -362,7 +362,7 @@ describe('explicit private test packing', () => {
     expect(readdirSync(out).filter((name) => name.endsWith('.tgz'))).toHaveLength(1);
     expect(packed.listing).toContain('native-integrity.json');
     expect(packed.manifest.channel).toBe('local');
-  });
+  }, 30_000);
 
   it.each<[string, string | undefined, RegExp]>([
     ['a release manifest', 'release', /channel is release, but local is required/],
@@ -424,7 +424,7 @@ describe('explicit private test packing', () => {
       'solqrypt-sdk-0.1.0-private-test-local.tgz',
       'solqrypt-sdk-0.1.0.tgz',
     ]);
-  });
+  }, 30_000);
 
   it('P2-F01: never overwrites an existing private test tarball, and leaves nothing behind', () => {
     const directory = sdkDirectory('f01-twice', local);

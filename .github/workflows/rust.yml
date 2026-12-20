@@ -2,7 +2,8 @@ name: Rust
 
 on:
   push:
-    branches: [main, milestone-2, milestone-3-slh-dsa, milestone-3.2-slh-dsa, milestone-4.1-sdk-api-wasm]
+    branches:
+      [main, milestone-2, milestone-3-slh-dsa, milestone-3.2-slh-dsa, milestone-4.1-sdk-api-wasm]
   pull_request:
 
 permissions:

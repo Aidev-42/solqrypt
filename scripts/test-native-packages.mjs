@@ -41,6 +41,7 @@ import {
   mkdtempSync,
   readFileSync,
   readdirSync,
+  realpathSync,
   rmSync,
   writeFileSync,
 } from 'node:fs';
@@ -360,19 +361,18 @@ record(
     ? `runtime=${loadReport?.runtime}`
     : loadResult.stderr.trim().split(/\r?\n/).slice(0, 3).join(' | '),
 );
-// Windows reports loaded modules with the extended-length prefix (\\?\C:\...), which the
-// expected path does not have, so the prefix is dropped before comparing.
-const normalize = (path) =>
-  path
-    .replace(/^\\\\\?\\/, '')
-    .replaceAll('\\', '/')
-    .toLowerCase();
+// The Windows runner can use a short (8.3) TEMP path while Node reports the long
+// path with an extended-length prefix. Resolve both names before comparing.
+const canonicalAddonPath = (path) => {
+  const resolved = realpathSync.native(path);
+  return process.platform === 'win32' ? resolved.toLowerCase() : resolved;
+};
+const expectedAddon = canonicalAddonPath(join(installedPackage, ADDON_FILE));
+const loadedAddons = (loadReport?.loaded ?? []).map(canonicalAddonPath);
 record(
   'the addon that was loaded is the one inside the installed platform package',
-  (loadReport?.loaded ?? []).some(
-    (path) => normalize(path) === normalize(join(installedPackage, ADDON_FILE)),
-  ),
-  (loadReport?.loaded ?? []).join(', '),
+  loadedAddons.includes(expectedAddon),
+  `expected ${expectedAddon}, loaded ${loadedAddons.join(', ')}`,
 );
 
 // 4. SDK only: unavailable, no fallback.
