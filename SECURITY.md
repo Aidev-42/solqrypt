@@ -15,26 +15,27 @@ No version has been released. Only the `main` branch receives fixes.
 
 ## Reporting a vulnerability
 
-Please do not open a public issue, discussion or pull request for a suspected vulnerability.
+Please report suspected security vulnerabilities privately to
+[security@solqrypt.xyz](mailto:security@solqrypt.xyz).
 
-- **Preferred, once enabled:** GitHub private vulnerability reporting ("Security" tab, then
-  "Report a vulnerability"). GitHub offers this feature for public repositories. Until the
-  maintainer has enabled it for this repository and checked that the button appears, it is not
-  available.
-- **Until then:** contact the maintainer privately through the channel listed here.
+Do not disclose vulnerabilities through public issues, discussions,
+pull requests or social media before coordinated disclosure.
 
-  > **Outstanding maintainer decision:** no private contact channel is listed yet. The
-  > maintainer must add one (for example a dedicated address or another private channel of
-  > their choice) before the repository is made public, and keep it until GitHub private
-  > vulnerability reporting is enabled and verified.
+Please include, where applicable:
 
-Include the affected commit, a description, reproduction steps and the impact.
-No response time or bounty is promised.
+- The affected commit or version.
+- A description of the vulnerability.
+- Steps to reproduce the issue.
+- The affected platform and runtime.
+- The potential security impact.
 
-> Maintainers, publication sequence: (1) list a private contact channel above; (2) make the
-> repository public; (3) enable private vulnerability reporting in the repository's security
-> settings right away; (4) check that "Report a vulnerability" appears on the "Advisories" page;
-> (5) only then describe GitHub private vulnerability reporting as available here.
+Do not include real private keys, seed phrases, passwords, access tokens
+or other sensitive information. Use synthetic test data whenever possible.
+
+GitHub private vulnerability reporting will be listed here once it has
+been enabled and verified.
+
+No response time or bug bounty is promised.
 
 ## Scope
 
