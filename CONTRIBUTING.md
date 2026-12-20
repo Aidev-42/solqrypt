@@ -33,6 +33,27 @@ cargo deny check
 npm ci && npm run check && npm audit
 ```
 
+Before the TypeScript checks, build the runtimes and the SDK. `npm run check` runs the tests
+before its own build step, and some Windows tests run the compiled SDK:
+
+```bash
+npm run build:node && npm run build:wasm && npm run build
+npm run test:package && npm run test:native-packages && npm run test:browser
+```
+
+Outside Linux, set `CHROME` to a Chromium-based browser for the browser tests. The workflow,
+including the expected refusal of `npm pack` with a local integrity manifest, is in
+[docs/native-integrity.md](docs/native-integrity.md).
+
+## Native addon integrity
+
+- Never commit `sdk/typescript/native-integrity.json`, built addons or WebAssembly artifacts.
+- Never edit a manifest by hand. `npm run build:node` writes the local one, and
+  `scripts/native-manifest.mjs` generates a release one from explicit artifact files.
+- Pack local builds only with `npm run pack:private-test`.
+- Changes to the native loader or to these scripts must keep the order "verify, then load" and
+  must add tests showing that the loader is not reached after a refusal.
+
 ## Conventions
 
 - `unsafe` Rust is forbidden by the workspace lints.

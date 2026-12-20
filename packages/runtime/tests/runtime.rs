@@ -101,7 +101,20 @@ fn capabilities_report_exactly_the_linked_backends() {
     for capability in all {
         let expected = matches!(
             capability.algorithm.name(),
-            "ML-DSA-65" | "ML-KEM-768" | "SLH-DSA-SHA2-128s" | "SLH-DSA-SHAKE-128s"
+            "ML-DSA-65"
+                | "ML-KEM-768"
+                | "SLH-DSA-SHA2-128s"
+                | "SLH-DSA-SHAKE-128s"
+                | "SLH-DSA-SHA2-128f"
+                | "SLH-DSA-SHAKE-128f"
+                | "SLH-DSA-SHA2-192s"
+                | "SLH-DSA-SHAKE-192s"
+                | "SLH-DSA-SHA2-192f"
+                | "SLH-DSA-SHAKE-192f"
+                | "SLH-DSA-SHA2-256s"
+                | "SLH-DSA-SHAKE-256s"
+                | "SLH-DSA-SHA2-256f"
+                | "SLH-DSA-SHAKE-256f"
         );
         assert_eq!(capability.linked, expected, "{}", capability.algorithm);
     }
@@ -114,6 +127,16 @@ fn self_test_passes_for_all_linked_algorithms() -> TestResult {
         "ML-KEM-768",
         "SLH-DSA-SHA2-128s",
         "SLH-DSA-SHAKE-128s",
+        "SLH-DSA-SHA2-128f",
+        "SLH-DSA-SHAKE-128f",
+        "SLH-DSA-SHA2-192s",
+        "SLH-DSA-SHAKE-192s",
+        "SLH-DSA-SHA2-192f",
+        "SLH-DSA-SHAKE-192f",
+        "SLH-DSA-SHA2-256s",
+        "SLH-DSA-SHAKE-256s",
+        "SLH-DSA-SHA2-256f",
+        "SLH-DSA-SHAKE-256f",
     ] {
         self_test(algorithm(name))?;
     }
@@ -123,17 +146,32 @@ fn self_test_passes_for_all_linked_algorithms() -> TestResult {
 
 #[test]
 fn slh_dsa_algorithms_round_trip_and_reject_modified_inputs() -> TestResult {
-    for name in ["SLH-DSA-SHA2-128s", "SLH-DSA-SHAKE-128s"] {
+    let cases = [
+        ("SLH-DSA-SHA2-128s", 32, 7856),
+        ("SLH-DSA-SHAKE-128s", 32, 7856),
+        ("SLH-DSA-SHA2-128f", 32, 17088),
+        ("SLH-DSA-SHAKE-128f", 32, 17088),
+        ("SLH-DSA-SHA2-192s", 48, 16224),
+        ("SLH-DSA-SHAKE-192s", 48, 16224),
+        ("SLH-DSA-SHA2-192f", 48, 35664),
+        ("SLH-DSA-SHAKE-192f", 48, 35664),
+        ("SLH-DSA-SHA2-256s", 64, 29792),
+        ("SLH-DSA-SHAKE-256s", 64, 29792),
+        ("SLH-DSA-SHA2-256f", 64, 49856),
+        ("SLH-DSA-SHAKE-256f", 64, 49856),
+    ];
+
+    for (name, public_key_len, signature_len) in cases {
         let algorithm = algorithm(name);
         let (public_key, key) = generate_key_pair(algorithm)?;
 
-        assert_eq!(public_key.len(), 32, "{name}");
+        assert_eq!(public_key.len(), public_key_len, "{name}");
         assert_eq!(key.algorithm(), algorithm);
 
         let message = b"SLH-DSA runtime integration test";
         let signature = sign(&key, message, b"runtime-context")?;
 
-        assert_eq!(signature.len(), 7856, "{name}");
+        assert_eq!(signature.len(), signature_len, "{name}");
 
         verify(
             algorithm,
@@ -339,7 +377,22 @@ fn kem_uses_implicit_rejection_and_checks_lengths() -> TestResult {
 
 #[test]
 fn key_generation_is_not_deterministic() -> TestResult {
-    for name in ["ML-DSA-65", "ML-KEM-768"] {
+    for name in [
+        "ML-DSA-65",
+        "ML-KEM-768",
+        "SLH-DSA-SHA2-128s",
+        "SLH-DSA-SHAKE-128s",
+        "SLH-DSA-SHA2-128f",
+        "SLH-DSA-SHAKE-128f",
+        "SLH-DSA-SHA2-192s",
+        "SLH-DSA-SHAKE-192s",
+        "SLH-DSA-SHA2-192f",
+        "SLH-DSA-SHAKE-192f",
+        "SLH-DSA-SHA2-256s",
+        "SLH-DSA-SHAKE-256s",
+        "SLH-DSA-SHA2-256f",
+        "SLH-DSA-SHAKE-256f",
+    ] {
         let (first, _first_key) = generate_key_pair(algorithm(name))?;
         let (second, _second_key) = generate_key_pair(algorithm(name))?;
         assert_ne!(first, second, "{name}");
@@ -372,7 +425,20 @@ fn destroyed_private_key_handles_are_unusable() -> TestResult {
         ErrorCode::HandleDestroyed
     );
 
-    for name in ["SLH-DSA-SHA2-128s", "SLH-DSA-SHAKE-128s"] {
+    for name in [
+        "SLH-DSA-SHA2-128s",
+        "SLH-DSA-SHAKE-128s",
+        "SLH-DSA-SHA2-128f",
+        "SLH-DSA-SHAKE-128f",
+        "SLH-DSA-SHA2-192s",
+        "SLH-DSA-SHAKE-192s",
+        "SLH-DSA-SHA2-192f",
+        "SLH-DSA-SHAKE-192f",
+        "SLH-DSA-SHA2-256s",
+        "SLH-DSA-SHAKE-256s",
+        "SLH-DSA-SHA2-256f",
+        "SLH-DSA-SHAKE-256f",
+    ] {
         let (_, mut slh_key) = generate_key_pair(algorithm(name))?;
         assert!(!slh_key.is_destroyed(), "{name}");
 
@@ -465,7 +531,20 @@ fn keystore_round_trip_restores_working_keys() -> TestResult {
         b"",
     )?;
 
-    for name in ["SLH-DSA-SHA2-128s", "SLH-DSA-SHAKE-128s"] {
+    for name in [
+        "SLH-DSA-SHA2-128s",
+        "SLH-DSA-SHAKE-128s",
+        "SLH-DSA-SHA2-128f",
+        "SLH-DSA-SHAKE-128f",
+        "SLH-DSA-SHA2-192s",
+        "SLH-DSA-SHAKE-192s",
+        "SLH-DSA-SHA2-192f",
+        "SLH-DSA-SHAKE-192f",
+        "SLH-DSA-SHA2-256s",
+        "SLH-DSA-SHAKE-256s",
+        "SLH-DSA-SHA2-256f",
+        "SLH-DSA-SHAKE-256f",
+    ] {
         let slh_algorithm = algorithm(name);
         let (slh_public_key, slh_key) = generate_key_pair(slh_algorithm)?;
         let sealed = seal_private_key(&slh_key, PASSWORD)?;

@@ -122,7 +122,7 @@ macro_rules! define_slh_dsa_backend {
 
         /// SLH-DSA signature.
         #[derive(Clone, Debug)]
-        pub struct $signature([u8; $backend::SIG_LEN]);
+        pub struct $signature(Box<[u8; $backend::SIG_LEN]>);
 
         impl Encode for $signature {
             fn algorithm(&self) -> AlgorithmId {
@@ -130,7 +130,7 @@ macro_rules! define_slh_dsa_backend {
             }
 
             fn as_bytes(&self) -> &[u8] {
-                &self.0
+                &self.0[..]
             }
         }
 
@@ -145,8 +145,8 @@ macro_rules! define_slh_dsa_backend {
 
                 validate_len(algorithm, ObjectKind::Signature, bytes)?;
 
-                let mut encoded = [0_u8; $backend::SIG_LEN];
-                encoded.copy_from_slice(bytes);
+                let encoded = bytes.to_vec().into_boxed_slice();
+                let encoded = encoded.try_into().map_err(|_| Error::InvalidEncoding)?;
 
                 // Signature validity is determined by verification, not decoding.
                 Ok(Self(encoded))
@@ -189,7 +189,7 @@ macro_rules! define_slh_dsa_backend {
                     .try_sign(message, context.as_bytes(), true)
                     .map_err(|_| Error::Backend)?;
 
-                Ok($signature(signature))
+                Ok($signature(Box::new(signature)))
             }
 
             fn verify(
@@ -231,6 +231,105 @@ define_slh_dsa_backend!(
     SlhDsaShake128s
 );
 
+define_slh_dsa_backend!(
+    slh_dsa_sha2_128f,
+    SlhDsaSha2_128f,
+    SlhDsaSha2_128fPublicKey,
+    SlhDsaSha2_128fPrivateKey,
+    SlhDsaSha2_128fSignature,
+    slh_dsa_sha2_128f_algorithm_id,
+    SlhDsaSha2_128f
+);
+
+define_slh_dsa_backend!(
+    slh_dsa_shake_128f,
+    SlhDsaShake128f,
+    SlhDsaShake128fPublicKey,
+    SlhDsaShake128fPrivateKey,
+    SlhDsaShake128fSignature,
+    slh_dsa_shake_128f_algorithm_id,
+    SlhDsaShake128f
+);
+
+define_slh_dsa_backend!(
+    slh_dsa_sha2_192s,
+    SlhDsaSha2_192s,
+    SlhDsaSha2_192sPublicKey,
+    SlhDsaSha2_192sPrivateKey,
+    SlhDsaSha2_192sSignature,
+    slh_dsa_sha2_192s_algorithm_id,
+    SlhDsaSha2_192s
+);
+
+define_slh_dsa_backend!(
+    slh_dsa_shake_192s,
+    SlhDsaShake192s,
+    SlhDsaShake192sPublicKey,
+    SlhDsaShake192sPrivateKey,
+    SlhDsaShake192sSignature,
+    slh_dsa_shake_192s_algorithm_id,
+    SlhDsaShake192s
+);
+
+define_slh_dsa_backend!(
+    slh_dsa_sha2_192f,
+    SlhDsaSha2_192f,
+    SlhDsaSha2_192fPublicKey,
+    SlhDsaSha2_192fPrivateKey,
+    SlhDsaSha2_192fSignature,
+    slh_dsa_sha2_192f_algorithm_id,
+    SlhDsaSha2_192f
+);
+
+define_slh_dsa_backend!(
+    slh_dsa_shake_192f,
+    SlhDsaShake192f,
+    SlhDsaShake192fPublicKey,
+    SlhDsaShake192fPrivateKey,
+    SlhDsaShake192fSignature,
+    slh_dsa_shake_192f_algorithm_id,
+    SlhDsaShake192f
+);
+
+define_slh_dsa_backend!(
+    slh_dsa_sha2_256s,
+    SlhDsaSha2_256s,
+    SlhDsaSha2_256sPublicKey,
+    SlhDsaSha2_256sPrivateKey,
+    SlhDsaSha2_256sSignature,
+    slh_dsa_sha2_256s_algorithm_id,
+    SlhDsaSha2_256s
+);
+
+define_slh_dsa_backend!(
+    slh_dsa_shake_256s,
+    SlhDsaShake256s,
+    SlhDsaShake256sPublicKey,
+    SlhDsaShake256sPrivateKey,
+    SlhDsaShake256sSignature,
+    slh_dsa_shake_256s_algorithm_id,
+    SlhDsaShake256s
+);
+
+define_slh_dsa_backend!(
+    slh_dsa_sha2_256f,
+    SlhDsaSha2_256f,
+    SlhDsaSha2_256fPublicKey,
+    SlhDsaSha2_256fPrivateKey,
+    SlhDsaSha2_256fSignature,
+    slh_dsa_sha2_256f_algorithm_id,
+    SlhDsaSha2_256f
+);
+
+define_slh_dsa_backend!(
+    slh_dsa_shake_256f,
+    SlhDsaShake256f,
+    SlhDsaShake256fPublicKey,
+    SlhDsaShake256fPrivateKey,
+    SlhDsaShake256fSignature,
+    slh_dsa_shake_256f_algorithm_id,
+    SlhDsaShake256f
+);
 #[cfg(test)]
 mod tests {
     use super::*;

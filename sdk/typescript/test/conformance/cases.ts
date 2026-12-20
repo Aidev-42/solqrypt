@@ -10,6 +10,7 @@
 
 import {
   ALGORITHMS,
+  type AlgorithmName,
   type SignatureAlgorithmName,
   type Backend,
   type PrivateKeyHandle,
@@ -46,6 +47,11 @@ export interface ConformanceCase {
   readonly name: string;
   run(context: ConformanceContext): Promise<void>;
 }
+
+/** Every FIPS 205 entry of the registry, in registry order (12 variants). */
+const SLH_DSA_ALGORITHMS = (Object.keys(ALGORITHMS) as AlgorithmName[]).filter(
+  (name): name is SignatureAlgorithmName => ALGORITHMS[name].standard === 'FIPS 205',
+);
 
 const encoder = new TextEncoder();
 const text = (value: string): Uint8Array => encoder.encode(value);
@@ -144,9 +150,9 @@ export const conformanceCases: readonly ConformanceCase[] = [
     },
   },
   {
-    name: 'SLH-DSA algorithms sign and verify with the documented sizes',
+    name: 'All 12 SLH-DSA variants sign and verify with the documented sizes',
     async run({ backend }) {
-      for (const algorithm of ['SLH-DSA-SHA2-128s', 'SLH-DSA-SHAKE-128s'] as const) {
+      for (const algorithm of SLH_DSA_ALGORITHMS) {
         const { scheme, pair } = await signatureKeys(backend, algorithm);
 
         check(sameName(pair.publicKey.algorithm, algorithm), `${algorithm} public key algorithm`);
@@ -459,9 +465,9 @@ export const conformanceCases: readonly ConformanceCase[] = [
     },
   },
   {
-    name: 'Keystore v1 round trips preserve both SLH-DSA keys',
+    name: 'Keystore v1 round trips preserve the keys of all 12 SLH-DSA variants',
     async run({ backend }) {
-      for (const algorithm of ['SLH-DSA-SHA2-128s', 'SLH-DSA-SHAKE-128s'] as const) {
+      for (const algorithm of SLH_DSA_ALGORITHMS) {
         const { scheme, pair } = await signatureKeys(backend, algorithm);
 
         const encrypted = await backend.keystore.seal(pair.privateKey, PASSWORD);

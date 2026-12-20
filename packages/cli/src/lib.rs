@@ -10,8 +10,15 @@ use std::{
 
 use solqrypt_backend_fips203::MlKem768Backend;
 use solqrypt_backend_fips204::MlDsa65;
+use solqrypt_backend_fips205::{
+    SlhDsaSha2_128f, SlhDsaSha2_128s, SlhDsaSha2_192f, SlhDsaSha2_192s, SlhDsaSha2_256f,
+    SlhDsaSha2_256s, SlhDsaShake128f, SlhDsaShake128s, SlhDsaShake192f, SlhDsaShake192s,
+    SlhDsaShake256f, SlhDsaShake256s,
+};
 use solqrypt_core::serialization::{Encode, expected_len};
-use solqrypt_core::{AlgorithmId, KeyEncapsulation, ObjectKind, PrivateKey, SignatureScheme};
+use solqrypt_core::{
+    AlgorithmId, KeyEncapsulation, ObjectKind, PrivateKey, SignatureAlgorithm, SignatureScheme,
+};
 use solqrypt_keystore::seal_private_key;
 use zeroize::Zeroizing;
 
@@ -30,6 +37,11 @@ Commands:
 Supported key generation algorithms:
   ML-DSA-65
   ML-KEM-768
+  SLH-DSA-SHA2-128s  SLH-DSA-SHA2-128f  SLH-DSA-SHA2-192s  SLH-DSA-SHA2-192f
+  SLH-DSA-SHA2-256s  SLH-DSA-SHA2-256f  SLH-DSA-SHAKE-128s SLH-DSA-SHAKE-128f
+  SLH-DSA-SHAKE-192s SLH-DSA-SHAKE-192f SLH-DSA-SHAKE-256s SLH-DSA-SHAKE-256f
+
+Implemented means a backend is linked. It is not a FIPS validation or certification.
 
 Generated keys are stored in the ./keys directory.
 Private keys are encrypted with a password.
@@ -110,16 +122,56 @@ pub fn run(arguments: &[&str]) -> Result<String, CliError> {
         [] | ["help" | "--help" | "-h"] => Ok(USAGE.to_owned()),
         ["version" | "--version" | "-V"] => Ok(format!("solqrypt {}\n", env!("CARGO_PKG_VERSION"))),
         ["algorithms"] => Ok(algorithm_table()),
-        ["keygen", "--algorithm", "ML-DSA-65"] => generate_ml_dsa_keypair(),
         ["keygen", "--algorithm", "ML-KEM-768"] => generate_ml_kem_keypair(),
+        ["keygen", "--algorithm", name] => {
+            generate_signature_keypair(name).unwrap_or(Err(CliError::Usage(UsageError)))
+        }
         _ => Err(CliError::Usage(UsageError)),
     }
 }
 
+/// Declares the signature backends linked into the CLI once, so that availability
+/// reporting and key generation cannot disagree.
+macro_rules! linked_signature_schemes {
+    ($($scheme:ty),+ $(,)?) => {
+        /// Reports whether a signature backend is linked for a parameter set.
+        fn is_signature_backend_linked(algorithm: SignatureAlgorithm) -> bool {
+            false $(|| algorithm == <$scheme as SignatureScheme>::ALGORITHM)+
+        }
+
+        /// Generates and stores a key pair for a linked signature algorithm name.
+        /// Returns `None` when the name is not a linked signature algorithm.
+        fn generate_signature_keypair(name: &str) -> Option<Result<String, CliError>> {
+            $(
+                if name == <$scheme as SignatureScheme>::ALGORITHM.name() {
+                    return Some(generate_signature_keypair_for::<$scheme>());
+                }
+            )+
+            None
+        }
+    };
+}
+
+linked_signature_schemes!(
+    MlDsa65,
+    SlhDsaSha2_128s,
+    SlhDsaShake128s,
+    SlhDsaSha2_128f,
+    SlhDsaShake128f,
+    SlhDsaSha2_192s,
+    SlhDsaShake192s,
+    SlhDsaSha2_192f,
+    SlhDsaShake192f,
+    SlhDsaSha2_256s,
+    SlhDsaShake256s,
+    SlhDsaSha2_256f,
+    SlhDsaShake256f,
+);
+
 /// Reports whether a concrete backend is linked for an algorithm.
 fn is_backend_available(algorithm: AlgorithmId) -> bool {
     match algorithm {
-        AlgorithmId::Signature(signature) => signature == <MlDsa65 as SignatureScheme>::ALGORITHM,
+        AlgorithmId::Signature(signature) => is_signature_backend_linked(signature),
         AlgorithmId::Kem(kem) => kem == <MlKem768Backend as KeyEncapsulation>::ALGORITHM,
     }
 }
@@ -168,21 +220,16 @@ fn ensure_key_directory_available(parent: &Path, algorithm: &str) -> Result<(), 
     }
 }
 
-fn generate_ml_dsa_keypair() -> Result<String, CliError> {
-    ensure_key_directory_available(Path::new("keys"), "ML-DSA-65")?;
+fn generate_signature_keypair_for<S: SignatureScheme>() -> Result<String, CliError> {
+    let name = S::ALGORITHM.name();
+    ensure_key_directory_available(Path::new("keys"), name)?;
 
     let password = prompt_and_confirm_password()?;
 
-    let keypair = MlDsa65::generate_keypair().map_err(|error| {
-        CliError::Operation(format!("ML-DSA-65 key generation failed: {error}"))
-    })?;
+    let keypair = S::generate_keypair()
+        .map_err(|error| CliError::Operation(format!("{name} key generation failed: {error}")))?;
 
-    persist_keypair(
-        "ML-DSA-65",
-        &keypair.public,
-        &keypair.private,
-        password.as_bytes(),
-    )
+    persist_keypair(name, &keypair.public, &keypair.private, password.as_bytes())
 }
 
 fn generate_ml_kem_keypair() -> Result<String, CliError> {
@@ -446,6 +493,14 @@ mod tests {
 
     use solqrypt_backend_fips203::{MlKem768Backend, MlKem768PrivateKey};
     use solqrypt_backend_fips204::{MlDsa65, MlDsa65PrivateKey};
+    use solqrypt_backend_fips205::{
+        SlhDsaSha2_128f, SlhDsaSha2_128fPrivateKey, SlhDsaSha2_128s, SlhDsaSha2_128sPrivateKey,
+        SlhDsaSha2_192f, SlhDsaSha2_192fPrivateKey, SlhDsaSha2_192s, SlhDsaSha2_192sPrivateKey,
+        SlhDsaSha2_256f, SlhDsaSha2_256fPrivateKey, SlhDsaSha2_256s, SlhDsaSha2_256sPrivateKey,
+        SlhDsaShake128f, SlhDsaShake128fPrivateKey, SlhDsaShake128s, SlhDsaShake128sPrivateKey,
+        SlhDsaShake192f, SlhDsaShake192fPrivateKey, SlhDsaShake192s, SlhDsaShake192sPrivateKey,
+        SlhDsaShake256f, SlhDsaShake256fPrivateKey, SlhDsaShake256s, SlhDsaShake256sPrivateKey,
+    };
     use solqrypt_keystore::open_private_key;
 
     use super::*;
@@ -482,12 +537,18 @@ mod tests {
     fn reports_only_linked_backends_as_implemented() {
         let output = run(&["algorithms"]).unwrap();
 
-        let expected = [
-            ("ML-DSA-65", "yes"),
-            ("SLH-DSA-SHA2-128s", "no"),
-            ("SLH-DSA-SHAKE-128s", "no"),
-            ("ML-KEM-768", "yes"),
-        ];
+        // Every registry entry has a linked backend: ML-DSA-65, ML-KEM-768 and 12 SLH-DSA.
+        let expected: Vec<(&str, &str)> = AlgorithmId::all()
+            .map(|algorithm| (algorithm.name(), "yes"))
+            .collect();
+        assert_eq!(expected.len(), 14);
+        assert_eq!(
+            expected
+                .iter()
+                .filter(|(name, _)| name.starts_with("SLH-DSA-"))
+                .count(),
+            12
+        );
 
         for (name, status) in expected {
             let line = output
@@ -789,5 +850,99 @@ mod tests {
             restored_bytes.expose_secret(),
             original_private_key.expose_secret()
         );
+    }
+
+    #[test]
+    fn reports_exactly_fourteen_algorithms_all_implemented() {
+        let output = run(&["algorithms"]).unwrap();
+        let rows: Vec<&str> = output.lines().skip(1).collect();
+
+        assert_eq!(rows.len(), 14);
+        assert!(rows.iter().all(|row| row.ends_with("yes")));
+    }
+
+    #[test]
+    fn keygen_accepts_every_signature_name_and_rejects_unknown_names() {
+        // Only names are checked here: key generation itself needs a terminal for the
+        // password prompt, so unknown names are the only inputs that return early.
+        for name in ["ML-DSA-44", "SLH-DSA-SHA2-128", "slh-dsa-sha2-128s", ""] {
+            assert!(
+                matches!(
+                    run(&["keygen", "--algorithm", name]),
+                    Err(CliError::Usage(_))
+                ),
+                "{name} must be rejected as a usage error"
+            );
+        }
+
+        for algorithm in AlgorithmId::all() {
+            if let AlgorithmId::Signature(signature) = algorithm {
+                assert!(
+                    is_signature_backend_linked(signature),
+                    "{} must be dispatchable",
+                    signature.name()
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn usage_lists_every_implemented_algorithm_and_disclaims_certification() {
+        for algorithm in AlgorithmId::all() {
+            assert!(USAGE.contains(algorithm.name()), "{}", algorithm.name());
+        }
+        assert!(USAGE.contains("not a FIPS validation or certification"));
+    }
+
+    macro_rules! persist_round_trip_tests {
+        ($($test:ident: $scheme:ty, $private:ty;)+) => {$(
+            #[test]
+            fn $test() {
+                let directory = TestDirectory::new();
+                let keypair = <$scheme>::generate_keypair().unwrap();
+                let name = <$scheme as SignatureScheme>::ALGORITHM.name();
+                let original = keypair.private.export().unwrap();
+
+                persist_keypair_in(
+                    directory.path(),
+                    name,
+                    &keypair.public,
+                    &keypair.private,
+                    TEST_PASSWORD,
+                )
+                .unwrap();
+
+                let key_directory = directory.path().join(name);
+                let public_file = fs::read(key_directory.join("public.pub")).unwrap();
+                let encrypted = fs::read(key_directory.join("private.sqk")).unwrap();
+
+                assert_eq!(
+                    public_file,
+                    encode_public_key(name, keypair.public.as_bytes()).unwrap()
+                );
+                assert_ne!(encrypted, original.expose_secret());
+
+                let restored = open_private_key::<$private>(&encrypted, TEST_PASSWORD).unwrap();
+                assert_eq!(
+                    restored.export().unwrap().expose_secret(),
+                    original.expose_secret()
+                );
+            }
+        )+};
+    }
+
+    persist_round_trip_tests! {
+        persists_slh_dsa_sha2_128s: SlhDsaSha2_128s, SlhDsaSha2_128sPrivateKey;
+        persists_slh_dsa_shake_128s: SlhDsaShake128s, SlhDsaShake128sPrivateKey;
+        persists_slh_dsa_sha2_128f: SlhDsaSha2_128f, SlhDsaSha2_128fPrivateKey;
+        persists_slh_dsa_shake_128f: SlhDsaShake128f, SlhDsaShake128fPrivateKey;
+        persists_slh_dsa_sha2_192s: SlhDsaSha2_192s, SlhDsaSha2_192sPrivateKey;
+        persists_slh_dsa_shake_192s: SlhDsaShake192s, SlhDsaShake192sPrivateKey;
+        persists_slh_dsa_sha2_192f: SlhDsaSha2_192f, SlhDsaSha2_192fPrivateKey;
+        persists_slh_dsa_shake_192f: SlhDsaShake192f, SlhDsaShake192fPrivateKey;
+        persists_slh_dsa_sha2_256s: SlhDsaSha2_256s, SlhDsaSha2_256sPrivateKey;
+        persists_slh_dsa_shake_256s: SlhDsaShake256s, SlhDsaShake256sPrivateKey;
+        persists_slh_dsa_sha2_256f: SlhDsaSha2_256f, SlhDsaSha2_256fPrivateKey;
+        persists_slh_dsa_shake_256f: SlhDsaShake256f, SlhDsaShake256fPrivateKey;
     }
 }

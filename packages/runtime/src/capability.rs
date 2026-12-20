@@ -2,7 +2,11 @@
 
 use solqrypt_backend_fips203::MlKem768Backend;
 use solqrypt_backend_fips204::MlDsa65;
-use solqrypt_backend_fips205::{SlhDsaSha2_128s, SlhDsaShake128s};
+use solqrypt_backend_fips205::{
+    SlhDsaSha2_128f, SlhDsaSha2_128s, SlhDsaSha2_192f, SlhDsaSha2_192s, SlhDsaSha2_256f,
+    SlhDsaSha2_256s, SlhDsaShake128f, SlhDsaShake128s, SlhDsaShake192f, SlhDsaShake192s,
+    SlhDsaShake256f, SlhDsaShake256s,
+};
 use solqrypt_core::{AlgorithmId, KeyEncapsulation, SignatureScheme};
 
 use crate::error::{ErrorCode, Result, RuntimeError};
@@ -28,6 +32,16 @@ fn is_linked(algorithm: AlgorithmId) -> bool {
             signature == <MlDsa65 as SignatureScheme>::ALGORITHM
                 || signature == <SlhDsaSha2_128s as SignatureScheme>::ALGORITHM
                 || signature == <SlhDsaShake128s as SignatureScheme>::ALGORITHM
+                || signature == <SlhDsaSha2_128f as SignatureScheme>::ALGORITHM
+                || signature == <SlhDsaShake128f as SignatureScheme>::ALGORITHM
+                || signature == <SlhDsaSha2_192s as SignatureScheme>::ALGORITHM
+                || signature == <SlhDsaShake192s as SignatureScheme>::ALGORITHM
+                || signature == <SlhDsaSha2_192f as SignatureScheme>::ALGORITHM
+                || signature == <SlhDsaShake192f as SignatureScheme>::ALGORITHM
+                || signature == <SlhDsaSha2_256s as SignatureScheme>::ALGORITHM
+                || signature == <SlhDsaShake256s as SignatureScheme>::ALGORITHM
+                || signature == <SlhDsaSha2_256f as SignatureScheme>::ALGORITHM
+                || signature == <SlhDsaShake256f as SignatureScheme>::ALGORITHM
         }
         AlgorithmId::Kem(kem) => kem == <MlKem768Backend as KeyEncapsulation>::ALGORITHM,
     }

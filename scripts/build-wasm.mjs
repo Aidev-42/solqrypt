@@ -17,12 +17,18 @@
 // diagnostics only. A module produced by anything other than the standard flow above
 // must never be described as a verified build of the standard target.
 //
+// Step 1 passes `--remap-path-prefix` for the workspace and the Cargo registry (see
+// scripts/remap-paths.mjs), keeping any RUSTFLAGS / CARGO_ENCODED_RUSTFLAGS you set. The
+// `--input` flow does not build, so it cannot remap anything.
+//
 // The artifacts are not committed and not published.
 
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { remappedCargoEnvironment } from './remap-paths.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outDirectory = join(root, 'sdk', 'typescript', 'wasm');
@@ -65,8 +71,12 @@ if (inputPath === undefined) {
   if (profile === 'release') {
     buildArguments.push('--release');
   }
+  // Absolute source paths (the Cargo registry, the workspace) are remapped to stable prefixes
+  // so that they are not embedded in the module. See scripts/remap-paths.mjs. A configuration
+  // problem is reported as such, before cargo runs.
+  const buildEnvironment = remappedCargoEnvironment({ root });
   try {
-    execFileSync('cargo', buildArguments, { cwd: root, stdio: 'inherit' });
+    execFileSync('cargo', buildArguments, { cwd: root, stdio: 'inherit', env: buildEnvironment });
   } catch (error) {
     console.error(
       'The cargo build failed. If the target is missing, run: rustup target add wasm32-unknown-unknown',

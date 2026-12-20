@@ -13,17 +13,26 @@
     },
     "./node": {
       "types": "./dist/node.d.ts",
-      "default": "./dist/node.js"
+      "node": "./dist/node.js"
     },
     "./wasm": {
       "types": "./dist/wasm.d.ts",
       "default": "./dist/wasm.js"
     },
+    "./wasm/glue": {
+      "types": "./types/wasm-glue.d.ts",
+      "default": "./wasm/solqrypt_wasm.js"
+    },
+    "./wasm/module": "./wasm/solqrypt_wasm_bg.wasm",
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
-    "src"
+    "native-integrity.json",
+    "src",
+    "types",
+    "wasm/solqrypt_wasm.js",
+    "wasm/solqrypt_wasm_bg.wasm"
   ],
   "engines": {
     "node": "^22.13.0 || ^24.0.0 || >=26.0.0"
@@ -31,6 +40,7 @@
   "scripts": {
     "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.build.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepack": "node ../../scripts/check-package-artifacts.mjs"
   }
 }

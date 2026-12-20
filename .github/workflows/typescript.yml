@@ -2,7 +2,7 @@ name: TypeScript
 
 on:
   push:
-    branches: [main, milestone-2]
+    branches: [main, milestone-2, milestone-3.2-slh-dsa, milestone-4.1-sdk-api-wasm]
   pull_request:
 
 permissions:
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   checks:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -40,5 +40,5 @@ jobs:
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm run test
       - run: npm run build
+      - run: npm run test

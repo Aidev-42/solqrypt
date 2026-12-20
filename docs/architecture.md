@@ -1,7 +1,12 @@
 # Architecture
 
-Status: Milestone 2 (under review). This document describes boundaries. The
-runtime layers added in Milestone 2 are described in [runtimes.md](runtimes.md).
+Status: Milestone 4.2.1b. Experimental and not independently security-audited. This
+document describes boundaries. The runtime layers added in Milestone 2 and the SLH-DSA
+backend added in Milestone 3 are described in [runtimes.md](runtimes.md); the integrity
+verification of the Node.js native addon (Milestone 4.2.1b) is described in
+[native-integrity.md](native-integrity.md). The
+FIPS 203, 204 and 205 backends follow the standards but are not FIPS validated or
+certified.
 
 ## Goals
 
@@ -55,6 +60,11 @@ imply that it, or any backend, can run on Solana.
 | ----------------------- | ---------- | ----------- | --------- | ---------- | ------------- |
 | ML-DSA-65               | 1952       | 4032        | 3309      |            |               |
 | SLH-DSA-SHA2/SHAKE-128s | 32         | 64          | 7856      |            |               |
+| SLH-DSA-SHA2/SHAKE-128f | 32         | 64          | 17088     |            |               |
+| SLH-DSA-SHA2/SHAKE-192s | 48         | 96          | 16224     |            |               |
+| SLH-DSA-SHA2/SHAKE-192f | 48         | 96          | 35664     |            |               |
+| SLH-DSA-SHA2/SHAKE-256s | 64         | 128         | 29792     |            |               |
+| SLH-DSA-SHA2/SHAKE-256f | 64         | 128         | 49856     |            |               |
 | ML-KEM-768              | 1184       | 64 (seed)   |           | 1088       | 32            |
 
 The ML-KEM-768 private key is the 64-byte seed (`d || z`, FIPS 203). The 2400-byte
@@ -70,14 +80,17 @@ and `fips205` crates (used for the check only; they are not dependencies).
 - Unit tests next to the code.
 - Integration tests in each crate's `tests/` directory and in `sdk/typescript/test/`.
 - `tests/fixtures/algorithms.tsv` keeps the Rust and TypeScript registries equal.
-- The traits have no implementation, so their ergonomics are **unvalidated**.
-  Expect adjustments when the first backend is written. No mock cryptography is
-  used to exercise them.
+- The traits are implemented by the FIPS 203, 204 and 205 backends, and the same
+  conformance cases run against the native addon and WebAssembly. No mock cryptography is
+  used. Official NIST/ACVP known-answer vectors are not part of the suite yet.
 
 ## Open decisions
 
-- Library for ML-DSA, and whether to support ML-DSA-44 next to ML-DSA-65.
-- Final SLH-DSA and ML-KEM parameter sets.
+- Whether to support ML-DSA-44 next to ML-DSA-65.
 - Seeded key generation for known-answer tests.
-- Hedged or deterministic signing.
-- Binding technology (WebAssembly or native addon).
+- Documenting whether ML-DSA-65 signing is hedged or deterministic (the backend calls the
+  `fips204` crate's default signing function; this document makes no claim about it).
+
+Decided since this list was first written: the backend libraries (`fips203`, `fips204`,
+`fips205`), hedged (randomized) SLH-DSA signing, and both binding technologies, a Node.js native addon
+and WebAssembly ([ADR 0006](adr/0006-runtimes.md)).

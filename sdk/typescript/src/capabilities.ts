@@ -1,4 +1,4 @@
-import type { AlgorithmName } from './algorithms.js';
+import { ALGORITHMS, type AlgorithmName } from './algorithms.js';
 import type { SolQryptErrorCode } from './errors.js';
 
 /** Which implementation a backend runs on. */
@@ -28,12 +28,11 @@ export interface AlgorithmCapability {
 }
 
 /**
- * Algorithms with a cryptographic backend in this version. It must equal what the
- * Rust workspace links; a test compares it with the loaded artifact.
+ * Algorithms with a cryptographic backend in this version: all 14 registry entries
+ * (ML-DSA-65, ML-KEM-768 and the 12 SLH-DSA variants). Implementation support is not
+ * a FIPS validation or certification. It must equal what the Rust workspace links; a
+ * test compares it with the loaded artifact.
  */
-export const IMPLEMENTED_ALGORITHMS: readonly AlgorithmName[] = Object.freeze([
-  'ML-DSA-65',
-  'ML-KEM-768',
-  'SLH-DSA-SHA2-128s',
-  'SLH-DSA-SHAKE-128s',
-]);
+export const IMPLEMENTED_ALGORITHMS: readonly AlgorithmName[] = Object.freeze(
+  Object.keys(ALGORITHMS) as AlgorithmName[],
+);
