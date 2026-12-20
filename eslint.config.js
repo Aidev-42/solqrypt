@@ -9,6 +9,8 @@ export default defineConfig(
     'target/',
     'sdk/typescript/native/',
     'sdk/typescript/wasm/',
+    // Hand-written declarations that point at the compiled `dist`; the package test type-checks them.
+    'sdk/typescript/types/',
     'sdk/typescript/.browser-build/',
   ]),
   js.configs.recommended,

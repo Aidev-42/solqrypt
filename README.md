@@ -2,7 +2,7 @@
 
 An open-source post-quantum security toolkit for the Solana ecosystem.
 
-> **Status: experimental (Milestone 3.3). Not independently security-audited.**
+> **Status: experimental (Milestone 4.2.1b). Not independently security-audited.**
 > SolQrypt performs real ML-DSA-65 and SLH-DSA (all 12 FIPS 205 variants) signing
 > and ML-KEM-768 key encapsulation through established libraries, from Rust, from
 > Node.js (native addon) and from browsers (WebAssembly). The algorithms follow
@@ -29,6 +29,11 @@ financial functionality.
   each with a linked backend, and the Keystore v1 format.
 - A shared Rust runtime with two bindings: a Node.js native addon and WebAssembly.
   See [docs/runtimes.md](docs/runtimes.md).
+- Integrity verification of the Node.js native addon before it is loaded: the SDK loads only
+  an addon whose size and SHA-256 match its own integrity manifest for the running host, with
+  extra directory checks on Windows. This narrows, but does not remove, the risks of loading
+  native code; see [docs/native-integrity.md](docs/native-integrity.md) for the trust model and
+  its limits.
 - A CLI that lists known algorithms and generates keys for all of them.
 - Tests, linting and CI configuration.
 
@@ -144,13 +149,17 @@ cargo test --workspace --locked   # very slow in debug builds, see below
 cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo run -p solqrypt-cli -- algorithms
 
+# Runtimes (see docs/runtimes.md and docs/native-integrity.md)
+npm run build:node       # Node.js native addon and its local integrity manifest
+npm run build:wasm       # WebAssembly; needs the wasm32-unknown-unknown target
+npm run build            # compiles the SDK; needed before the tests below
+
 # TypeScript (format, lint, type check, test, build)
 npm run check
 
-# Runtimes (see docs/runtimes.md)
-npm run build:node       # Node.js native addon
-npm run build:wasm       # WebAssembly; needs the wasm32-unknown-unknown target
-npm run test:browser     # conformance and interoperability in a Chromium-based browser
+npm run test:package          # packed SDK installed into a clean project
+npm run test:native-packages  # locally generated native platform package
+npm run test:browser          # conformance and interoperability in a Chromium-based browser (set CHROME outside Linux)
 
 # Dependencies
 cargo deny check
@@ -161,6 +170,11 @@ The SLH-DSA tests in `solqrypt-runtime` and `solqrypt-backend-fips205` take abou
 minutes in a debug build. CI runs them in release mode as the `test-crypto` job
 (`cargo test --release --locked -p solqrypt-runtime -p solqrypt-backend-fips205`) and
 runs every other package in `test-fast`; together the two jobs cover the whole workspace.
+
+With a local integrity manifest, `npm pack` in `sdk/typescript` is expected to fail: release
+packaging accepts only a release manifest. Local builds are packed with
+`npm run pack:private-test -- OUTPUT_DIRECTORY`, where `OUTPUT_DIRECTORY` is a directory of your
+choice.
 
 Both `Cargo.lock` and `package-lock.json` are committed. Use `--locked` and
 `npm ci` for reproducible dependency resolution. Bit-for-bit reproducible
@@ -220,11 +234,17 @@ because the SLH-DSA tests are very slow without compiler optimizations; see
 ML-DSA-44 is not implemented. Independent security review has not
 happened.
 
+The results of later milestones are recorded in [docs/runtimes.md](docs/runtimes.md) (package
+layout and native platform packages, Milestone 4.1) and in
+[docs/native-integrity.md](docs/native-integrity.md) (native addon integrity, Milestone
+4.2.1b). The GitHub Actions results above predate them.
+
 ## Security disclaimer
 
 SolQrypt is experimental software with no independent security audit. Using post-quantum algorithms in an application does **not**
 make a Solana account, wallet or transaction quantum-resistant: transactions
-are still authorized with Ed25519 signatures. See
+are still authorized with Ed25519 signatures. The native addon's integrity check does not make
+loading native code safe against an attacker who can change the SDK, the process or the host. See
 [SECURITY.md](SECURITY.md).
 
 ## Contributing

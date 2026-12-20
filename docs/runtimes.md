@@ -1,6 +1,6 @@
 # Runtimes: Node.js and WebAssembly
 
-Status: Milestone 3.3. Experimental and not independently security-audited. The
+Status: Milestone 4.2.1b. Experimental and not independently security-audited. The
 algorithms follow FIPS 203, 204 and 205; SolQrypt is not FIPS validated or certified and
 does not provide post-quantum protection for Solana accounts or wallets.
 
@@ -9,10 +9,12 @@ cryptographic implementation. It reaches the Rust core through one of two bindin
 that expose the same interface:
 
 ```text
- @solqrypt/sdk ── Backend ──┬── @solqrypt/sdk/node ──▶ packages/node (napi) ──┐
- (TypeScript)               └── @solqrypt/sdk/wasm ──▶ packages/wasm (wasm-bindgen) ──┤
-                                                                                 ▼
-                                    packages/runtime ──▶ backends + keystore ──▶ core
+ @solqrypt/sdk -- Backend --+-- @solqrypt/sdk/node --> packages/node (napi) ------------+
+ (TypeScript)               |                                                          |
+                            +-- @solqrypt/sdk/wasm --> packages/wasm (wasm-bindgen) ---+
+                                                                                       |
+                                                                                       v
+                                    packages/runtime --> backends + keystore --> core
 ```
 
 | Crate                    | Role                                                   | Unsafe code       |
@@ -106,20 +108,118 @@ Two scripts enforce this:
 ## Building and testing
 
 ```sh
-npm run build:node      # native addon (Rust toolchain from rust-toolchain.toml)
+npm run build:node      # native addon (Rust toolchain from rust-toolchain.toml) and local integrity manifest
 npm run build:wasm      # WebAssembly module and glue
+npm run build           # SDK to sdk/typescript/dist/; needed before npm test
 npm test                # unit, conformance, interoperability (Node.js)
 npm run test:browser    # conformance and interoperability in a Chromium-based browser
 ```
+
+`npm run build:node` also writes `sdk/typescript/native-integrity.json`, a `local` integrity
+manifest that pins the addon it just built. The Node.js entry point loads an addon only after
+checking it against that manifest. See [native-integrity.md](native-integrity.md) for the trust
+model, its limits and the development and release workflows.
 
 `build:wasm` needs the `wasm32-unknown-unknown` target and a `wasm-bindgen` command line
 whose version equals the pinned library (`=0.2.130`); the script checks this. Generated
 files go to `sdk/typescript/native/` and `sdk/typescript/wasm/` and are not committed.
 
-`test:browser` needs a system Chrome or compatible Chromium executable (set `CHROME` to override) and fails if it is
-missing. It runs the shared conformance cases inside the page, then exchanges keys,
+On a Rust host that links with MSVC (`*-windows-msvc`), a release `build:node` runs
+`cargo rustc -p solqrypt-node --locked --release -- -C link-arg=/Brepro`. The linker option
+reaches only the addon crate, not its dependencies, and is not added to `RUSTFLAGS`. With it,
+the PE timestamp and the debug-directory fields are derived from the content rather than the
+link time, and the PE carries a REPRO debug entry. On one Windows x64 machine, two clean builds
+in different directories with the same toolchain produced byte-identical addons with the
+option and different ones without it. Nothing more is claimed: other machines, toolchain
+versions and Visual Studio versions were not tested. Debug builds, other hosts
+(`*-windows-gnu`, Linux, macOS) and the WebAssembly build are unchanged. If the host cannot be
+read from `rustc -vV` on Windows, the build stops instead of continuing without the option.
+
+`build:node` builds the addon for the Rust host only. A Cargo build target set with
+`CARGO_BUILD_TARGET`, or with `build.target` in a Cargo configuration file (the repository, its
+parent directories or `CARGO_HOME`), is refused before anything is built, on every platform,
+even when it names the host. Such a setting makes Cargo write the addon to
+`target/<triple>/<profile>/`, so the script would otherwise copy a stale file from
+`target/<profile>/`. The check is textual and errs on the side of refusing; `target-dir` and
+`[target.<triple>]` tables are allowed. For the same reason, a Windows release build refuses a
+compiler override (`RUSTC`, `CARGO_BUILD_RUSTC` or `build.rustc`). The host it reads from
+`rustc -vV` must be the host of the compiler Cargo uses. The settings are never overridden:
+remove them for the build, or select the toolchain with rustup. Cross-compiling the addon is
+not supported by this script. `build:wasm` passes `--target wasm32-unknown-unknown` itself and
+is unaffected.
+
+On Linux, a release `build:node` needs GNU strip from GNU binutils on `PATH` (Debian and Ubuntu:
+the `binutils` package). It writes the addon with `strip --strip-all -o <destination>.partial`
+from Cargo's output, then renames the result to the destination. This removes the static symbol
+table (`.symtab`, `.strtab`) and keeps `.comment`. Cargo's own output is left as built.
+Measured on one Linux x64 machine (binutils 2.42), the executable code, read-only data, dynamic
+symbol table and `napi_register_module_v1` were byte-identical before and after stripping. Only
+the ELF header fields that describe the section-header table changed. If `strip` is missing,
+or its `--version` does not start with "GNU strip", the build stops before Cargo runs. Other
+strip programs are not used, and there is no fallback to an unstripped addon. Before a Linux
+release build starts, any addon already at the destination is moved to
+`target/solqrypt-previous-addon/`, outside the SDK. If the build then fails for any reason, the
+destination stays empty and the error says where the previous addon is. An old binary is
+therefore never left where the SDK and the platform packages take it from. Debug builds, other
+platforms and the WebAssembly build are not stripped. No minimum binutils version is claimed:
+another version may produce a file with a different hash.
+
+`test:browser` needs a system Chrome or compatible Chromium executable and fails if it is missing. Only
+standard Linux locations are searched: elsewhere, including Windows, set `CHROME` to the executable (for
+example Microsoft Edge or Brave); `test:package` uses the same variable. It runs the shared conformance cases inside the page, then exchanges keys,
 signatures, ciphertexts and Keystore files with the Node.js addon in both directions.
 Only digests of shared secrets are compared.
+
+## Package layout (Milestones 4.1.1, 4.1.2 and 4.1.3)
+
+`@solqrypt/sdk` stays `private` and is not published to npm. The package can be built and
+packed locally; its layout is:
+
+| Subpath                     | Target                                                   | Notes                                                  |
+| --------------------------- | -------------------------------------------------------- | ------------------------------------------------------ |
+| `@solqrypt/sdk`             | `dist/index.js`                                          | Registry, errors, validation. No runtime code.         |
+| `@solqrypt/sdk/node`        | `dist/node.js`                                           | Only under the `node` export condition.                |
+| `@solqrypt/sdk/wasm`        | `dist/wasm.js`                                           | `loadWasmBackend`. Imports nothing from Node.js.       |
+| `@solqrypt/sdk/wasm/glue`   | `wasm/solqrypt_wasm.js`, types in `types/wasm-glue.d.ts` | JavaScript glue generated by `wasm-bindgen`.           |
+| `@solqrypt/sdk/wasm/module` | `wasm/solqrypt_wasm_bg.wasm`                             | The compiled module, to be read or fetched by the app. |
+
+- The package is ESM only. There is no `require` condition and CommonJS is not supported.
+- `@solqrypt/sdk/node` has no `default` condition, so a bundler that targets a browser
+  does not silently include the Node.js entry. The Node.js entry is the only module that
+  imports Node.js built-ins.
+- The declarations do not need the DOM library or the Node.js type definitions. The
+  declarations that `wasm-bindgen` generates do reference DOM types, so they are not
+  packed; `types/wasm-glue.d.ts` describes the same functions with the types of
+  `@solqrypt/sdk/wasm`.
+- `npm pack` runs `scripts/check-package-artifacts.mjs` (`prepack`), which fails unless
+  `dist/` and the generated `wasm/` files exist and `native-integrity.json` is a valid
+  **release** integrity manifest for the exact SDK version. Build with `npm run build` and
+  `npm run build:wasm` first. The local manifest that `npm run build:node` writes is refused
+  here; a local build is packed only through the private test-packing workflow
+  (`scripts/private-test-pack.mjs`, used by `test:package` and `test:native-packages`).
+  `prepack` guards the documented workflow; it is not an unbypassable boundary, because npm
+  skips it with `--ignore-scripts`.
+- The SDK package does **not** contain the native addon: `native/` is not packed, and the SDK
+  declares no `optionalDependencies` and no install scripts. The addon is distributed as separate
+  platform packages (see "Native platform packages" below), which are generated locally and not
+  published.
+- The package ships the repository's MIT `LICENSE` (a byte-identical copy, checked by the tests) and its own `README.md`.
+  `npm run test:package` packs the SDK, installs the real tarball into a clean project and runs Node.js, TypeScript
+  and Chrome consumers against it (run `npm run build` and `npm run build:wasm` first). No bundler is exercised.
+- `WasmCompiledModule` is a weak structural type, so it needs neither the DOM nor Node.js type packages. It accepts a
+  `WebAssembly.Module` and rejects unrelated objects; both directions are covered by consumer compilation tests.
+- The `.wasm` artifact must come from the standard `wasm32-unknown-unknown` build (`npm run build:wasm`) before any
+  release. A build made with `-Zbuild-std` or `RUSTC_BOOTSTRAP=1` is a local workaround and is not a release artifact.
+
+| Item                                                                                                                 | Status                                                                     |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Export map, DOM-free declarations, packed file list, WebAssembly backend from packed files                           | Implemented and tested (Linux x64 glibc; Windows x64, see below)           |
+| Packed tarball installed into a clean project and used from a browser through an import map (`npm run test:package`) | Implemented and tested (Chrome 158 on Linux x64; Brave 159 on Windows x64) |
+| `./wasm/module` URL resolution in a bundler                                                                          | Implemented, not tested                                                    |
+| Browser run through the repository's own Chrome harness (not through the packed package)                             | Implemented and tested                                                     |
+| Native addon from locally generated platform packages (`npm run test:native-packages`)                               | Implemented and tested (Linux x64 glibc; Windows x64 MSVC, see below)      |
+| Publishing the SDK or the platform packages to npm                                                                   | Not available: all packages are `private`                                  |
+| CommonJS                                                                                                             | Unsupported                                                                |
 
 ### Verification results
 
@@ -141,6 +241,174 @@ cannot re-observe a GitHub Actions run.
 - Security: `cargo-deny` and `npm-audit` passed.
 
 This document records no CI test counts or durations, because none were observed here.
+
+### Native platform packages (Milestone 4.1.3)
+
+The native addon is shipped as one package per platform. These packages are `private`, are
+generated from an addon that was compiled beforehand, and are **not published**. Installing one
+compiles nothing and runs no script.
+
+| Package                               | Platform                                      | Status                                                                                                                                                                       |
+| ------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@solqrypt/sdk-native-linux-x64-gnu`  | Linux x64, glibc                              | Implemented. Generated, installed and loaded from tarballs on Linux x64 (glibc), Node.js 22.                                                                                 |
+| `@solqrypt/sdk-native-win32-x64-msvc` | Windows x64                                   | Implemented. Generated, installed and loaded from tarballs on one Windows x64 test machine (Node.js 26.14.0), as reported by the maintainer. See "Windows x64 verification". |
+| any other platform                    | macOS, Linux musl, arm64, ia32, other systems | **Unsupported.** No package exists; `loadNodeBackend()` fails with `RUNTIME_UNAVAILABLE`.                                                                                    |
+
+Generate a package with
+`node scripts/make-platform-package.mjs --addon ADDON_FILE --manifest sdk/typescript/native-integrity.json --out OUTPUT_DIRECTORY`
+(replace the uppercase names with paths) after `npm run build:node`, which writes the local integrity manifest. The command refuses an
+addon of the wrong binary format, a non-empty output directory, and an addon whose size and
+SHA-256 differ from the manifest entry of its target; `--release` also requires a release
+manifest. A package made from a local manifest is a private test package (its README says so). `npm run test:native-packages` generates the package of the current
+host, packs it and the SDK, installs both tarballs into a clean project and runs the checks
+below (it needs `npm run build`, `npm run build:wasm` and `npm run build:node` first).
+
+`loadNodeBackend()` looks for the addon in this order and stops at the first match:
+
+1. `options.addonPath`, if given. No other location is tried when it is wrong. A relative path is
+   resolved against `process.cwd()` (not against the SDK); an empty or non-string value is
+   rejected. Error messages give the resolved absolute path.
+2. The installed platform package of the host, found by Node.js module resolution from the SDK.
+   The package name comes from a fixed table, never from the environment. The package is used only
+   if its name, `os`, `cpu` and SolQrypt marker match the host and the addon file
+   (`solqrypt-node.node`, a constant) exists next to its `package.json`, and both its `version` and
+   the `solqrypt.sdkVersion` recorded in its marker equal the version of the SDK. A package that is
+   installed but does not match is an error: it is not skipped. The package counts as absent only
+   when no entry of its name exists in any directory that Node.js's resolver searches; an
+   incomplete package (for example a directory without `package.json`, or a broken link) is
+   refused.
+3. The development build `native/solqrypt-node.<platform>-<arch>.node` made by `npm run build:node`,
+   only when the SDK's integrity manifest is a `local` one (a released SDK never uses it).
+
+Version consistency is exact: the SDK, its platform package and the addon are released together,
+so no version range is accepted. After the addon file is loaded, whatever its source (platform
+package, development build or explicit `addonPath`), `nativeVersion()` must return exactly the SDK
+version; otherwise the call rejects with `RUNTIME_UNAVAILABLE`. There is no option or environment
+variable to skip this check. It detects a mismatched build; it is **not** an integrity check: the
+addon's code runs when the file is loaded, before its version can be read, so a malicious binary is
+not stopped by it.
+
+Before any of these files is loaded, its size and SHA-256 must equal the entry for the running host
+in the SDK's own `native-integrity.json`, whatever its source; an explicit `addonPath` must be the
+pinned file as well. On Windows the addon's directory must also pass a directory check (no DLLs; a
+platform package contains exactly its four files). Verification runs on every call and every
+failure is `RUNTIME_UNAVAILABLE`, without trying another source. Verification is not atomic with
+loading and does not make loading tamper-proof. The trust model and its residual limitations
+(non-atomic loading, module and loader caching, Windows DLL resolution, the SDK as trust anchor)
+are in [native-integrity.md](native-integrity.md).
+
+If nothing is found, or the host is unsupported, the call rejects with `RUNTIME_UNAVAILABLE` and
+an explicit message. It never falls back to WebAssembly, never compiles anything and reads no
+environment variable. On Linux the C library is detected explicitly (glibc or musl) from the
+Node.js diagnostic report; musl and an undetermined library are refused. The generated manifests
+have `os` and `cpu` but no `libc` field, and npm's `libc` field is not used for selection.
+
+Because the platform packages are not published, the SDK manifest cannot list them as
+`optionalDependencies` yet (the install would fail with a 404). Until publication, a consumer
+installs the SDK tarball and the platform tarball together.
+
+#### Installing the SDK and the matching native package by hand
+
+From a checkout, with the Rust toolchain installed, in a POSIX shell (on Windows, Git Bash; set the
+variables for your host first):
+
+```sh
+TARBALLS="$PWD/../solqrypt-tarballs"   # a directory outside the repository
+PACKAGES="$PWD/../solqrypt-packages"   # created if missing; must not already hold this package
+TARGET=linux-x64-gnu                   # win32-x64-msvc on Windows
+ADDON=sdk/typescript/native/solqrypt-node.linux-x64.node   # solqrypt-node.win32-x64.node on Windows
+
+npm ci
+npm run build && npm run build:wasm && npm run build:node
+mkdir -p "$TARBALLS"
+npm run pack:private-test -- "$TARBALLS"
+node scripts/make-platform-package.mjs --addon "$ADDON" --manifest sdk/typescript/native-integrity.json --out "$PACKAGES"
+(cd "$PACKAGES/sdk-native-$TARGET" && npm pack --pack-destination "$TARBALLS")
+```
+
+In the consumer project, install both tarballs in one command (the platform package must match
+the host):
+
+```sh
+npm install --ignore-scripts "$TARBALLS/solqrypt-sdk-0.1.0-private-test-local.tgz" "$TARBALLS/solqrypt-sdk-native-$TARGET-0.1.0.tgz"
+```
+
+If the native package is missing, `loadNodeBackend()` rejects with `RUNTIME_UNAVAILABLE`
+and names the package to install. It does not use WebAssembly instead: call `loadWasmBackend`
+explicitly if that is what you want. Nothing is compiled during installation or at runtime.
+
+#### Linux glibc and musl
+
+- Only glibc is supported. A musl host (for example Alpine) is detected and refused.
+- Minimum glibc: the dynamic symbol table of the addon built for this review (on Ubuntu 24.04,
+  glibc 2.39, Rust 1.97.0) requires symbol versions up to `GLIBC_2.34`, so glibc 2.34 or newer is
+  needed. This was read from that one binary with `objdump -T`; it was not tested on any other
+  distribution, and a binary built elsewhere can need a different version.
+
+#### Windows MSVC
+
+The Windows package targets `x86_64-pc-windows-msvc` (`win32-x64-msvc`). The accepted addon
+imports `VCRUNTIME140.dll` (the Visual C++ runtime) and Universal C runtime API sets
+(`api-ms-win-crt-*`), besides system DLLs; the release packaging check requires exactly this
+import set (see [native-integrity.md](native-integrity.md)). On the maintainer's machine the
+Visual C++ x64 runtime 14.51.36247 was installed and `VCRUNTIME140.dll` was present in System32.
+A clean machine without that runtime was not tested.
+
+Not verified for native packages: the glibc requirement on any distribution other than the build
+host, Windows on any machine other than the one tested (including a clean machine without
+development tools, so the Visual C++ runtime dependency is untested), macOS, musl, other
+architectures, Node.js versions other than 22 and 24 on Linux and 26.14.0 on Windows, and any bundler.
+This is experimental software that has not been independently audited and is not FIPS validated.
+
+#### Native integrity, Milestone 4.2.1b
+
+Functional and regression results; they are not an independent security audit.
+
+Windows x64, reported by the maintainer (one machine, Node.js 26.14.0, Microsoft Edge
+159.0.4402.72, Windows PowerShell 5.1), for phase 3 revision 3 with the Windows test correction:
+`npm test` 699 passed and 63 skipped, `npm run test:package` 27 passed, `npm run
+test:native-packages` 30 passed, `npm run test:browser` 26 passed (782 passed, 63 skipped, 0
+failed). Format, lint, typecheck and `git diff --check` passed, the import table of the real
+Windows addon matched the allowlist, and release packaging refused the local manifest. The
+skipped tests include the Linux-only FIFO and file-system tests and the replacement-after-load
+test, which this machine's Windows refused to perform. These results were not produced in the
+author's review environment.
+
+Linux x64 (glibc), in the author's review environment, Node.js 22.23.5 and 24.22.3: the counts are
+recorded in the milestone's delivery report; the same four suites passed on both Node.js versions.
+
+#### Windows x64 verification (reported by the maintainer)
+
+Run by the maintainer on one Windows 11 x64 machine, for Milestones 4.1.1, 4.1.2 and 4.1.3. These
+results were not produced in this review environment. The exact commit was not recorded here. They
+describe that machine only: they are not evidence about other Windows versions, other machines or
+a clean machine.
+
+- Toolchain: Rust 1.97.0, Node.js 26.14.0, npm 11.8.0, Brave Browser 159.1.101.66.
+- The standard `wasm32-unknown-unknown` build (`npm run build:wasm`) succeeded, as did
+  `npm ci` (0 reported vulnerabilities), `npm run build:node` and `npm run build`.
+- `npm test`: 157 passed, 0 failed.
+- `npm run test:package`: 24 passed, 0 failed. The installed tarball declarations compiled
+  without the DOM or Node.js type packages and with `skipLibCheck=false`.
+- `npm run test:native-packages`: 12 passed, 0 failed. The SDK tarball and the
+  `@solqrypt/sdk-native-win32-x64-msvc` tarball installed together offline, and
+  `loadNodeBackend()` loaded the native backend from the installed platform package without an
+  explicit path. ML-DSA-65 key generation, signing and verification succeeded. Without the
+  platform package, `loadNodeBackend()` rejected with `RUNTIME_UNAVAILABLE`. An explicit
+  `addonPath` was honoured, and a platform package with mismatched metadata was refused.
+- `npm run format:check`, `npm run typecheck` and `git diff --check` passed. `npm run lint`
+  passed after a local, untracked diagnostic file (`tar-diagnostic.mjs`) was moved out of the
+  repository; that file is not part of this change.
+- Brave ran the WebAssembly backend from the installed package: ML-DSA-65 key generation, signing
+  and verification succeeded and a modified message was rejected. The browser loaded no Node.js
+  entry point or built-in and requested nothing outside the installed package.
+
+Not verified: macOS, Windows CPU architectures other than x64, other Windows versions, a clean
+Windows machine (the Visual C++ runtime dependency of the addon is untested), Firefox, Safari, and
+loading `./wasm/module` through a bundler (the browser tests use a native import map).
+
+The SDK and the platform packages remain `private` and are not published. This is not a security
+audit and not a FIPS validation or certification, and the project is not production-ready.
 
 #### Local review
 

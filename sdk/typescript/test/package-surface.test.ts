@@ -14,18 +14,39 @@ const SOURCE = new URL('../src/', import.meta.url);
 const sources = readdirSync(SOURCE).filter((name) => name.endsWith('.ts'));
 
 describe('package surface', () => {
-  it('declares the root, node and wasm entry points', () => {
+  it('declares the root, node and wasm entry points and the WebAssembly artifact subpaths', () => {
     const manifest = JSON.parse(
       readFileSync(new URL('../package.json', import.meta.url), 'utf8'),
     ) as { exports: Record<string, unknown> };
-    expect(Object.keys(manifest.exports)).toEqual(['.', './node', './wasm', './package.json']);
+    expect(Object.keys(manifest.exports)).toEqual([
+      '.',
+      './node',
+      './wasm',
+      './wasm/glue',
+      './wasm/module',
+      './package.json',
+    ]);
   });
 
-  it('keeps Node.js built-ins out of every module except node.ts', () => {
-    for (const name of sources) {
+  it('keeps Node.js built-ins out of every module except the Node.js entry and its environment', () => {
+    // Milestone M4.2.1b phase 3 moved the Node.js wiring of the verified loader into
+    // native/node-environment.ts, which only node.ts imports. Every other module, including
+    // everything else under native/, stays free of Node.js built-ins.
+    const allowed = ['node.ts', 'native/node-environment.ts'];
+    const all = readdirSync(SOURCE, { recursive: true })
+      .map((name) => String(name).replaceAll('\\', '/'))
+      .filter((name) => name.endsWith('.ts'));
+    expect(all).toEqual(expect.arrayContaining(['native/verified-load.ts', ...sources]));
+    for (const name of all) {
       const code = readFileSync(new URL(name, SOURCE), 'utf8');
       const importsBuiltin = /from\s+'node:/.test(code);
-      expect(importsBuiltin, name).toBe(name === 'node.ts');
+      expect(importsBuiltin, name).toBe(name === 'native/node-environment.ts');
+      const importsEnvironment =
+        /from\s+'\.\/native\/node-environment\.js'|from\s+'\.\/node-environment\.js'/.test(code);
+      expect(importsEnvironment, name).toBe(name === 'node.ts');
+      if (!allowed.includes(name)) {
+        expect(/require\(|process\.dlopen/.test(code), name).toBe(false);
+      }
     }
   });
 

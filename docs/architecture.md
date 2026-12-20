@@ -1,8 +1,10 @@
 # Architecture
 
-Status: Milestone 3.3. Experimental and not independently security-audited. This
+Status: Milestone 4.2.1b. Experimental and not independently security-audited. This
 document describes boundaries. The runtime layers added in Milestone 2 and the SLH-DSA
-backend added in Milestone 3 are described in [runtimes.md](runtimes.md). The
+backend added in Milestone 3 are described in [runtimes.md](runtimes.md); the integrity
+verification of the Node.js native addon (Milestone 4.2.1b) is described in
+[native-integrity.md](native-integrity.md). The
 FIPS 203, 204 and 205 backends follow the standards but are not FIPS validated or
 certified.
 
@@ -78,13 +80,17 @@ and `fips205` crates (used for the check only; they are not dependencies).
 - Unit tests next to the code.
 - Integration tests in each crate's `tests/` directory and in `sdk/typescript/test/`.
 - `tests/fixtures/algorithms.tsv` keeps the Rust and TypeScript registries equal.
-- The traits have no implementation, so their ergonomics are **unvalidated**.
-  Expect adjustments when the first backend is written. No mock cryptography is
-  used to exercise them.
+- The traits are implemented by the FIPS 203, 204 and 205 backends, and the same
+  conformance cases run against the native addon and WebAssembly. No mock cryptography is
+  used. Official NIST/ACVP known-answer vectors are not part of the suite yet.
 
 ## Open decisions
 
-- Library for ML-DSA, and whether to support ML-DSA-44 next to ML-DSA-65.
+- Whether to support ML-DSA-44 next to ML-DSA-65.
 - Seeded key generation for known-answer tests.
-- Hedged or deterministic signing.
-- Binding technology (WebAssembly or native addon).
+- Documenting whether ML-DSA-65 signing is hedged or deterministic (the backend calls the
+  `fips204` crate's default signing function; this document makes no claim about it).
+
+Decided since this list was first written: the backend libraries (`fips203`, `fips204`,
+`fips205`), hedged (randomized) SLH-DSA signing, and both binding technologies, a Node.js native addon
+and WebAssembly ([ADR 0006](adr/0006-runtimes.md)).

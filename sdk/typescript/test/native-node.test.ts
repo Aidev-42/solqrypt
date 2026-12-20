@@ -5,6 +5,8 @@
  * mocked. These tests check behaviour that only shows up at the FFI boundary, in
  * particular that failures are thrown rather than returned.
  */
+import { readFileSync } from 'node:fs';
+
 import { describe, expect, it } from 'vitest';
 
 import { ALGORITHMS, type AlgorithmName } from '../src/index.js';
@@ -61,8 +63,16 @@ describe('native addon surface', () => {
     ]);
   });
 
-  it('reports the workspace version', () => {
-    expect(addon.nativeVersion()).toBe('0.1.0');
+  it('reports the workspace version, which is the version of the SDK package', () => {
+    const sdk = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as {
+      version: string;
+    };
+    const cargo = readFileSync(new URL('../../../Cargo.toml', import.meta.url), 'utf8');
+    const workspaceVersion = /\[workspace\.package\][^[]*?\nversion\s*=\s*"([^"]+)"/.exec(
+      cargo,
+    )?.[1];
+    expect(workspaceVersion).toBe(sdk.version);
+    expect(addon.nativeVersion()).toBe(sdk.version);
   });
 
   it('links exactly all 14 implemented algorithms', () => {
