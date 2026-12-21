@@ -1,0 +1,129 @@
+#![dialect(Rust)]
+
+// M5.5 registry lifecycle model. Drives the same registry_policy.rs that the SBF program
+// executes, checks the security-critical invariants exhaustively, and prints a transcript
+// compared with registry.expected. It models the state machine only: whether an ML-DSA
+// signature verifies is an input here, never computed.
+mod registry_policy;
+use registry_policy::*;
+
+fn show(id: (u8, u64, u64)) -> &'static str {
+    match id.0 {
+        ABSENT => "ABSENT",
+        EMPTY => "EMPTY",
+        ENROLLING => "ENROLLING",
+        PENDING_PROOF => "PENDING_PROOF",
+        ACTIVE => "ACTIVE",
+        REVOKED => "REVOKED",
+        _ => "INVALID",
+    }
+}
+
+fn main() {
+    let none = (false, 0u64, 0u64);
+    let mut accepted = 0usize;
+    let mut rejected = 0usize;
+
+    // 1. Activation requires a valid proof for the current generation and nonce.
+    let mut id = (ABSENT, 0u64, 0u64);
+    for op in [BEGIN, SEAL, PRECOMPUTE, PRECOMPUTE, PRECOMPUTE] {
+        id = step(id, op, none, 0, 0).unwrap();
+        accepted += 1;
+    }
+    for proof in [(false, 0u64, 0u64), (true, 1, 0), (true, 0, 1)] {
+        assert_eq!(step(id, ACTIVATE, proof, 100, 200), None);
+        rejected += 1;
+    }
+    assert_eq!(step(id, ACTIVATE, (true, 0, 0), 201, 200), None);
+    rejected += 1;
+    id = step(id, ACTIVATE, (true, 0, 0), 200, 200).unwrap();
+    accepted += 1;
+    println!("activation: {} generation {} sequence {}", show(id), id.1, id.2);
+
+    // 2. Replay: every used nonce is rejected; operations advance the sequence once.
+    assert_eq!(step(id, ACTIVATE, (true, 0, 0), 0, 9), None);
+    rejected += 1;
+    for nonce in 1u64..4 {
+        assert_eq!(step(id, INCREMENT, (true, 0, nonce - 1), 0, 9), None);
+        rejected += 1;
+        id = step(id, INCREMENT, (true, 0, nonce), 0, 9).unwrap();
+        accepted += 1;
+    }
+    println!("replay: {} sequence {}", show(id), id.2);
+
+    // 3. A classical signature alone (no verified proof) never changes an ACTIVE key.
+    for op in [BEGIN, SEAL, PRECOMPUTE, CANCEL, REVOKE, INCREMENT, ROTATE, RECOVER, CLOSE_REVOKED] {
+        assert_eq!(step(id, op, none, 0, 9), None);
+        rejected += 1;
+    }
+    println!("classical-only: {} unchanged", show(id));
+
+    // 4. Cancellation advances the generation, so proofs for the old attempt die.
+    let mut other = (ABSENT, 0u64, 0u64);
+    other = step(other, BEGIN, none, 0, 0).unwrap();
+    other = step(other, SEAL, none, 0, 0).unwrap();
+    other = step(other, CANCEL, none, 0, 0).unwrap();
+    accepted += 3;
+    assert_eq!(other, (EMPTY, 1, 0));
+    other = step(other, BEGIN, none, 0, 0).unwrap();
+    other = step(other, SEAL, none, 0, 0).unwrap();
+    accepted += 2;
+    assert_eq!(step(other, ACTIVATE, (true, 0, 0), 0, 9), None);
+    rejected += 1;
+    other = step(other, ACTIVATE, (true, 1, 0), 0, 9).unwrap();
+    accepted += 1;
+    println!("cancellation: {} generation {} sequence {}", show(other), other.1, other.2);
+
+    // 5. Revocation needs a proof and is terminal.
+    assert_eq!(step(id, REVOKE, (false, 0, 4), 0, 9), None);
+    rejected += 1;
+    id = step(id, REVOKE, (true, 0, 4), 0, 9).unwrap();
+    accepted += 1;
+    for op in [BEGIN, SEAL, PRECOMPUTE, ACTIVATE, CANCEL, INCREMENT, REVOKE, ROTATE, RECOVER] {
+        for proof in [none, (true, 0, 4), (true, 0, 5), (true, 1, 5)] {
+            assert_eq!(step(id, op, proof, 0, 9), None);
+            rejected += 1;
+        }
+    }
+    assert_eq!(step(id, CLOSE_REVOKED, none, 0, 0), Some(id));
+    accepted += 1;
+    println!("revocation: {} generation {} sequence {}", show(id), id.1, id.2);
+
+    // 6. Exhaustive invariants over states, operations and proof conditions.
+    let mut checked = 0usize;
+    for state in [ABSENT, EMPTY, ENROLLING, PENDING_PROOF, ACTIVE, REVOKED, 6] {
+        for pair in [(0u64, 0u64), (5, 9), (u64::MAX, u64::MAX)] {
+            for op in 0u8..12 {
+                for verified in [false, true] {
+                    for shift in [(0u64, 0u64), (1, 0), (0, 1)] {
+                        for window in [(0u64, 0u64), (1, 0)] {
+                            let before = (state, pair.0, pair.1);
+                            let proof = (verified, pair.0.wrapping_sub(shift.0), pair.1.wrapping_sub(shift.1));
+                            let good = verified && shift.0 == 0 && shift.1 == 0 && window.0 <= window.1 && pair.1 < u64::MAX;
+                            if let Some(after) = step(before, op, proof, window.0, window.1) {
+                                // L1: generation and sequence never decrease.
+                                assert!(after.1 >= before.1 && after.2 >= before.2);
+                                // L3: ACTIVE is left only by a proved revocation; REVOKED is terminal.
+                                if state == ACTIVE {
+                                    assert!(good && (op == INCREMENT || op == REVOKE));
+                                }
+                                if state == REVOKED {
+                                    assert!(op == CLOSE_REVOKED && after == before);
+                                }
+                                // Proof operations consume the nonce exactly once.
+                                if op == ACTIVATE || op == INCREMENT || op == REVOKE {
+                                    assert!(good && after.2 == before.2 + 1);
+                                }
+                                // Rotation and recovery do not exist.
+                                assert!(op != ROTATE && op != RECOVER);
+                            }
+                            checked += 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    println!("invariants: {} transitions checked", checked);
+    println!("registry model: {} accepted, {} rejected", accepted, rejected);
+}

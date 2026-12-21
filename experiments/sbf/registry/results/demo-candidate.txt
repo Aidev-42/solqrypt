@@ -1,0 +1,53 @@
+SolQrypt M5.5 key registry demo (candidate). Synthetic identities; LiteSVM only.
+Alice owner 3ytD9Ww5Nyz57QLUuT9jJpBewuYqjqDNZBEjrXytZ3HB  key digest 3d23da628157a294...
+
+1. Enrollment with proof of possession
+  begin + create stage                         ok                        50,511 CU   407 B
+  upload key 1/2                               ok                         3,905 CU  1216 B
+  upload key 2/2 (seal)                        ok                         5,073 CU  1216 B
+  precompute T1 (init, grow x3, derive 0-6)    ok                       450,370 CU   476 B
+  precompute T2 (derive 7-21)                  ok                     1,006,544 CU   314 B
+  precompute T3 (derive 22-36, finalize)       ok                     1,033,467 CU   322 B
+  proof fragment 1/4                           ok                         4,124 CU  1199 B
+  proof fragment 2/4                           ok                         4,096 CU  1199 B
+  proof fragment 3/4                           ok                         4,096 CU  1199 B
+  proof fragment 4/4                           ok                         4,094 CU   736 B
+  activate (proof of possession)               ok                       794,804 CU   343 B
+  -> [ACTIVE generation 0, sequence 1]
+  create counter                               ok                         5,817 CU   270 B
+
+2. Recurring ML-DSA-authorized operations through a relayer
+  increment counter                            ok                       796,557 CU   376 B (+4 uploads, 16,410 CU)
+  increment counter                            ok                       796,413 CU   376 B (+4 uploads, 16,410 CU)
+  increment counter                            ok                       796,697 CU   376 B (+4 uploads, 16,410 CU)
+  -> [ACTIVE generation 0, sequence 4, counter 3]
+
+3. Replay and classical-only attempts
+  replay of increment #3                       rejected Custom(103)       7,688 CU   376 B
+  replace key (begin) with owner signature     rejected Custom(101)       2,281 CU   367 B
+  cancel active key with owner signature       rejected Custom(101)       2,230 CU   270 B
+  revoke with owner signature only             rejected Custom(105)       5,986 CU   343 B
+  rotate key                                   rejected Custom(108)          24 CU   170 B
+  -> [ACTIVE generation 0, sequence 4, counter 3]
+
+4. Interrupted enrollment: safe retry, cancellation, re-enrollment
+  begin + create stage                         ok                        55,011 CU   407 B
+  upload key chunk 2 first                     rejected Custom(102)       3,862 CU  1216 B
+  upload key 1/2                               ok                         3,905 CU  1216 B
+  cancel (owner)                               ok                         4,160 CU   237 B
+  -> [EMPTY generation 1, sequence 0]
+  re-enrollment: 6 transactions, 2,518,891 CU -> [PENDING_PROOF generation 1, sequence 0]
+  activate with a generation-0 proof           rejected Custom(65)      794,822 CU   343 B
+  activate with a generation-1 proof           ok                       794,754 CU   343 B
+  -> [ACTIVE generation 1, sequence 1]
+
+5. Revocation (ML-DSA authorization) and terminal state
+  revoke                                       ok                       794,875 CU   343 B (+4 uploads, 16,410 CU)
+  -> [REVOKED generation 0, sequence 5, counter 3]
+  upload after revocation                      rejected Custom(101)       1,961 CU  1199 B
+  increment after revocation                   rejected Custom(101)       2,274 CU   376 B
+  re-enroll after revocation                   rejected Custom(101)       2,281 CU   367 B
+  close revoked key material                   ok                         7,528 CU   270 B
+  reclaimed 288,645,120 lamports (before the 5,000 fee); identity kept: [REVOKED generation 0, sequence 5, counter 3]
+
+66 transactions; largest 1216 bytes (limit 1,232); highest 1,033,467 CU (limit 1,400,000).

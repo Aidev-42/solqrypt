@@ -1,0 +1,7 @@
+activation: ACTIVE generation 0 sequence 1
+replay: ACTIVE sequence 4
+classical-only: ACTIVE unchanged
+cancellation: ACTIVE generation 1 sequence 1
+revocation: REVOKED generation 0 sequence 5
+invariants: 3024 transitions checked
+registry model: 17 accepted, 55 rejected
