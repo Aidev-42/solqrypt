@@ -1,10 +1,12 @@
 """Local SBF fixture. Inputs contain only a public key and signature."""
 import json
+import os
 import struct
 import sys
 from pathlib import Path
 
 from solders.account import Account
+from solders.compute_budget import ComputeBudget, set_compute_unit_limit
 from solders.instruction import AccountMeta, Instruction
 from solders.keypair import Keypair
 from solders.litesvm import LiteSVM
@@ -18,9 +20,20 @@ fixture = json.load(sys.stdin)
 pk, sig = (bytes.fromhex(fixture[k]) for k in ("key", "signature"))
 assert len(pk) == 1952 and len(sig) == 3309
 program, key, counter, stage = [Pubkey(bytes([i]) * 32) for i in range(2, 6)]
+mode = fixture.get("mode", "stage")
+assert mode in ("stage", "standard", "diagnostic")
+binary = "stage.so" if mode == "stage" else "verify.so"
 vm = LiteSVM()
+if mode == "diagnostic":
+    budget = ComputeBudget(True)
+    budget.compute_unit_limit = 5_000_000
+    vm = vm.with_compute_budget(budget)
 vm.warp_to_slot(100)  # Test inclusive expiry at a fixed synthetic slot.
-vm.add_program_from_file(program, str(Path(__file__).resolve().parents[2] / "target/local-sbf/stage.so"))
+artifact = Path(__file__).resolve().parents[2] / "target/local-sbf" / binary
+if fixture.get("candidate"):
+    assert mode != "stage"
+    artifact = Path(os.environ.get("SQ_CANDIDATE", artifact.with_name("candidate.so")))
+vm.add_program_from_file(program, str(artifact))
 payer, stranger = Keypair(), Keypair()
 for actor in (payer, stranger):
     vm.airdrop(actor.pubkey(), 1_000_000_000)
@@ -76,7 +89,43 @@ snapshot = (vm.get_account(key).data + vm.get_account(stage).data
             + vm.get_account(counter).data + struct.pack("<Q", vm.get_clock().slot))
 sealed = vm.get_account(stage).data[118:]
 assert sealed == sig
+verification = None
+if mode != "stage":
+    metas = [AccountMeta(payer.pubkey(), True, True), AccountMeta(stage, False, True),
+             AccountMeta(counter, False, True), AccountMeta(key, False, False)]
+
+    def verify():
+        vm.expire_blockhash()
+        ix = Instruction(program, bytes([2]), metas)
+        tx = Transaction.new_signed_with_payer([set_compute_unit_limit(1_400_000), ix],
+                                               payer.pubkey(), [payer], vm.latest_blockhash())
+        tx.verify()
+        return vm.send_transaction(tx)
+
+    result = verify()
+    failed = isinstance(result, FailedTransactionMetadata)
+    meta = result.meta() if failed else result
+    logs = "\n".join(meta.logs())
+    if mode == "standard":
+        assert failed and "exceeded CUs meter" in logs, logs
+        outcome = "budget exhausted"
+    elif failed:
+        assert "custom program error: 0x41" in logs, logs
+        outcome = "invalid signature"
+    else:
+        outcome = "verified"
+        replay = verify()
+        assert isinstance(replay, FailedTransactionMetadata)
+        assert any("invalid account data" in line for line in replay.meta().logs()), str(replay)
+    value = int.from_bytes(vm.get_account(counter).data, "little")
+    assert value == (0 if failed else 1)
+    assert vm.get_account(stage).data == snapshot[1952:-16]
+    assert vm.get_account(key).data == pk
+    verification = dict(mode=mode, outcome=outcome, counter=value, cu=meta.compute_units_consumed())
+
+# Reset the synthetic fixture for a separate expired-upload check.
+put(counter, bytes(8))
 put(stage, header + bytes(3311))
 vm.warp_to_slot(101)
 submit(parts[0], "expired")
-print(json.dumps(dict(accepted=accepted, rejected=rejected, signature=sealed.hex(), snapshot=snapshot.hex())))
+print(json.dumps(dict(verification=verification, accepted=accepted, rejected=rejected, signature=sealed.hex(), snapshot=snapshot.hex())))

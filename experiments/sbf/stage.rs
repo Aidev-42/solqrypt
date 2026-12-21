@@ -1,5 +1,11 @@
 #![no_std]
-// Local staging only. No initialization, transfers, signature approval or counter writes.
+// Isolated LiteSVM fixture. No funds, initialization or external authority.
+#[cfg(local_verify)]
+#[path = "low.rs"]
+mod check;
+#[cfg(local_verify)]
+#[path = "../rattle/policy.rs"]
+mod policy;
 #[allow(dead_code)]
 #[path = "../rattle/receiver.rs"]
 mod receiver;
@@ -41,6 +47,32 @@ fn process(program: &Pubkey, accounts: &[AccountInfo], data: &[u8]) -> ProgramRe
         return Err(ProgramError::InvalidArgument);
     }
     let used = u16::from_le_bytes([buf[116], buf[117]]) as usize;
+    #[cfg(local_verify)]
+    if data == [2] {
+        if used != 3309 || !counter.is_writable() {
+            return Err(ProgramError::InvalidAccountData);
+        }
+        let mut message = [0; 162];
+        message[..16].copy_from_slice(b"SolQrypt/counter");
+        message[16] = 1;
+        message[17..49].fill(1); // Synthetic fixture genesis only.
+        message[49..81].copy_from_slice(program);
+        message[81..113].copy_from_slice(key.key());
+        message[113..145].copy_from_slice(counter.key());
+        message[145] = 1;
+        message[146..].copy_from_slice(&buf[100..116]);
+        let public = key.try_borrow_data()?;
+        let verified = check::verify(
+            public[..].try_into().map_err(|_| ProgramError::InvalidAccountData)?,
+            &message,
+            buf[118..].try_into().map_err(|_| ProgramError::InvalidAccountData)?,
+        );
+        let mut state = counter.try_borrow_mut_data()?;
+        let next = policy::advance(verified, number(&state), nonce, Clock::get()?.slot, expiry)
+            .ok_or(ProgramError::Custom(65))?;
+        state.copy_from_slice(&next.to_le_bytes());
+        return Ok(());
+    }
     if !matches!(used, 0 | 943 | 1886 | 2829) {
         return Err(ProgramError::InvalidAccountData);
     }

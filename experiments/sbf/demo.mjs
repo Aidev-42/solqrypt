@@ -23,8 +23,9 @@ const message = intent(binding, 0n, 100n);
 const pair = await scheme.generateKeyPair();
 try {
   const signature = await scheme.sign(pair.privateKey, message);
-  function upload(bytes) {
+  function upload(bytes, mode = 'stage') {
     const input = JSON.stringify({
+      mode,
       key: Buffer.from(pair.publicKey.bytes).toString('hex'),
       signature: Buffer.from(bytes).toString('hex'),
     });
@@ -50,6 +51,17 @@ try {
     { code: 'VERIFICATION_FAILED' },
   );
   log('Altered signature staged, then rejected by WASM.');
+  if (argv.includes('--vm-verify')) {
+    const limited = upload(signature, 'standard').verification;
+    assert.equal(limited.outcome, 'budget exhausted');
+    log('Standard budget', limited);
+    const good = upload(signature, 'diagnostic').verification;
+    assert.equal(good.outcome, 'verified');
+    log('Raised VM budget only, replay rejected', good);
+    const bad = upload(altered, 'diagnostic').verification;
+    assert.equal(bad.outcome, 'invalid signature');
+    log('Raised VM budget only', bad);
+  }
   if (argv.includes('--host-verify')) {
     const exe = join(
       import.meta.dirname,
