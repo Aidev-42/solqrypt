@@ -1,0 +1,2724 @@
+{
+  "format": "solqrypt-m540-summary/1",
+  "corpus": {
+    "path": "corpus-a.json",
+    "sha256": "38888fa3af4349a1c758db65af503309c1f3fa3f5f573889b454a0031ad83fb8",
+    "vectors": 25
+  },
+  "binaries": {
+    "stage": {
+      "sha256": "061327282086bdcd63b1b646648b3f381e4f015994ab7ed42756687eb7f11d59",
+      "bytes": 14256
+    },
+    "verify": {
+      "sha256": "0af52cd59a89780b158948d42401679133ea1015df719696622f53b191423b55",
+      "bytes": 38032
+    },
+    "candidate": {
+      "sha256": "097487610e4cb645cd318b86cf639ecd7434814fac9c85358088762b165a8fd8",
+      "bytes": 42440
+    },
+    "profile-reference": {
+      "sha256": "fe5183df8c2ab94068b4ee0686d06087bd7bf7c19fdbaf447090044b540df0c7",
+      "bytes": 51288
+    },
+    "profile-candidate": {
+      "sha256": "9d2f36376acbdc6b83e48b877a9e51be8889a71ffc57afd6d53909c050f0df7c",
+      "bytes": 51128
+    }
+  },
+  "original": {
+    "verify": {
+      "stagingCu": {
+        "valid": {
+          "n": 25,
+          "min": 1824,
+          "max": 1824,
+          "median": 1824,
+          "mean": 1824.0,
+          "stdev": 0.0
+        },
+        "tamper_ctilde": {
+          "n": 25,
+          "min": 1824,
+          "max": 1824,
+          "median": 1824,
+          "mean": 1824.0,
+          "stdev": 0.0
+        },
+        "tamper_z": {
+          "n": 25,
+          "min": 1824,
+          "max": 1824,
+          "median": 1824,
+          "mean": 1824.0,
+          "stdev": 0.0
+        },
+        "z_out_of_bound": {
+          "n": 25,
+          "min": 1824,
+          "max": 1824,
+          "median": 1824,
+          "mean": 1824.0,
+          "stdev": 0.0
+        },
+        "hint_count_over_omega": {
+          "n": 25,
+          "min": 1824,
+          "max": 1824,
+          "median": 1824,
+          "mean": 1824.0,
+          "stdev": 0.0
+        },
+        "hint_indices_unordered": {
+          "n": 25,
+          "min": 1824,
+          "max": 1824,
+          "median": 1824,
+          "mean": 1824.0,
+          "stdev": 0.0
+        },
+        "hint_nonzero_padding": {
+          "n": 25,
+          "min": 1824,
+          "max": 1824,
+          "median": 1824,
+          "mean": 1824.0,
+          "stdev": 0.0
+        },
+        "wrong_key": {
+          "n": 25,
+          "min": 1824,
+          "max": 1824,
+          "median": 1824,
+          "mean": 1824.0,
+          "stdev": 0.0
+        },
+        "wrong_message": {
+          "n": 25,
+          "min": 1824,
+          "max": 1824,
+          "median": 1824,
+          "mean": 1824.0,
+          "stdev": 0.0
+        }
+      },
+      "verificationCu": {
+        "valid": {
+          "n": 25,
+          "min": 3165634,
+          "max": 3166227,
+          "median": 3165968,
+          "mean": 3165955.72,
+          "stdev": 138.517
+        },
+        "tamper_ctilde": {
+          "n": 25,
+          "min": 3165704,
+          "max": 3166278,
+          "median": 3165974,
+          "mean": 3165967.44,
+          "stdev": 134.444
+        },
+        "tamper_z": {
+          "n": 25,
+          "min": 3165630,
+          "max": 3166234,
+          "median": 3165974,
+          "mean": 3165957.72,
+          "stdev": 140.653
+        },
+        "z_out_of_bound": {
+          "n": 25,
+          "min": 47205,
+          "max": 47205,
+          "median": 47205,
+          "mean": 47205.0,
+          "stdev": 0.0
+        },
+        "hint_count_over_omega": {
+          "n": 25,
+          "min": 3072530,
+          "max": 3073201,
+          "median": 3072936,
+          "mean": 3072902.76,
+          "stdev": 182.075
+        },
+        "hint_indices_unordered": {
+          "n": 25,
+          "min": 826293,
+          "max": 826443,
+          "median": 826368,
+          "mean": 826363.32,
+          "stdev": 36.456
+        },
+        "hint_nonzero_padding": {
+          "n": 25,
+          "min": 3072878,
+          "max": 3073405,
+          "median": 3073173,
+          "mean": 3073161.8,
+          "stdev": 134.457
+        },
+        "wrong_key": {
+          "n": 25,
+          "min": 3165615,
+          "max": 3166155,
+          "median": 3165994,
+          "mean": 3165956.44,
+          "stdev": 138.234
+        },
+        "wrong_message": {
+          "n": 25,
+          "min": 3165635,
+          "max": 3166228,
+          "median": 3165969,
+          "mean": 3165956.72,
+          "stdev": 138.517
+        }
+      },
+      "aggregateWorkflowCu": {
+        "valid": {
+          "n": 25,
+          "min": 3167458,
+          "max": 3168051,
+          "median": 3167792,
+          "mean": 3167779.72,
+          "stdev": 138.517
+        },
+        "tamper_ctilde": {
+          "n": 25,
+          "min": 3167528,
+          "max": 3168102,
+          "median": 3167798,
+          "mean": 3167791.44,
+          "stdev": 134.444
+        },
+        "tamper_z": {
+          "n": 25,
+          "min": 3167454,
+          "max": 3168058,
+          "median": 3167798,
+          "mean": 3167781.72,
+          "stdev": 140.653
+        },
+        "z_out_of_bound": {
+          "n": 25,
+          "min": 49029,
+          "max": 49029,
+          "median": 49029,
+          "mean": 49029.0,
+          "stdev": 0.0
+        },
+        "hint_count_over_omega": {
+          "n": 25,
+          "min": 3074354,
+          "max": 3075025,
+          "median": 3074760,
+          "mean": 3074726.76,
+          "stdev": 182.075
+        },
+        "hint_indices_unordered": {
+          "n": 25,
+          "min": 828117,
+          "max": 828267,
+          "median": 828192,
+          "mean": 828187.32,
+          "stdev": 36.456
+        },
+        "hint_nonzero_padding": {
+          "n": 25,
+          "min": 3074702,
+          "max": 3075229,
+          "median": 3074997,
+          "mean": 3074985.8,
+          "stdev": 134.457
+        },
+        "wrong_key": {
+          "n": 25,
+          "min": 3167439,
+          "max": 3167979,
+          "median": 3167818,
+          "mean": 3167780.44,
+          "stdev": 138.234
+        },
+        "wrong_message": {
+          "n": 25,
+          "min": 3167459,
+          "max": 3168052,
+          "median": 3167793,
+          "mean": 3167780.72,
+          "stdev": 138.517
+        }
+      },
+      "ordinaryBudgetOutcomes": ["budget exhausted"],
+      "replayRejected": true
+    },
+    "candidate": {
+      "stagingCu": {
+        "valid": {
+          "n": 25,
+          "min": 1852,
+          "max": 1852,
+          "median": 1852,
+          "mean": 1852.0,
+          "stdev": 0.0
+        },
+        "tamper_ctilde": {
+          "n": 25,
+          "min": 1852,
+          "max": 1852,
+          "median": 1852,
+          "mean": 1852.0,
+          "stdev": 0.0
+        },
+        "tamper_z": {
+          "n": 25,
+          "min": 1852,
+          "max": 1852,
+          "median": 1852,
+          "mean": 1852.0,
+          "stdev": 0.0
+        },
+        "z_out_of_bound": {
+          "n": 25,
+          "min": 1852,
+          "max": 1852,
+          "median": 1852,
+          "mean": 1852.0,
+          "stdev": 0.0
+        },
+        "hint_count_over_omega": {
+          "n": 25,
+          "min": 1852,
+          "max": 1852,
+          "median": 1852,
+          "mean": 1852.0,
+          "stdev": 0.0
+        },
+        "hint_indices_unordered": {
+          "n": 25,
+          "min": 1852,
+          "max": 1852,
+          "median": 1852,
+          "mean": 1852.0,
+          "stdev": 0.0
+        },
+        "hint_nonzero_padding": {
+          "n": 25,
+          "min": 1852,
+          "max": 1852,
+          "median": 1852,
+          "mean": 1852.0,
+          "stdev": 0.0
+        },
+        "wrong_key": {
+          "n": 25,
+          "min": 1852,
+          "max": 1852,
+          "median": 1852,
+          "mean": 1852.0,
+          "stdev": 0.0
+        },
+        "wrong_message": {
+          "n": 25,
+          "min": 1852,
+          "max": 1852,
+          "median": 1852,
+          "mean": 1852.0,
+          "stdev": 0.0
+        }
+      },
+      "verificationCu": {
+        "valid": {
+          "n": 25,
+          "min": 2967182,
+          "max": 2967765,
+          "median": 2967509,
+          "mean": 2967493.72,
+          "stdev": 132.637
+        },
+        "tamper_ctilde": {
+          "n": 25,
+          "min": 2967229,
+          "max": 2967785,
+          "median": 2967500,
+          "mean": 2967500.56,
+          "stdev": 128.407
+        },
+        "tamper_z": {
+          "n": 25,
+          "min": 2967188,
+          "max": 2967760,
+          "median": 2967510,
+          "mean": 2967493.72,
+          "stdev": 130.469
+        },
+        "z_out_of_bound": {
+          "n": 25,
+          "min": 51165,
+          "max": 51165,
+          "median": 51165,
+          "mean": 51165.0,
+          "stdev": 0.0
+        },
+        "hint_count_over_omega": {
+          "n": 25,
+          "min": 2874321,
+          "max": 2874958,
+          "median": 2874681,
+          "mean": 2874660.64,
+          "stdev": 175.552
+        },
+        "hint_indices_unordered": {
+          "n": 25,
+          "min": 2418171,
+          "max": 2418344,
+          "median": 2418252,
+          "mean": 2418250.0,
+          "stdev": 35.03
+        },
+        "hint_nonzero_padding": {
+          "n": 25,
+          "min": 2874653,
+          "max": 2875165,
+          "median": 2874948,
+          "mean": 2874922.68,
+          "stdev": 126.81
+        },
+        "wrong_key": {
+          "n": 25,
+          "min": 2967174,
+          "max": 2967694,
+          "median": 2967531,
+          "mean": 2967495.0,
+          "stdev": 128.148
+        },
+        "wrong_message": {
+          "n": 25,
+          "min": 2967183,
+          "max": 2967766,
+          "median": 2967510,
+          "mean": 2967494.72,
+          "stdev": 132.637
+        }
+      },
+      "aggregateWorkflowCu": {
+        "valid": {
+          "n": 25,
+          "min": 2969034,
+          "max": 2969617,
+          "median": 2969361,
+          "mean": 2969345.72,
+          "stdev": 132.637
+        },
+        "tamper_ctilde": {
+          "n": 25,
+          "min": 2969081,
+          "max": 2969637,
+          "median": 2969352,
+          "mean": 2969352.56,
+          "stdev": 128.407
+        },
+        "tamper_z": {
+          "n": 25,
+          "min": 2969040,
+          "max": 2969612,
+          "median": 2969362,
+          "mean": 2969345.72,
+          "stdev": 130.469
+        },
+        "z_out_of_bound": {
+          "n": 25,
+          "min": 53017,
+          "max": 53017,
+          "median": 53017,
+          "mean": 53017.0,
+          "stdev": 0.0
+        },
+        "hint_count_over_omega": {
+          "n": 25,
+          "min": 2876173,
+          "max": 2876810,
+          "median": 2876533,
+          "mean": 2876512.64,
+          "stdev": 175.552
+        },
+        "hint_indices_unordered": {
+          "n": 25,
+          "min": 2420023,
+          "max": 2420196,
+          "median": 2420104,
+          "mean": 2420102.0,
+          "stdev": 35.03
+        },
+        "hint_nonzero_padding": {
+          "n": 25,
+          "min": 2876505,
+          "max": 2877017,
+          "median": 2876800,
+          "mean": 2876774.68,
+          "stdev": 126.81
+        },
+        "wrong_key": {
+          "n": 25,
+          "min": 2969026,
+          "max": 2969546,
+          "median": 2969383,
+          "mean": 2969347.0,
+          "stdev": 128.148
+        },
+        "wrong_message": {
+          "n": 25,
+          "min": 2969035,
+          "max": 2969618,
+          "median": 2969362,
+          "mean": 2969346.72,
+          "stdev": 132.637
+        }
+      },
+      "ordinaryBudgetOutcomes": ["budget exhausted"],
+      "replayRejected": true
+    },
+    "validPairs": [
+      {
+        "vector": "m540-v00",
+        "referenceCu": 3165938,
+        "candidateCu": 2967505,
+        "differenceCu": 198433,
+        "reductionPercent": 6.2677
+      },
+      {
+        "vector": "m540-v01",
+        "referenceCu": 3165634,
+        "candidateCu": 2967182,
+        "differenceCu": 198452,
+        "reductionPercent": 6.2689
+      },
+      {
+        "vector": "m540-v02",
+        "referenceCu": 3165809,
+        "candidateCu": 2967339,
+        "differenceCu": 198470,
+        "reductionPercent": 6.2692
+      },
+      {
+        "vector": "m540-v03",
+        "referenceCu": 3166019,
+        "candidateCu": 2967564,
+        "differenceCu": 198455,
+        "reductionPercent": 6.2683
+      },
+      {
+        "vector": "m540-v04",
+        "referenceCu": 3166044,
+        "candidateCu": 2967594,
+        "differenceCu": 198450,
+        "reductionPercent": 6.2681
+      },
+      {
+        "vector": "m540-v05",
+        "referenceCu": 3166141,
+        "candidateCu": 2967650,
+        "differenceCu": 198491,
+        "reductionPercent": 6.2692
+      },
+      {
+        "vector": "m540-v06",
+        "referenceCu": 3165918,
+        "candidateCu": 2967490,
+        "differenceCu": 198428,
+        "reductionPercent": 6.2676
+      },
+      {
+        "vector": "m540-v07",
+        "referenceCu": 3166011,
+        "candidateCu": 2967534,
+        "differenceCu": 198477,
+        "reductionPercent": 6.269
+      },
+      {
+        "vector": "m540-v08",
+        "referenceCu": 3165986,
+        "candidateCu": 2967509,
+        "differenceCu": 198477,
+        "reductionPercent": 6.269
+      },
+      {
+        "vector": "m540-v09",
+        "referenceCu": 3166031,
+        "candidateCu": 2967568,
+        "differenceCu": 198463,
+        "reductionPercent": 6.2685
+      },
+      {
+        "vector": "m540-v10",
+        "referenceCu": 3166227,
+        "candidateCu": 2967765,
+        "differenceCu": 198462,
+        "reductionPercent": 6.2681
+      },
+      {
+        "vector": "m540-v11",
+        "referenceCu": 3165941,
+        "candidateCu": 2967461,
+        "differenceCu": 198480,
+        "reductionPercent": 6.2692
+      },
+      {
+        "vector": "m540-v12",
+        "referenceCu": 3166051,
+        "candidateCu": 2967575,
+        "differenceCu": 198476,
+        "reductionPercent": 6.2689
+      },
+      {
+        "vector": "m540-v13",
+        "referenceCu": 3166056,
+        "candidateCu": 2967573,
+        "differenceCu": 198483,
+        "reductionPercent": 6.2691
+      },
+      {
+        "vector": "m540-v14",
+        "referenceCu": 3165679,
+        "candidateCu": 2967247,
+        "differenceCu": 198432,
+        "reductionPercent": 6.2682
+      },
+      {
+        "vector": "m540-v15",
+        "referenceCu": 3165959,
+        "candidateCu": 2967486,
+        "differenceCu": 198473,
+        "reductionPercent": 6.269
+      },
+      {
+        "vector": "m540-v16",
+        "referenceCu": 3166019,
+        "candidateCu": 2967527,
+        "differenceCu": 198492,
+        "reductionPercent": 6.2695
+      },
+      {
+        "vector": "m540-v17",
+        "referenceCu": 3165853,
+        "candidateCu": 2967407,
+        "differenceCu": 198446,
+        "reductionPercent": 6.2683
+      },
+      {
+        "vector": "m540-v18",
+        "referenceCu": 3165831,
+        "candidateCu": 2967372,
+        "differenceCu": 198459,
+        "reductionPercent": 6.2688
+      },
+      {
+        "vector": "m540-v19",
+        "referenceCu": 3165815,
+        "candidateCu": 2967373,
+        "differenceCu": 198442,
+        "reductionPercent": 6.2683
+      },
+      {
+        "vector": "m540-v20",
+        "referenceCu": 3166101,
+        "candidateCu": 2967650,
+        "differenceCu": 198451,
+        "reductionPercent": 6.268
+      },
+      {
+        "vector": "m540-v21",
+        "referenceCu": 3165914,
+        "candidateCu": 2967449,
+        "differenceCu": 198465,
+        "reductionPercent": 6.2688
+      },
+      {
+        "vector": "m540-v22",
+        "referenceCu": 3165842,
+        "candidateCu": 2967362,
+        "differenceCu": 198480,
+        "reductionPercent": 6.2694
+      },
+      {
+        "vector": "m540-v23",
+        "referenceCu": 3165968,
+        "candidateCu": 2967514,
+        "differenceCu": 198454,
+        "reductionPercent": 6.2684
+      },
+      {
+        "vector": "m540-v24",
+        "referenceCu": 3166106,
+        "candidateCu": 2967647,
+        "differenceCu": 198459,
+        "reductionPercent": 6.2682
+      }
+    ],
+    "validPairDifferenceCu": {
+      "n": 25,
+      "min": 198428,
+      "max": 198492,
+      "median": 198462,
+      "mean": 198462.0,
+      "stdev": 17.935
+    },
+    "validPairReductionPercent": {
+      "n": 25,
+      "min": 6.2676,
+      "max": 6.2695,
+      "median": 6.2688,
+      "mean": 6.269,
+      "stdev": 0.001
+    },
+    "stageProgramStagingCu": {
+      "n": 25,
+      "min": 1740,
+      "max": 1740,
+      "median": 1740,
+      "mean": 1740.0,
+      "stdev": 0.0
+    },
+    "stageProgramUploadCu": [
+      {
+        "n": 25,
+        "min": 435,
+        "max": 435,
+        "median": 435,
+        "mean": 435.0,
+        "stdev": 0.0
+      },
+      {
+        "n": 25,
+        "min": 436,
+        "max": 436,
+        "median": 436,
+        "mean": 436.0,
+        "stdev": 0.0
+      },
+      {
+        "n": 25,
+        "min": 436,
+        "max": 436,
+        "median": 436,
+        "mean": 436.0,
+        "stdev": 0.0
+      },
+      {
+        "n": 25,
+        "min": 433,
+        "max": 433,
+        "median": 433,
+        "mean": 433.0,
+        "stdev": 0.0
+      }
+    ],
+    "stageProgramWireBytes": [[1232, 1232, 1232, 769]]
+  },
+  "profiles": {
+    "profile-reference": {
+      "binary": "profile-reference",
+      "calibration": {
+        "rows": [
+          {
+            "marks": 0,
+            "cu": 486,
+            "deltaUnits": 0,
+            "deltaCount": 0
+          },
+          {
+            "marks": 1,
+            "cu": 605,
+            "deltaUnits": 108,
+            "deltaCount": 1
+          },
+          {
+            "marks": 2,
+            "cu": 723,
+            "deltaUnits": 226,
+            "deltaCount": 2
+          },
+          {
+            "marks": 8,
+            "cu": 1431,
+            "deltaUnits": 934,
+            "deltaCount": 8
+          },
+          {
+            "marks": 32,
+            "cu": 4263,
+            "deltaUnits": 3766,
+            "deltaCount": 32
+          },
+          {
+            "marks": 128,
+            "cu": 15591,
+            "deltaUnits": 15094,
+            "deltaCount": 128
+          }
+        ],
+        "unitsPerMark": 118.0,
+        "transactionCuPerMark": 118.0078125
+      },
+      "marksPerValidRun": [145],
+      "libraryCuMinusNoop": {
+        "n": 25,
+        "min": 3164826,
+        "max": 3165419,
+        "median": 3165160,
+        "mean": 3165147.72,
+        "stdev": 138.517
+      },
+      "segmentedCuMinusNoop": {
+        "n": 25,
+        "min": 3202742,
+        "max": 3203281,
+        "median": 3203044,
+        "mean": 3203033.4,
+        "stdev": 126.808
+      },
+      "instrumentationOverheadCu": {
+        "n": 25,
+        "min": 37862,
+        "max": 37916,
+        "median": 37884,
+        "mean": 37885.68,
+        "stdev": 12.605
+      },
+      "segmentSumCorrected": {
+        "n": 25,
+        "min": 3185622.0,
+        "max": 3186161.0,
+        "median": 3185924.0,
+        "mean": 3185913.4,
+        "stdev": 126.808
+      },
+      "reconciliationResidualCu": {
+        "n": 25,
+        "min": 20742.0,
+        "max": 20796.0,
+        "median": 20764.0,
+        "mean": 20765.68,
+        "stdev": 12.605
+      },
+      "reconciliationResidualPercent": 0.656,
+      "vmControlEqual": true,
+      "breakdown": [
+        {
+          "category": "prefix",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 105,
+            "max": 105,
+            "median": 105,
+            "mean": 105.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": -13.0,
+            "max": -13.0,
+            "median": -13.0,
+            "mean": -13.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": -0.0
+        },
+        {
+          "category": "sig_decode",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 20642,
+            "max": 20642,
+            "median": 20642,
+            "mean": 20642.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 20524.0,
+            "max": 20524.0,
+            "median": 20524.0,
+            "mean": 20524.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 0.648
+        },
+        {
+          "category": "z_norm",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 25743,
+            "max": 25743,
+            "median": 25743,
+            "mean": 25743.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 25625.0,
+            "max": 25625.0,
+            "median": 25625.0,
+            "mean": 25625.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 0.81
+        },
+        {
+          "category": "tr_hash_pk",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 180076,
+            "max": 180076,
+            "median": 180076,
+            "mean": 180076.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 179958.0,
+            "max": 179958.0,
+            "median": 179958.0,
+            "mean": 179958.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 5.686
+        },
+        {
+          "category": "mu_hash",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 24203,
+            "max": 24203,
+            "median": 24203,
+            "mean": 24203.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 24085.0,
+            "max": 24085.0,
+            "median": 24085.0,
+            "mean": 24085.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 0.761
+        },
+        {
+          "category": "ntt_z",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 100942,
+            "max": 100942,
+            "median": 100942,
+            "mean": 100942.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 100824.0,
+            "max": 100824.0,
+            "median": 100824.0,
+            "mean": 100824.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 3.185
+        },
+        {
+          "category": "expand_setup",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 133,
+            "max": 133,
+            "median": 133,
+            "mean": 133.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 15.0,
+            "max": 15.0,
+            "median": 15.0,
+            "mean": 15.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 0.0
+        },
+        {
+          "category": "challenge",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 14467,
+            "max": 14617,
+            "median": 14527,
+            "mean": 14525.8,
+            "stdev": 38.71
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 14349.0,
+            "max": 14499.0,
+            "median": 14409.0,
+            "mean": 14407.8,
+            "stdev": 38.71
+          },
+          "shareOfLibraryMedianPercent": 0.455
+        },
+        {
+          "category": "ntt_c",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 20277,
+            "max": 20277,
+            "median": 20277,
+            "mean": 20277.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 20159.0,
+            "max": 20159.0,
+            "median": 20159.0,
+            "mean": 20159.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 0.637
+        },
+        {
+          "category": "expand_a",
+          "marksPerRun": {
+            "n": 25,
+            "min": 30,
+            "max": 30,
+            "median": 30,
+            "mean": 30.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 1970126,
+            "max": 1970270,
+            "median": 1970206,
+            "mean": 1970194.48,
+            "stdev": 37.1
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 1966586.0,
+            "max": 1966730.0,
+            "median": 1966666.0,
+            "mean": 1966654.48,
+            "stdev": 37.1
+          },
+          "shareOfLibraryMedianPercent": 62.135
+        },
+        {
+          "category": "row_az",
+          "marksPerRun": {
+            "n": 25,
+            "min": 36,
+            "max": 36,
+            "median": 36,
+            "mean": 36.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 260682,
+            "max": 260682,
+            "median": 260682,
+            "mean": 260682.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 256434.0,
+            "max": 256434.0,
+            "median": 256434.0,
+            "mean": 256434.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 8.102
+        },
+        {
+          "category": "t1_unpack",
+          "marksPerRun": {
+            "n": 25,
+            "min": 6,
+            "max": 6,
+            "median": 6,
+            "mean": 6.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 25272,
+            "max": 25272,
+            "median": 25272,
+            "mean": 25272.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 24564.0,
+            "max": 24564.0,
+            "median": 24564.0,
+            "mean": 24564.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 0.776
+        },
+        {
+          "category": "ntt_t1",
+          "marksPerRun": {
+            "n": 25,
+            "min": 6,
+            "max": 6,
+            "median": 6,
+            "mean": 6.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 121668,
+            "max": 121668,
+            "median": 121668,
+            "mean": 121668.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 120960.0,
+            "max": 120960.0,
+            "median": 120960.0,
+            "mean": 120960.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 3.822
+        },
+        {
+          "category": "mul_c_t1",
+          "marksPerRun": {
+            "n": 25,
+            "min": 6,
+            "max": 6,
+            "median": 6,
+            "mean": 6.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 34476,
+            "max": 34476,
+            "median": 34476,
+            "mean": 34476.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 33768.0,
+            "max": 33768.0,
+            "median": 33768.0,
+            "mean": 33768.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 1.067
+        },
+        {
+          "category": "sub_reduce",
+          "marksPerRun": {
+            "n": 25,
+            "min": 6,
+            "max": 6,
+            "median": 6,
+            "mean": 6.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 39096,
+            "max": 39096,
+            "median": 39096,
+            "mean": 39096.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 38388.0,
+            "max": 38388.0,
+            "median": 38388.0,
+            "mean": 38388.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 1.213
+        },
+        {
+          "category": "invntt",
+          "marksPerRun": {
+            "n": 25,
+            "min": 6,
+            "max": 6,
+            "median": 6,
+            "mean": 6.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 193794,
+            "max": 193794,
+            "median": 193794,
+            "mean": 193794.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 193086.0,
+            "max": 193086.0,
+            "median": 193086.0,
+            "mean": 193086.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 6.1
+        },
+        {
+          "category": "caddq",
+          "marksPerRun": {
+            "n": 25,
+            "min": 6,
+            "max": 6,
+            "median": 6,
+            "mean": 6.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 25278,
+            "max": 25278,
+            "median": 25278,
+            "mean": 25278.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 24570.0,
+            "max": 24570.0,
+            "median": 24570.0,
+            "mean": 24570.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 0.776
+        },
+        {
+          "category": "hint_decode",
+          "marksPerRun": {
+            "n": 25,
+            "min": 6,
+            "max": 6,
+            "median": 6,
+            "mean": 6.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 1578,
+            "max": 1738,
+            "median": 1672,
+            "mean": 1666.92,
+            "stdev": 37.605
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 870.0,
+            "max": 1030.0,
+            "median": 964.0,
+            "mean": 958.92,
+            "stdev": 37.605
+          },
+          "shareOfLibraryMedianPercent": 0.03
+        },
+        {
+          "category": "use_hint",
+          "marksPerRun": {
+            "n": 25,
+            "min": 6,
+            "max": 6,
+            "median": 6,
+            "mean": 6.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 50128,
+            "max": 50430,
+            "median": 50307,
+            "mean": 50298.2,
+            "stdev": 71.709
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 49420.0,
+            "max": 49722.0,
+            "median": 49599.0,
+            "mean": 49590.2,
+            "stdev": 71.709
+          },
+          "shareOfLibraryMedianPercent": 1.567
+        },
+        {
+          "category": "w1_pack",
+          "marksPerRun": {
+            "n": 25,
+            "min": 6,
+            "max": 6,
+            "median": 6,
+            "mean": 6.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 8370,
+            "max": 8370,
+            "median": 8370,
+            "mean": 8370.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 7662.0,
+            "max": 7662.0,
+            "median": 7662.0,
+            "mean": 7662.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 0.242
+        },
+        {
+          "category": "final_hash",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 82716,
+            "max": 82716,
+            "median": 82716,
+            "mean": 82716.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 82598.0,
+            "max": 82598.0,
+            "median": 82598.0,
+            "mean": 82598.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 2.61
+        },
+        {
+          "category": "compare",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 748,
+            "max": 748,
+            "median": 748,
+            "mean": 748.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 630.0,
+            "max": 630.0,
+            "median": 630.0,
+            "mean": 630.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 0.02
+        },
+        {
+          "category": "cleanup_zeroize",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 334,
+            "max": 334,
+            "median": 334,
+            "mean": 334.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 216.0,
+            "max": 216.0,
+            "median": 216.0,
+            "mean": 216.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 0.007
+        },
+        {
+          "category": "row_seed",
+          "marksPerRun": {
+            "n": 25,
+            "min": 12,
+            "max": 12,
+            "median": 12,
+            "mean": 12.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 1665,
+            "max": 1665,
+            "median": 1665,
+            "mean": 1665.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 249.0,
+            "max": 249.0,
+            "median": 249.0,
+            "mean": 249.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 0.008
+        }
+      ],
+      "kernels": {
+        "baseline": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 48.0,
+            "max": 48.0,
+            "median": 48.0,
+            "mean": 48.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 0.0
+        },
+        "keccak_f1600": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 10577.0,
+            "max": 10577.0,
+            "median": 10577.0,
+            "mean": 10577.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 10529.0
+        },
+        "poly_uniform": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 65604.0,
+            "max": 65620.0,
+            "median": 65604.0,
+            "mean": 65607.2,
+            "stdev": 7.155
+          },
+          "netPerCallMedian": 65556.0
+        },
+        "shake256_pk": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 179978.0,
+            "max": 179978.0,
+            "median": 179978.0,
+            "mean": 179978.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 179930.0
+        },
+        "challenge": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 14401.0,
+            "max": 14476.0,
+            "median": 14446.0,
+            "mean": 14440.0,
+            "stdev": 31.105
+          },
+          "netPerCallMedian": 14398.0
+        },
+        "ntt": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 20214.0,
+            "max": 20214.0,
+            "median": 20214.0,
+            "mean": 20214.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 20166.0
+        },
+        "invntt": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 32747.0,
+            "max": 32747.0,
+            "median": 32747.0,
+            "mean": 32747.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 32699.0
+        },
+        "pointwise": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 5682.0,
+            "max": 5682.0,
+            "median": 5682.0,
+            "mean": 5682.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 5634.0
+        },
+        "polyz_unpack": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 3133.0,
+            "max": 3133.0,
+            "median": 3133.0,
+            "mean": 3133.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 3085.0
+        },
+        "poly_chknorm": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 8508.0,
+            "max": 8508.0,
+            "median": 8508.0,
+            "mean": 8508.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 8460.0
+        },
+        "t1_unpack": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 2109.0,
+            "max": 2109.0,
+            "median": 2109.0,
+            "mean": 2109.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 2061.0
+        },
+        "hint_unpack": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 121.0,
+            "max": 185.0,
+            "median": 169.0,
+            "mean": 159.4,
+            "stdev": 24.265
+          },
+          "netPerCallMedian": 121.0
+        },
+        "use_hint": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 11241.0,
+            "max": 11251.0,
+            "median": 11248.0,
+            "mean": 11247.2,
+            "stdev": 3.768
+          },
+          "netPerCallMedian": 11200.0
+        },
+        "w1_pack": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 1469.0,
+            "max": 1469.0,
+            "median": 1469.0,
+            "mean": 1469.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 1421.0
+        },
+        "reduce": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 3635.0,
+            "max": 3635.0,
+            "median": 3635.0,
+            "mean": 3635.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 3587.0
+        },
+        "zeroize_a": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 71.0,
+            "max": 71.0,
+            "median": 71.0,
+            "mean": 71.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 23.0
+        },
+        "final_hash": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 82668.0,
+            "max": 82668.0,
+            "median": 82668.0,
+            "mean": 82668.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 82620.0
+        }
+      },
+      "libraryCuByKind": {
+        "valid": {
+          "n": 25,
+          "min": 3164826,
+          "max": 3165419,
+          "median": 3165160,
+          "mean": 3165147.72,
+          "stdev": 138.517
+        },
+        "tamper_ctilde": {
+          "n": 25,
+          "min": 3164896,
+          "max": 3165470,
+          "median": 3165166,
+          "mean": 3165159.44,
+          "stdev": 134.444
+        },
+        "tamper_z": {
+          "n": 25,
+          "min": 3164822,
+          "max": 3165426,
+          "median": 3165166,
+          "mean": 3165149.72,
+          "stdev": 140.653
+        },
+        "z_out_of_bound": {
+          "n": 25,
+          "min": 46397,
+          "max": 46397,
+          "median": 46397,
+          "mean": 46397.0,
+          "stdev": 0.0
+        },
+        "hint_count_over_omega": {
+          "n": 25,
+          "min": 3071722,
+          "max": 3072393,
+          "median": 3072128,
+          "mean": 3072094.76,
+          "stdev": 182.075
+        },
+        "hint_indices_unordered": {
+          "n": 25,
+          "min": 825485,
+          "max": 825635,
+          "median": 825560,
+          "mean": 825555.32,
+          "stdev": 36.456
+        },
+        "hint_nonzero_padding": {
+          "n": 25,
+          "min": 3072070,
+          "max": 3072597,
+          "median": 3072365,
+          "mean": 3072353.8,
+          "stdev": 134.457
+        },
+        "wrong_key": {
+          "n": 25,
+          "min": 3164807,
+          "max": 3165347,
+          "median": 3165186,
+          "mean": 3165148.44,
+          "stdev": 138.234
+        },
+        "wrong_message": {
+          "n": 25,
+          "min": 3164827,
+          "max": 3165420,
+          "median": 3165161,
+          "mean": 3165148.72,
+          "stdev": 138.517
+        }
+      },
+      "equivalence": {
+        "inputs": 225,
+        "librarySegmentedAgree": true
+      }
+    },
+    "profile-candidate": {
+      "binary": "profile-candidate",
+      "calibration": {
+        "rows": [
+          {
+            "marks": 0,
+            "cu": 508,
+            "deltaUnits": 0,
+            "deltaCount": 0
+          },
+          {
+            "marks": 1,
+            "cu": 624,
+            "deltaUnits": 107,
+            "deltaCount": 1
+          },
+          {
+            "marks": 2,
+            "cu": 739,
+            "deltaUnits": 222,
+            "deltaCount": 2
+          },
+          {
+            "marks": 8,
+            "cu": 1429,
+            "deltaUnits": 912,
+            "deltaCount": 8
+          },
+          {
+            "marks": 32,
+            "cu": 4189,
+            "deltaUnits": 3672,
+            "deltaCount": 32
+          },
+          {
+            "marks": 128,
+            "cu": 15229,
+            "deltaUnits": 14712,
+            "deltaCount": 128
+          }
+        ],
+        "unitsPerMark": 115.0,
+        "transactionCuPerMark": 115.0078125
+      },
+      "marksPerValidRun": [73],
+      "libraryCuMinusNoop": {
+        "n": 25,
+        "min": 2966365,
+        "max": 2966948,
+        "median": 2966692,
+        "mean": 2966676.72,
+        "stdev": 132.637
+      },
+      "segmentedCuMinusNoop": {
+        "n": 25,
+        "min": 2974797,
+        "max": 2975255,
+        "median": 2975053,
+        "mean": 2975039.8,
+        "stdev": 105.849
+      },
+      "instrumentationOverheadCu": {
+        "n": 25,
+        "min": 8307,
+        "max": 8432,
+        "median": 8356,
+        "mean": 8363.08,
+        "stdev": 27.885
+      },
+      "segmentSumCorrected": {
+        "n": 25,
+        "min": 2966389.0,
+        "max": 2966847.0,
+        "median": 2966645.0,
+        "mean": 2966631.8,
+        "stdev": 105.849
+      },
+      "reconciliationResidualCu": {
+        "n": 25,
+        "min": -101.0,
+        "max": 24.0,
+        "median": -52.0,
+        "mean": -44.92,
+        "stdev": 27.885
+      },
+      "reconciliationResidualPercent": -0.0018,
+      "vmControlEqual": true,
+      "breakdown": [
+        {
+          "category": "prefix",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 105,
+            "max": 105,
+            "median": 105,
+            "mean": 105.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": -10.0,
+            "max": -10.0,
+            "median": -10.0,
+            "mean": -10.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": -0.0
+        },
+        {
+          "category": "sig_decode",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 19362,
+            "max": 19362,
+            "median": 19362,
+            "mean": 19362.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 19247.0,
+            "max": 19247.0,
+            "median": 19247.0,
+            "mean": 19247.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 0.649
+        },
+        {
+          "category": "z_norm",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 30863,
+            "max": 30863,
+            "median": 30863,
+            "mean": 30863.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 30748.0,
+            "max": 30748.0,
+            "median": 30748.0,
+            "mean": 30748.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 1.036
+        },
+        {
+          "category": "tr_hash_pk",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 180627,
+            "max": 180627,
+            "median": 180627,
+            "mean": 180627.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 180512.0,
+            "max": 180512.0,
+            "median": 180512.0,
+            "mean": 180512.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 6.085
+        },
+        {
+          "category": "mu_hash",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 24274,
+            "max": 24274,
+            "median": 24274,
+            "mean": 24274.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 24159.0,
+            "max": 24159.0,
+            "median": 24159.0,
+            "mean": 24159.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 0.814
+        },
+        {
+          "category": "ntt_z",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 110333,
+            "max": 110333,
+            "median": 110333,
+            "mean": 110333.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 110218.0,
+            "max": 110218.0,
+            "median": 110218.0,
+            "mean": 110218.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 3.715
+        },
+        {
+          "category": "expand_setup",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 1933714,
+            "max": 1933831,
+            "median": 1933779,
+            "mean": 1933769.64,
+            "stdev": 30.144
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 1933599.0,
+            "max": 1933716.0,
+            "median": 1933664.0,
+            "mean": 1933654.64,
+            "stdev": 30.144
+          },
+          "shareOfLibraryMedianPercent": 65.179
+        },
+        {
+          "category": "challenge",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 14397,
+            "max": 14477,
+            "median": 14429,
+            "mean": 14428.36,
+            "stdev": 20.646
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 14282.0,
+            "max": 14362.0,
+            "median": 14314.0,
+            "mean": 14313.36,
+            "stdev": 20.646
+          },
+          "shareOfLibraryMedianPercent": 0.482
+        },
+        {
+          "category": "ntt_c",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 22157,
+            "max": 22157,
+            "median": 22157,
+            "mean": 22157.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 22042.0,
+            "max": 22042.0,
+            "median": 22042.0,
+            "mean": 22042.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 0.743
+        },
+        {
+          "category": "row_az",
+          "marksPerRun": {
+            "n": 25,
+            "min": 6,
+            "max": 6,
+            "median": 6,
+            "mean": 6.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 88285,
+            "max": 88285,
+            "median": 88285,
+            "mean": 88285.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 87595.0,
+            "max": 87595.0,
+            "median": 87595.0,
+            "mean": 87595.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 2.953
+        },
+        {
+          "category": "t1_unpack",
+          "marksPerRun": {
+            "n": 25,
+            "min": 6,
+            "max": 6,
+            "median": 6,
+            "mean": 6.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 25272,
+            "max": 25272,
+            "median": 25272,
+            "mean": 25272.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 24582.0,
+            "max": 24582.0,
+            "median": 24582.0,
+            "mean": 24582.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 0.829
+        },
+        {
+          "category": "ntt_t1",
+          "marksPerRun": {
+            "n": 25,
+            "min": 6,
+            "max": 6,
+            "median": 6,
+            "mean": 6.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 132942,
+            "max": 132942,
+            "median": 132942,
+            "mean": 132942.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 132252.0,
+            "max": 132252.0,
+            "median": 132252.0,
+            "mean": 132252.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 4.458
+        },
+        {
+          "category": "mul_c_t1",
+          "marksPerRun": {
+            "n": 25,
+            "min": 6,
+            "max": 6,
+            "median": 6,
+            "mean": 6.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 36012,
+            "max": 36012,
+            "median": 36012,
+            "mean": 36012.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 35322.0,
+            "max": 35322.0,
+            "median": 35322.0,
+            "mean": 35322.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 1.191
+        },
+        {
+          "category": "sub_reduce",
+          "marksPerRun": {
+            "n": 25,
+            "min": 6,
+            "max": 6,
+            "median": 6,
+            "mean": 6.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 37566,
+            "max": 37566,
+            "median": 37566,
+            "mean": 37566.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 36876.0,
+            "max": 36876.0,
+            "median": 36876.0,
+            "mean": 36876.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 1.243
+        },
+        {
+          "category": "invntt",
+          "marksPerRun": {
+            "n": 25,
+            "min": 6,
+            "max": 6,
+            "median": 6,
+            "mean": 6.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 146004,
+            "max": 146004,
+            "median": 146004,
+            "mean": 146004.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 145314.0,
+            "max": 145314.0,
+            "median": 145314.0,
+            "mean": 145314.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 4.898
+        },
+        {
+          "category": "caddq",
+          "marksPerRun": {
+            "n": 25,
+            "min": 6,
+            "max": 6,
+            "median": 6,
+            "mean": 6.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 31404,
+            "max": 31404,
+            "median": 31404,
+            "mean": 31404.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 30714.0,
+            "max": 30714.0,
+            "median": 30714.0,
+            "mean": 30714.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 1.035
+        },
+        {
+          "category": "hint_decode",
+          "marksPerRun": {
+            "n": 25,
+            "min": 6,
+            "max": 6,
+            "median": 6,
+            "mean": 6.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 1645,
+            "max": 1751,
+            "median": 1707,
+            "mean": 1703.6,
+            "stdev": 25.003
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 955.0,
+            "max": 1061.0,
+            "median": 1017.0,
+            "mean": 1013.6,
+            "stdev": 25.003
+          },
+          "shareOfLibraryMedianPercent": 0.034
+        },
+        {
+          "category": "use_hint",
+          "marksPerRun": {
+            "n": 25,
+            "min": 6,
+            "max": 6,
+            "median": 6,
+            "mean": 6.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 47056,
+            "max": 47358,
+            "median": 47235,
+            "mean": 47226.2,
+            "stdev": 71.709
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 46366.0,
+            "max": 46668.0,
+            "median": 46545.0,
+            "mean": 46536.2,
+            "stdev": 71.709
+          },
+          "shareOfLibraryMedianPercent": 1.569
+        },
+        {
+          "category": "w1_pack",
+          "marksPerRun": {
+            "n": 25,
+            "min": 6,
+            "max": 6,
+            "median": 6,
+            "mean": 6.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 8376,
+            "max": 8376,
+            "median": 8376,
+            "mean": 8376.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 7686.0,
+            "max": 7686.0,
+            "median": 7686.0,
+            "mean": 7686.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 0.259
+        },
+        {
+          "category": "final_hash",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 83006,
+            "max": 83006,
+            "median": 83006,
+            "mean": 83006.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 82891.0,
+            "max": 82891.0,
+            "median": 82891.0,
+            "mean": 82891.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 2.794
+        },
+        {
+          "category": "compare",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 751,
+            "max": 751,
+            "median": 751,
+            "mean": 751.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 636.0,
+            "max": 636.0,
+            "median": 636.0,
+            "mean": 636.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 0.021
+        },
+        {
+          "category": "cleanup_zeroize",
+          "marksPerRun": {
+            "n": 25,
+            "min": 1,
+            "max": 1,
+            "median": 1,
+            "mean": 1.0,
+            "stdev": 0.0
+          },
+          "rawUnits": {
+            "n": 25,
+            "min": 445,
+            "max": 445,
+            "median": 445,
+            "mean": 445.0,
+            "stdev": 0.0
+          },
+          "correctedUnits": {
+            "n": 25,
+            "min": 330.0,
+            "max": 330.0,
+            "median": 330.0,
+            "mean": 330.0,
+            "stdev": 0.0
+          },
+          "shareOfLibraryMedianPercent": 0.011
+        }
+      ],
+      "kernels": {
+        "baseline": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 46.0,
+            "max": 46.0,
+            "median": 46.0,
+            "mean": 46.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 0.0
+        },
+        "keccak_f1600": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 10611.0,
+            "max": 10611.0,
+            "median": 10611.0,
+            "mean": 10611.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 10565.0
+        },
+        "poly_uniform": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 64481.0,
+            "max": 64494.0,
+            "median": 64481.0,
+            "mean": 64483.6,
+            "stdev": 5.814
+          },
+          "netPerCallMedian": 64435.0
+        },
+        "shake256_pk": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 180526.0,
+            "max": 180526.0,
+            "median": 180526.0,
+            "mean": 180526.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 180480.0
+        },
+        "challenge": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 14329.0,
+            "max": 14369.0,
+            "median": 14353.0,
+            "mean": 14349.8,
+            "stdev": 16.589
+          },
+          "netPerCallMedian": 14307.0
+        },
+        "ntt": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 22091.0,
+            "max": 22091.0,
+            "median": 22091.0,
+            "mean": 22091.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 22045.0
+        },
+        "invntt": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 24268.0,
+            "max": 24268.0,
+            "median": 24268.0,
+            "mean": 24268.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 24222.0
+        },
+        "pointwise": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 5936.0,
+            "max": 5936.0,
+            "median": 5936.0,
+            "mean": 5936.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 5890.0
+        },
+        "polyz_unpack": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 2871.0,
+            "max": 2871.0,
+            "median": 2871.0,
+            "mean": 2871.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 2825.0
+        },
+        "poly_chknorm": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 9018.0,
+            "max": 9018.0,
+            "median": 9018.0,
+            "mean": 9018.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 8972.0
+        },
+        "t1_unpack": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 2104.0,
+            "max": 2104.0,
+            "median": 2104.0,
+            "mean": 2104.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 2058.0
+        },
+        "hint_unpack": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 123.0,
+            "max": 187.0,
+            "median": 171.0,
+            "mean": 161.4,
+            "stdev": 24.265
+          },
+          "netPerCallMedian": 125.0
+        },
+        "use_hint": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 10607.0,
+            "max": 10617.0,
+            "median": 10610.0,
+            "mean": 10610.8,
+            "stdev": 3.768
+          },
+          "netPerCallMedian": 10564.0
+        },
+        "w1_pack": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 1467.0,
+            "max": 1467.0,
+            "median": 1467.0,
+            "mean": 1467.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 1421.0
+        },
+        "reduce": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 3121.0,
+            "max": 3121.0,
+            "median": 3121.0,
+            "mean": 3121.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 3075.0
+        },
+        "zeroize_a": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 181.0,
+            "max": 181.0,
+            "median": 181.0,
+            "mean": 181.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 135.0
+        },
+        "final_hash": {
+          "grossPerCall": {
+            "n": 5,
+            "min": 82955.0,
+            "max": 82955.0,
+            "median": 82955.0,
+            "mean": 82955.0,
+            "stdev": 0.0
+          },
+          "netPerCallMedian": 82909.0
+        }
+      },
+      "libraryCuByKind": {
+        "valid": {
+          "n": 25,
+          "min": 2966365,
+          "max": 2966948,
+          "median": 2966692,
+          "mean": 2966676.72,
+          "stdev": 132.637
+        },
+        "tamper_ctilde": {
+          "n": 25,
+          "min": 2966411,
+          "max": 2966967,
+          "median": 2966682,
+          "mean": 2966682.56,
+          "stdev": 128.407
+        },
+        "tamper_z": {
+          "n": 25,
+          "min": 2966370,
+          "max": 2966942,
+          "median": 2966692,
+          "mean": 2966675.72,
+          "stdev": 130.469
+        },
+        "z_out_of_bound": {
+          "n": 25,
+          "min": 50347,
+          "max": 50347,
+          "median": 50347,
+          "mean": 50347.0,
+          "stdev": 0.0
+        },
+        "hint_count_over_omega": {
+          "n": 25,
+          "min": 2873503,
+          "max": 2874140,
+          "median": 2873863,
+          "mean": 2873842.64,
+          "stdev": 175.552
+        },
+        "hint_indices_unordered": {
+          "n": 25,
+          "min": 2417353,
+          "max": 2417526,
+          "median": 2417434,
+          "mean": 2417432.0,
+          "stdev": 35.03
+        },
+        "hint_nonzero_padding": {
+          "n": 25,
+          "min": 2873835,
+          "max": 2874347,
+          "median": 2874130,
+          "mean": 2874104.68,
+          "stdev": 126.81
+        },
+        "wrong_key": {
+          "n": 25,
+          "min": 2966356,
+          "max": 2966876,
+          "median": 2966713,
+          "mean": 2966677.0,
+          "stdev": 128.148
+        },
+        "wrong_message": {
+          "n": 25,
+          "min": 2966365,
+          "max": 2966948,
+          "median": 2966692,
+          "mean": 2966676.72,
+          "stdev": 132.637
+        }
+      },
+      "equivalence": {
+        "inputs": 225,
+        "librarySegmentedAgree": true
+      }
+    }
+  }
+}
