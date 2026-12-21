@@ -51,3 +51,23 @@ diff -u "$src/counter.hex" build/counter.hex
 This optional command skips proofs. Keep the research compiler out of
 production builds and use only trusted source. No Rattle build is required
 for the Windows SDK or its CI.
+
+## Run the offline demo
+
+From the repository root with Node 24 or 26 and the workspace Rust/WASM
+build prerequisites installed, run each command after the previous one succeeds.
+
+```powershell
+npm ci
+npm run build:wasm
+npm run build
+node experiments/rattle/demo.mjs
+```
+
+The demo uses Node's built-in TypeScript stripping and the local WASM backend.
+It prints raw object lengths, rejects a changed expiry, submits the same
+authorization twice concurrently, then checks replay and expiry. The final
+counter must be 1. No RPC, wallet, native addon or Rattle compiler is needed
+to run it. The model snapshots the registered key and account IDs and reads
+the simulated slot after signature verification. Replay protection lasts only
+for the lifetime of that counter instance.
