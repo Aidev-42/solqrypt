@@ -5,6 +5,7 @@ import { loadNodeBackend } from '../src/node.js';
 import { loadWasmBackend } from '../src/wasm.js';
 import { loadWasmArtifacts } from './helpers/wasm-node.js';
 
+import { transport } from './experiments/transport.js';
 import { intent, localCounter } from './experiments/counter.js';
 
 // Synthetic IDs in order: genesis hash, program, key account, counter account.
@@ -75,7 +76,24 @@ async function exercise(producer: Backend, consumer: Backend) {
     expect(counter.value()).toBe(nonce);
 
     const live = localCounter(verifier, pair.publicKey, binding, nonce, () => expiry);
-    const attempt = () => live.submit(nonce, expiry, signature);
+    const session = transport(binding, nonce, expiry);
+    const packets = session.pack(signature);
+    expect(packets.map((p) => p.length)).toEqual([1232, 1232, 1232, 769]);
+    expect(() => session.unpack(packets.slice(1))).toThrow();
+    expect(() => session.unpack(packets.slice(0, -1))).toThrow();
+    expect(() => session.unpack([...packets, ...packets])).toThrow();
+    expect(() => session.unpack([...packets].reverse())).toThrow();
+    expect(() => transport(binding, nonce, expiry).unpack(packets)).toThrow();
+    const damaged = packets.map((p) => Buffer.from(p));
+    for (const p of damaged) p[p.length - 1] = p.readUInt8(p.length - 1) ^ 1;
+    expect(() => session.unpack(damaged)).toThrow();
+    // A valid payer signature cannot authorize a different ML-DSA signature.
+    const foreign = session.unpack(session.pack(new Uint8Array(signature.length)));
+    await expect(live.submit(nonce, expiry, foreign)).rejects.toThrow();
+    expect(live.value()).toBe(nonce);
+    const restored = session.unpack(packets);
+    expect(restored.equals(signature)).toBe(true);
+    const attempt = () => live.submit(nonce, expiry, restored);
     const results = await Promise.allSettled([attempt(), attempt()]);
     expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1);
     expect(live.value()).toBe(nonce + 1n);
