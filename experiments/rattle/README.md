@@ -71,3 +71,29 @@ counter must be 1. No RPC, wallet, native addon or Rattle compiler is needed
 to run it. The model snapshots the registered key and account IDs and reads
 the simulated slot after signature verification. Replay protection lasts only
 for the lifetime of that counter instance.
+
+## Legacy packet sizing
+
+The offline demo serializes four [legacy transactions](https://solana.com/docs/core/transactions)
+with ephemeral Ed25519 payer signatures and a synthetic blockhash. It assumes
+an existing key registration and a preallocated staging account. Each packet
+uses five keys (payer, staging, counter, key account, program) and one instruction.
+The instruction carries a write/finalize byte, a little-endian u16 offset,
+little-endian u64 nonce and expiry, then signature bytes. The last write also
+requests verification. The program would reconstruct the intent from trusted
+accounts and these fields. The public key and 162-byte intent are not uploaded.
+
+| Packet | Offset | Signature bytes | Serialized bytes |
+| ------ | ------ | --------------- | ---------------- |
+| 1      | 0      | 943             | 1232             |
+| 2      | 943    | 943             | 1232             |
+| 3      | 1886   | 943             | 1232             |
+| 4      | 2829   | 480             | 769              |
+
+The first three packets have zero space left. Extra accounts, signers or compute
+budget instructions require resizing. These counts exclude account setup, key
+registration and cleanup. The local decoder checks the fixed session layout and
+payer signatures before the counter verifies ML-DSA-65. This is a batch model,
+not persistent staging. A deployed version would still need ownership checks,
+upload isolation, sealing, expiry, cancellation and rent recovery. No program
+was executed on Solana and no compute units were measured.
