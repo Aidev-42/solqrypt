@@ -1,0 +1,893 @@
+{
+  "format": "solqrypt-m55-summary/1",
+  "source": "results-run1.json",
+  "binaries": {
+    "reference/program": {
+      "file": "registry-reference.so",
+      "sha256": "8d2b466b074173126b0951cde082dccd7286d8dcf6f72281a815558ea28e6f80",
+      "bytes": 98736
+    },
+    "reference/altnet": {
+      "file": "registry-reference-altnet.so",
+      "sha256": "80abca54aa319b25275a5bbfb16b60f97ecdf2aefa685325e8336985bff98f67",
+      "bytes": 98736
+    },
+    "candidate/program": {
+      "file": "registry-candidate.so",
+      "sha256": "bdc354738b05a7703a8db62574af94ebd7b31433cbf2f840b7e4266b836481ca",
+      "bytes": 102272
+    },
+    "candidate/altnet": {
+      "file": "registry-candidate-altnet.so",
+      "sha256": "7c681a17a7854e42149183774626e62f7ef1dcd5098951409996895b12aafb1e",
+      "bytes": 102272
+    }
+  },
+  "identities": 25,
+  "configs": {
+    "reference": {
+      "enrollmentSteps": {
+        "begin + create stage": {
+          "cu": {
+            "n": 25,
+            "min": 49010,
+            "max": 70010,
+            "median": 53510,
+            "mean": 54470.0,
+            "stdevSample": 4518.3
+          },
+          "bytes": {
+            "n": 25,
+            "min": 407,
+            "max": 407,
+            "median": 407,
+            "mean": 407.0,
+            "stdevSample": 0.0
+          }
+        },
+        "upload key 1/2": {
+          "cu": {
+            "n": 25,
+            "min": 3908,
+            "max": 3908,
+            "median": 3908,
+            "mean": 3908.0,
+            "stdevSample": 0.0
+          },
+          "bytes": {
+            "n": 25,
+            "min": 1216,
+            "max": 1216,
+            "median": 1216,
+            "mean": 1216.0,
+            "stdevSample": 0.0
+          }
+        },
+        "upload key 2/2 (seal)": {
+          "cu": {
+            "n": 25,
+            "min": 5075,
+            "max": 5075,
+            "median": 5075,
+            "mean": 5075.0,
+            "stdevSample": 0.0
+          },
+          "bytes": {
+            "n": 25,
+            "min": 1216,
+            "max": 1216,
+            "median": 1216,
+            "mean": 1216.0,
+            "stdevSample": 0.0
+          }
+        },
+        "precompute T1 (init, grow x3, derive 0-6)": {
+          "cu": {
+            "n": 25,
+            "min": 440137,
+            "max": 447637,
+            "median": 440137,
+            "mean": 441517.0,
+            "stdevSample": 1980.5
+          },
+          "bytes": {
+            "n": 25,
+            "min": 476,
+            "max": 476,
+            "median": 476,
+            "mean": 476.0,
+            "stdevSample": 0.0
+          }
+        },
+        "precompute T2 (derive 7-21)": {
+          "cu": {
+            "n": 25,
+            "min": 1019517,
+            "max": 1019645,
+            "median": 1019565,
+            "mean": 1019574.6,
+            "stdevSample": 33.3
+          },
+          "bytes": {
+            "n": 25,
+            "min": 314,
+            "max": 314,
+            "median": 314,
+            "mean": 314.0,
+            "stdevSample": 0.0
+          }
+        },
+        "precompute T3 (derive 22-36, finalize)": {
+          "cu": {
+            "n": 25,
+            "min": 1046371,
+            "max": 1046483,
+            "median": 1046419,
+            "mean": 1046417.7,
+            "stdevSample": 29.2
+          },
+          "bytes": {
+            "n": 25,
+            "min": 322,
+            "max": 322,
+            "median": 322,
+            "mean": 322.0,
+            "stdevSample": 0.0
+          }
+        },
+        "proof fragment 1/4": {
+          "cu": {
+            "n": 25,
+            "min": 4124,
+            "max": 4124,
+            "median": 4124,
+            "mean": 4124.0,
+            "stdevSample": 0.0
+          },
+          "bytes": {
+            "n": 25,
+            "min": 1199,
+            "max": 1199,
+            "median": 1199,
+            "mean": 1199.0,
+            "stdevSample": 0.0
+          }
+        },
+        "proof fragment 2/4": {
+          "cu": {
+            "n": 25,
+            "min": 4096,
+            "max": 4096,
+            "median": 4096,
+            "mean": 4096.0,
+            "stdevSample": 0.0
+          },
+          "bytes": {
+            "n": 25,
+            "min": 1199,
+            "max": 1199,
+            "median": 1199,
+            "mean": 1199.0,
+            "stdevSample": 0.0
+          }
+        },
+        "proof fragment 3/4": {
+          "cu": {
+            "n": 25,
+            "min": 4096,
+            "max": 4096,
+            "median": 4096,
+            "mean": 4096.0,
+            "stdevSample": 0.0
+          },
+          "bytes": {
+            "n": 25,
+            "min": 1199,
+            "max": 1199,
+            "median": 1199,
+            "mean": 1199.0,
+            "stdevSample": 0.0
+          }
+        },
+        "proof fragment 4/4": {
+          "cu": {
+            "n": 25,
+            "min": 4094,
+            "max": 4094,
+            "median": 4094,
+            "mean": 4094.0,
+            "stdevSample": 0.0
+          },
+          "bytes": {
+            "n": 25,
+            "min": 736,
+            "max": 736,
+            "median": 736,
+            "mean": 736.0,
+            "stdevSample": 0.0
+          }
+        },
+        "activate (proof of possession)": {
+          "cu": {
+            "n": 25,
+            "min": 993116,
+            "max": 993566,
+            "median": 993305,
+            "mean": 993295.0,
+            "stdevSample": 118.0
+          },
+          "bytes": {
+            "n": 25,
+            "min": 343,
+            "max": 343,
+            "median": 343,
+            "mean": 343.0,
+            "stdevSample": 0.0
+          }
+        }
+      },
+      "enrollmentTotals": {
+        "transactions": {
+          "n": 25,
+          "min": 11,
+          "max": 11,
+          "median": 11,
+          "mean": 11.0,
+          "stdevSample": 0.0
+        },
+        "cu": {
+          "n": 25,
+          "min": 3573710,
+          "max": 3597714,
+          "median": 3579870,
+          "mean": 3580667.4,
+          "stdevSample": 4924.7
+        },
+        "bytes": {
+          "n": 25,
+          "min": 8627,
+          "max": 8627,
+          "median": 8627,
+          "mean": 8627.0,
+          "stdevSample": 0.0
+        },
+        "signatures": {
+          "n": 25,
+          "min": 13,
+          "max": 13,
+          "median": 13,
+          "mean": 13.0,
+          "stdevSample": 0.0
+        },
+        "baseFeeLamports": {
+          "n": 25,
+          "min": 65000,
+          "max": 65000,
+          "median": 65000,
+          "mean": 65000.0,
+          "stdevSample": 0.0
+        }
+      },
+      "recurring": {
+        "incrementVerifyCu": {
+          "n": 75,
+          "min": 994820,
+          "max": 995368,
+          "median": 995031,
+          "mean": 995044.6,
+          "stdevSample": 126.6
+        },
+        "incrementVerifyBytes": {
+          "n": 75,
+          "min": 376,
+          "max": 376,
+          "median": 376,
+          "mean": 376.0,
+          "stdevSample": 0.0
+        },
+        "incrementUploadCuTotal": {
+          "n": 75,
+          "min": 16410,
+          "max": 16410,
+          "median": 16410,
+          "mean": 16410.0,
+          "stdevSample": 0.0
+        },
+        "incrementUploadBytes": [736, 1199],
+        "incrementTransactions": 5,
+        "incrementSignatures": 5,
+        "revokeVerifyCu": {
+          "n": 25,
+          "min": 993089,
+          "max": 993504,
+          "median": 993326,
+          "mean": 993299.9,
+          "stdevSample": 123.0
+        },
+        "activateVerifyCu": {
+          "n": 25,
+          "min": 993116,
+          "max": 993566,
+          "median": 993305,
+          "mean": 993295.0,
+          "stdevSample": 118.0
+        }
+      },
+      "malformedProofs": {
+        "inputs": 200,
+        "hostRejected": 200,
+        "onchainRejected": 200,
+        "agreement": true,
+        "codes": ["Custom(65)"],
+        "byKind": {
+          "tamper_ctilde": {
+            "n": 25,
+            "cu": {
+              "n": 25,
+              "min": 993020,
+              "max": 993469,
+              "median": 993179,
+              "mean": 993198.3,
+              "stdevSample": 118.9
+            }
+          },
+          "tamper_z": {
+            "n": 25,
+            "cu": {
+              "n": 25,
+              "min": 992989,
+              "max": 993444,
+              "median": 993179,
+              "mean": 993171.6,
+              "stdevSample": 119.4
+            }
+          },
+          "z_out_of_bound": {
+            "n": 25,
+            "cu": {
+              "n": 25,
+              "min": 75531,
+              "max": 75531,
+              "median": 75531,
+              "mean": 75531.0,
+              "stdevSample": 0.0
+            }
+          },
+          "hint_count_over_omega": {
+            "n": 25,
+            "cu": {
+              "n": 25,
+              "min": 899827,
+              "max": 900497,
+              "median": 900085,
+              "mean": 900120.9,
+              "stdevSample": 164.6
+            }
+          },
+          "hint_indices_unordered": {
+            "n": 25,
+            "cu": {
+              "n": 25,
+              "min": 337844,
+              "max": 450169,
+              "median": 337874,
+              "mean": 342370.6,
+              "stdevSample": 22458.0
+            }
+          },
+          "hint_nonzero_padding": {
+            "n": 25,
+            "cu": {
+              "n": 25,
+              "min": 900199,
+              "max": 900613,
+              "median": 900365,
+              "mean": 900381.2,
+              "stdevSample": 115.6
+            }
+          },
+          "wrong_signer_key": {
+            "n": 25,
+            "cu": {
+              "n": 25,
+              "min": 993124,
+              "max": 993433,
+              "median": 993256,
+              "mean": 993260.6,
+              "stdevSample": 87.3
+            }
+          },
+          "wrong_expiry": {
+            "n": 25,
+            "cu": {
+              "n": 25,
+              "min": 992992,
+              "max": 993442,
+              "median": 993181,
+              "mean": 993171.0,
+              "stdevSample": 118.0
+            }
+          }
+        }
+      },
+      "contextSigned": {
+        "inputs": 25,
+        "rejected": 25
+      },
+      "replayRejected": 25,
+      "closeRevokedReclaimedLamports": {
+        "n": 25,
+        "min": 288645120,
+        "max": 288645120,
+        "median": 288645120,
+        "mean": 288645120.0,
+        "stdevSample": 0.0
+      },
+      "rent": {
+        "identity": {
+          "bytes": 256,
+          "rentExemptLamports": 2672640
+        },
+        "key": {
+          "bytes": 2080,
+          "rentExemptLamports": 15367680
+        },
+        "precompute": {
+          "bytes": 39136,
+          "rentExemptLamports": 273277440
+        },
+        "stage": {
+          "bytes": 3427,
+          "rentExemptLamports": 24742800
+        },
+        "counter": {
+          "bytes": 64,
+          "rentExemptLamports": 1336320
+        }
+      },
+      "limits": {
+        "maxTransactionBytes": 1217,
+        "maxVerificationCu": 995368,
+        "maxCu": 1046483,
+        "transactionsChecked": 1090
+      },
+      "adversarial": {
+        "cases": 127,
+        "passed": 127,
+        "failed": []
+      }
+    },
+    "candidate": {
+      "enrollmentSteps": {
+        "begin + create stage": {
+          "cu": {
+            "n": 25,
+            "min": 49011,
+            "max": 70011,
+            "median": 53511,
+            "mean": 54471.0,
+            "stdevSample": 4518.3
+          },
+          "bytes": {
+            "n": 25,
+            "min": 407,
+            "max": 407,
+            "median": 407,
+            "mean": 407.0,
+            "stdevSample": 0.0
+          }
+        },
+        "upload key 1/2": {
+          "cu": {
+            "n": 25,
+            "min": 3905,
+            "max": 3905,
+            "median": 3905,
+            "mean": 3905.0,
+            "stdevSample": 0.0
+          },
+          "bytes": {
+            "n": 25,
+            "min": 1216,
+            "max": 1216,
+            "median": 1216,
+            "mean": 1216.0,
+            "stdevSample": 0.0
+          }
+        },
+        "upload key 2/2 (seal)": {
+          "cu": {
+            "n": 25,
+            "min": 5073,
+            "max": 5073,
+            "median": 5073,
+            "mean": 5073.0,
+            "stdevSample": 0.0
+          },
+          "bytes": {
+            "n": 25,
+            "min": 1216,
+            "max": 1216,
+            "median": 1216,
+            "mean": 1216.0,
+            "stdevSample": 0.0
+          }
+        },
+        "precompute T1 (init, grow x3, derive 0-6)": {
+          "cu": {
+            "n": 25,
+            "min": 450370,
+            "max": 457870,
+            "median": 450370,
+            "mean": 451750.0,
+            "stdevSample": 1980.5
+          },
+          "bytes": {
+            "n": 25,
+            "min": 476,
+            "max": 476,
+            "median": 476,
+            "mean": 476.0,
+            "stdevSample": 0.0
+          }
+        },
+        "precompute T2 (derive 7-21)": {
+          "cu": {
+            "n": 25,
+            "min": 1006505,
+            "max": 1006609,
+            "median": 1006544,
+            "mean": 1006551.8,
+            "stdevSample": 27.1
+          },
+          "bytes": {
+            "n": 25,
+            "min": 314,
+            "max": 314,
+            "median": 314,
+            "mean": 314.0,
+            "stdevSample": 0.0
+          }
+        },
+        "precompute T3 (derive 22-36, finalize)": {
+          "cu": {
+            "n": 25,
+            "min": 1033350,
+            "max": 1033441,
+            "median": 1033389,
+            "mean": 1033388.0,
+            "stdevSample": 23.7
+          },
+          "bytes": {
+            "n": 25,
+            "min": 322,
+            "max": 322,
+            "median": 322,
+            "mean": 322.0,
+            "stdevSample": 0.0
+          }
+        },
+        "proof fragment 1/4": {
+          "cu": {
+            "n": 25,
+            "min": 4124,
+            "max": 4124,
+            "median": 4124,
+            "mean": 4124.0,
+            "stdevSample": 0.0
+          },
+          "bytes": {
+            "n": 25,
+            "min": 1199,
+            "max": 1199,
+            "median": 1199,
+            "mean": 1199.0,
+            "stdevSample": 0.0
+          }
+        },
+        "proof fragment 2/4": {
+          "cu": {
+            "n": 25,
+            "min": 4096,
+            "max": 4096,
+            "median": 4096,
+            "mean": 4096.0,
+            "stdevSample": 0.0
+          },
+          "bytes": {
+            "n": 25,
+            "min": 1199,
+            "max": 1199,
+            "median": 1199,
+            "mean": 1199.0,
+            "stdevSample": 0.0
+          }
+        },
+        "proof fragment 3/4": {
+          "cu": {
+            "n": 25,
+            "min": 4096,
+            "max": 4096,
+            "median": 4096,
+            "mean": 4096.0,
+            "stdevSample": 0.0
+          },
+          "bytes": {
+            "n": 25,
+            "min": 1199,
+            "max": 1199,
+            "median": 1199,
+            "mean": 1199.0,
+            "stdevSample": 0.0
+          }
+        },
+        "proof fragment 4/4": {
+          "cu": {
+            "n": 25,
+            "min": 4094,
+            "max": 4094,
+            "median": 4094,
+            "mean": 4094.0,
+            "stdevSample": 0.0
+          },
+          "bytes": {
+            "n": 25,
+            "min": 736,
+            "max": 736,
+            "median": 736,
+            "mean": 736.0,
+            "stdevSample": 0.0
+          }
+        },
+        "activate (proof of possession)": {
+          "cu": {
+            "n": 25,
+            "min": 794682,
+            "max": 795139,
+            "median": 794864,
+            "mean": 794866.1,
+            "stdevSample": 115.7
+          },
+          "bytes": {
+            "n": 25,
+            "min": 343,
+            "max": 343,
+            "median": 343,
+            "mean": 343.0,
+            "stdevSample": 0.0
+          }
+        }
+      },
+      "enrollmentTotals": {
+        "transactions": {
+          "n": 25,
+          "min": 11,
+          "max": 11,
+          "median": 11,
+          "mean": 11.0,
+          "stdevSample": 0.0
+        },
+        "cu": {
+          "n": 25,
+          "min": 3359472,
+          "max": 3383463,
+          "median": 3365611,
+          "mean": 3366414.8,
+          "stdevSample": 4921.7
+        },
+        "bytes": {
+          "n": 25,
+          "min": 8627,
+          "max": 8627,
+          "median": 8627,
+          "mean": 8627.0,
+          "stdevSample": 0.0
+        },
+        "signatures": {
+          "n": 25,
+          "min": 13,
+          "max": 13,
+          "median": 13,
+          "mean": 13.0,
+          "stdevSample": 0.0
+        },
+        "baseFeeLamports": {
+          "n": 25,
+          "min": 65000,
+          "max": 65000,
+          "median": 65000,
+          "mean": 65000.0,
+          "stdevSample": 0.0
+        }
+      },
+      "recurring": {
+        "incrementVerifyCu": {
+          "n": 75,
+          "min": 796362,
+          "max": 796931,
+          "median": 796597,
+          "mean": 796598.4,
+          "stdevSample": 126.2
+        },
+        "incrementVerifyBytes": {
+          "n": 75,
+          "min": 376,
+          "max": 376,
+          "median": 376,
+          "mean": 376.0,
+          "stdevSample": 0.0
+        },
+        "incrementUploadCuTotal": {
+          "n": 75,
+          "min": 16410,
+          "max": 16410,
+          "median": 16410,
+          "mean": 16410.0,
+          "stdevSample": 0.0
+        },
+        "incrementUploadBytes": [736, 1199],
+        "incrementTransactions": 5,
+        "incrementSignatures": 5,
+        "revokeVerifyCu": {
+          "n": 25,
+          "min": 794647,
+          "max": 795069,
+          "median": 794884,
+          "mean": 794862.7,
+          "stdevSample": 124.7
+        },
+        "activateVerifyCu": {
+          "n": 25,
+          "min": 794682,
+          "max": 795139,
+          "median": 794864,
+          "mean": 794866.1,
+          "stdevSample": 115.7
+        }
+      },
+      "malformedProofs": {
+        "inputs": 200,
+        "hostRejected": 200,
+        "onchainRejected": 200,
+        "agreement": true,
+        "codes": ["Custom(65)"],
+        "byKind": {
+          "tamper_ctilde": {
+            "n": 25,
+            "cu": {
+              "n": 25,
+              "min": 794557,
+              "max": 795013,
+              "median": 794743,
+              "mean": 794741.7,
+              "stdevSample": 114.3
+            }
+          },
+          "tamper_z": {
+            "n": 25,
+            "cu": {
+              "n": 25,
+              "min": 794540,
+              "max": 795002,
+              "median": 794723,
+              "mean": 794727.6,
+              "stdevSample": 117.0
+            }
+          },
+          "z_out_of_bound": {
+            "n": 25,
+            "cu": {
+              "n": 25,
+              "min": 79378,
+              "max": 79378,
+              "median": 79378,
+              "mean": 79378.0,
+              "stdevSample": 0.0
+            }
+          },
+          "hint_count_over_omega": {
+            "n": 25,
+            "cu": {
+              "n": 25,
+              "min": 701617,
+              "max": 702273,
+              "median": 701847,
+              "mean": 701894.9,
+              "stdevSample": 163.1
+            }
+          },
+          "hint_indices_unordered": {
+            "n": 25,
+            "cu": {
+              "n": 25,
+              "min": 317835,
+              "max": 394513,
+              "median": 317851,
+              "mean": 320920.0,
+              "stdevSample": 15331.9
+            }
+          },
+          "hint_nonzero_padding": {
+            "n": 25,
+            "cu": {
+              "n": 25,
+              "min": 701978,
+              "max": 702392,
+              "median": 702134,
+              "mean": 702158.2,
+              "stdevSample": 113.5
+            }
+          },
+          "wrong_signer_key": {
+            "n": 25,
+            "cu": {
+              "n": 25,
+              "min": 794675,
+              "max": 794977,
+              "median": 794802,
+              "mean": 794807.7,
+              "stdevSample": 81.7
+            }
+          },
+          "wrong_expiry": {
+            "n": 25,
+            "cu": {
+              "n": 25,
+              "min": 794543,
+              "max": 795000,
+              "median": 794725,
+              "mean": 794727.1,
+              "stdevSample": 115.7
+            }
+          }
+        }
+      },
+      "contextSigned": {
+        "inputs": 25,
+        "rejected": 25
+      },
+      "replayRejected": 25,
+      "closeRevokedReclaimedLamports": {
+        "n": 25,
+        "min": 288645120,
+        "max": 288645120,
+        "median": 288645120,
+        "mean": 288645120.0,
+        "stdevSample": 0.0
+      },
+      "rent": {
+        "identity": {
+          "bytes": 256,
+          "rentExemptLamports": 2672640
+        },
+        "key": {
+          "bytes": 2080,
+          "rentExemptLamports": 15367680
+        },
+        "precompute": {
+          "bytes": 39136,
+          "rentExemptLamports": 273277440
+        },
+        "stage": {
+          "bytes": 3427,
+          "rentExemptLamports": 24742800
+        },
+        "counter": {
+          "bytes": 64,
+          "rentExemptLamports": 1336320
+        }
+      },
+      "limits": {
+        "maxTransactionBytes": 1217,
+        "maxVerificationCu": 796931,
+        "maxCu": 1033441,
+        "transactionsChecked": 1090
+      },
+      "adversarial": {
+        "cases": 127,
+        "passed": 127,
+        "failed": []
+      }
+    }
+  }
+}

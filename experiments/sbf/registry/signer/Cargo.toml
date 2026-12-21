@@ -1,0 +1,16 @@
+[package]
+name = "solqrypt-m55-signer"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "M5.5 synthetic ML-DSA-65 test identities and signer (host only, experimental)"
+
+[workspace]
+
+[[bin]]
+name = "m55-signer"
+path = "main.rs"
+
+[dependencies]
+fips204 = { version = "=0.5.1", default-features = false, features = ["ml-dsa-65"] }
+sha3 = { version = "=0.10.9", default-features = false }
