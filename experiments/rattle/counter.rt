@@ -1,0 +1,35 @@
+#![dialect(Rust)]
+
+// Offline reference only. The caller supplies the signature verification result.
+// The counter is also the next expected nonce. Expiry is inclusive.
+fn advance(verified: bool, current: u64, nonce: u64, slot: u64, expiry: u64) -> Option<u64> {
+    if !verified || current != nonce || slot > expiry || current == u64::MAX {
+        return None;
+    }
+    Some(current + 1)
+}
+
+fn main() {
+    let nonce = 0x0102030405060708u64;
+    let expiry = 0x1112131415161718u64;
+    let mut message = b"SolQrypt/counter".to_vec();
+    message.push(1); // Format version
+    for id in 1u8..=4 {
+        message.extend_from_slice(&[id; 32]);
+    }
+    message.push(1); // Increment
+    message.extend_from_slice(&nonce.to_le_bytes());
+    message.extend_from_slice(&expiry.to_le_bytes());
+    for byte in message {
+        print!("{byte:02x}");
+    }
+    println!();
+
+    let next = advance(true, nonce, nonce, expiry, expiry);
+    assert_eq!(next, Some(nonce + 1));
+    assert_eq!(advance(true, next.unwrap(), nonce, expiry, expiry), None);
+    assert_eq!(advance(false, nonce, nonce, expiry, expiry), None);
+    assert_eq!(advance(true, nonce, nonce, expiry + 1, expiry), None);
+    assert_eq!(advance(true, nonce, nonce + 1, expiry, expiry), None);
+    assert_eq!(advance(true, u64::MAX, u64::MAX, 0, 0), None);
+}
