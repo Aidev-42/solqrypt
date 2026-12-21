@@ -1,0 +1,1652 @@
+{
+  "format": "solqrypt-m541-summary/1",
+  "corpus": {
+    "path": "corpus-a.json",
+    "sha256": "38888fa3af4349a1c758db65af503309c1f3fa3f5f573889b454a0031ad83fb8",
+    "vectors": 25,
+    "inputs": 225
+  },
+  "extra": {
+    "path": "extra-a.json",
+    "sha256": "d976b21339e27494257ea058610f34845c2ad7c5a3c835abaa85bc863296e7dd",
+    "recurring": 50,
+    "contextSigned": 25
+  },
+  "vm": "LiteSVM() unmodified (litesvm 0.15.2 via solders 0.29.0); SetComputeUnitLimit(1,400,000) on registration, lifecycle and Verify transactions, none on staging uploads; every transaction <= 1,232 bytes",
+  "binaries": {
+    "reference/acceptance": {
+      "file": "precompute-reference.so",
+      "sha256": "1388c07ce51831747317b15d87888ff699cfb05d0ca0e395d0d644cd5bb73027",
+      "bytes": 67944
+    },
+    "reference/nointegrity": {
+      "file": "precompute-reference-nointegrity.so",
+      "sha256": "a14d3a3850ce9d4ee3ed623775187aaeb278150f7deb7957bdbb32fcc61523d1",
+      "bytes": 67488
+    },
+    "reference/checksonly": {
+      "file": "precompute-reference-checksonly.so",
+      "sha256": "e27ea508d197a2cc40936a0d3bbbe41f24b4c2bf652d96c9200e91eb3c8bdaff",
+      "bytes": 56400
+    },
+    "reference/original": {
+      "file": "verify.so",
+      "sha256": "0af52cd59a89780b158948d42401679133ea1015df719696622f53b191423b55",
+      "bytes": 38032
+    },
+    "candidate/acceptance": {
+      "file": "precompute-candidate.so",
+      "sha256": "76944c1105e3b44df60bd8336623a3bdec9ce352bbf26f826b7cb1492b1d6803",
+      "bytes": 71648
+    },
+    "candidate/nointegrity": {
+      "file": "precompute-candidate-nointegrity.so",
+      "sha256": "a9d06640c4bfa9e6e271f7c88694df4c672aad855895282791308650cc2dd879",
+      "bytes": 71264
+    },
+    "candidate/checksonly": {
+      "file": "precompute-candidate-checksonly.so",
+      "sha256": "99627c0b5901e4dc6dcacefa4087697b57aa13d1dfe5a87f6247bb98baf161c0",
+      "bytes": 55888
+    },
+    "candidate/original": {
+      "file": "candidate.so",
+      "sha256": "097487610e4cb645cd318b86cf639ecd7434814fac9c85358088762b165a8fd8",
+      "bytes": 42440
+    }
+  },
+  "configs": {
+    "reference": {
+      "verification": {
+        "validTransactions": 75,
+        "transactionCu": {
+          "n": 75,
+          "min": 987615,
+          "median": 987954,
+          "mean": 987950.507,
+          "p95": 988176,
+          "max": 988280,
+          "stdev": 127.296
+        },
+        "instructionCu": {
+          "n": 75,
+          "min": 987465,
+          "median": 987804,
+          "mean": 987800.507,
+          "p95": 988026,
+          "max": 988130,
+          "stdev": 127.296
+        },
+        "corpusValidTransactionCu": {
+          "n": 25,
+          "min": 987615,
+          "median": 987979,
+          "mean": 987948.24,
+          "p95": 988135,
+          "max": 988176,
+          "stdev": 135.483
+        },
+        "recurringTransactionCu": {
+          "n": 50,
+          "min": 987641,
+          "median": 987944.5,
+          "mean": 987951.64,
+          "p95": 988199,
+          "max": 988280,
+          "stdev": 124.407
+        },
+        "withinLimit": true,
+        "perVector": [
+          {
+            "vector": "m540-v00",
+            "transactionCu": 987967,
+            "instructionCu": 987817
+          },
+          {
+            "vector": "m540-v01",
+            "transactionCu": 987615,
+            "instructionCu": 987465
+          },
+          {
+            "vector": "m540-v02",
+            "transactionCu": 987806,
+            "instructionCu": 987656
+          },
+          {
+            "vector": "m540-v03",
+            "transactionCu": 988000,
+            "instructionCu": 987850
+          },
+          {
+            "vector": "m540-v04",
+            "transactionCu": 988025,
+            "instructionCu": 987875
+          },
+          {
+            "vector": "m540-v05",
+            "transactionCu": 988058,
+            "instructionCu": 987908
+          },
+          {
+            "vector": "m540-v06",
+            "transactionCu": 987979,
+            "instructionCu": 987829
+          },
+          {
+            "vector": "m540-v07",
+            "transactionCu": 987992,
+            "instructionCu": 987842
+          },
+          {
+            "vector": "m540-v08",
+            "transactionCu": 987951,
+            "instructionCu": 987801
+          },
+          {
+            "vector": "m540-v09",
+            "transactionCu": 988012,
+            "instructionCu": 987862
+          },
+          {
+            "vector": "m540-v10",
+            "transactionCu": 988176,
+            "instructionCu": 988026
+          },
+          {
+            "vector": "m540-v11",
+            "transactionCu": 987970,
+            "instructionCu": 987820
+          },
+          {
+            "vector": "m540-v12",
+            "transactionCu": 988064,
+            "instructionCu": 987914
+          },
+          {
+            "vector": "m540-v13",
+            "transactionCu": 988037,
+            "instructionCu": 987887
+          },
+          {
+            "vector": "m540-v14",
+            "transactionCu": 987692,
+            "instructionCu": 987542
+          },
+          {
+            "vector": "m540-v15",
+            "transactionCu": 988020,
+            "instructionCu": 987870
+          },
+          {
+            "vector": "m540-v16",
+            "transactionCu": 988032,
+            "instructionCu": 987882
+          },
+          {
+            "vector": "m540-v17",
+            "transactionCu": 987802,
+            "instructionCu": 987652
+          },
+          {
+            "vector": "m540-v18",
+            "transactionCu": 987828,
+            "instructionCu": 987678
+          },
+          {
+            "vector": "m540-v19",
+            "transactionCu": 987748,
+            "instructionCu": 987598
+          },
+          {
+            "vector": "m540-v20",
+            "transactionCu": 988050,
+            "instructionCu": 987900
+          },
+          {
+            "vector": "m540-v21",
+            "transactionCu": 987943,
+            "instructionCu": 987793
+          },
+          {
+            "vector": "m540-v22",
+            "transactionCu": 987855,
+            "instructionCu": 987705
+          },
+          {
+            "vector": "m540-v23",
+            "transactionCu": 987949,
+            "instructionCu": 987799
+          },
+          {
+            "vector": "m540-v24",
+            "transactionCu": 988135,
+            "instructionCu": 987985
+          }
+        ]
+      },
+      "verificationByInputKind": {
+        "valid": {
+          "n": 25,
+          "min": 987615,
+          "median": 987979,
+          "mean": 987948.24,
+          "p95": 988135,
+          "max": 988176,
+          "stdev": 135.483
+        },
+        "tamper_ctilde": {
+          "n": 25,
+          "min": 987693,
+          "median": 988000,
+          "mean": 987967.96,
+          "p95": 988109,
+          "max": 988235,
+          "stdev": 129.454
+        },
+        "tamper_z": {
+          "n": 25,
+          "min": 987619,
+          "median": 987991,
+          "mean": 987958.24,
+          "p95": 988151,
+          "max": 988191,
+          "stdev": 137.428
+        },
+        "z_out_of_bound": {
+          "n": 25,
+          "min": 70300,
+          "median": 70300,
+          "mean": 70300.0,
+          "p95": 70300,
+          "max": 70300,
+          "stdev": 0.0
+        },
+        "hint_count_over_omega": {
+          "n": 25,
+          "min": 894548,
+          "median": 894968,
+          "mean": 894907.28,
+          "p95": 895162,
+          "max": 895235,
+          "stdev": 182.374
+        },
+        "hint_indices_unordered": {
+          "n": 25,
+          "min": 332598,
+          "median": 332658,
+          "mean": 332656.8,
+          "p95": 332718,
+          "max": 332748,
+          "stdev": 38.71
+        },
+        "hint_nonzero_padding": {
+          "n": 25,
+          "min": 894872,
+          "median": 895204,
+          "mean": 895166.32,
+          "p95": 895366,
+          "max": 895383,
+          "stdev": 132.675
+        },
+        "wrong_key": {
+          "n": 25,
+          "min": 987620,
+          "median": 987983,
+          "mean": 987956.96,
+          "p95": 988151,
+          "max": 988192,
+          "stdev": 137.107
+        },
+        "wrong_message": {
+          "n": 25,
+          "min": 987624,
+          "median": 987988,
+          "mean": 987957.24,
+          "p95": 988144,
+          "max": 988185,
+          "stdev": 135.483
+        }
+      },
+      "allInputsWithinLimit": true,
+      "diagnostic": {
+        "integrityDisabledTransactionCu": {
+          "n": 25,
+          "min": 967900,
+          "median": 968264,
+          "mean": 968233.24,
+          "p95": 968420,
+          "max": 968461,
+          "stdev": 135.483
+        },
+        "integrityRecheckCu": {
+          "n": 25,
+          "min": 19715,
+          "median": 19715,
+          "mean": 19715.0,
+          "p95": 19715,
+          "max": 19715,
+          "stdev": 0.0
+        },
+        "checksOnlyTransactionCu": {
+          "n": 25,
+          "min": 23644,
+          "median": 23644,
+          "mean": 23644.0,
+          "p95": 23644,
+          "max": 23644,
+          "stdev": 0.0
+        },
+        "checksOnlyInstructionCu": {
+          "n": 25,
+          "min": 23494,
+          "median": 23494,
+          "mean": 23494.0,
+          "p95": 23494,
+          "max": 23494,
+          "stdev": 0.0
+        },
+        "note": "diagnostic builds only; not eligible for acceptance"
+      },
+      "pairedWithOriginal": {
+        "pairs": [
+          {
+            "vector": "m540-v00",
+            "originalCu": 3165938,
+            "precomputedCu": 987967,
+            "differenceCu": 2177971,
+            "reductionPercent": 68.7939
+          },
+          {
+            "vector": "m540-v01",
+            "originalCu": 3165634,
+            "precomputedCu": 987615,
+            "differenceCu": 2178019,
+            "reductionPercent": 68.802
+          },
+          {
+            "vector": "m540-v02",
+            "originalCu": 3165809,
+            "precomputedCu": 987806,
+            "differenceCu": 2178003,
+            "reductionPercent": 68.7977
+          },
+          {
+            "vector": "m540-v03",
+            "originalCu": 3166019,
+            "precomputedCu": 988000,
+            "differenceCu": 2178019,
+            "reductionPercent": 68.7936
+          },
+          {
+            "vector": "m540-v04",
+            "originalCu": 3166044,
+            "precomputedCu": 988025,
+            "differenceCu": 2178019,
+            "reductionPercent": 68.7931
+          },
+          {
+            "vector": "m540-v05",
+            "originalCu": 3166141,
+            "precomputedCu": 988058,
+            "differenceCu": 2178083,
+            "reductionPercent": 68.793
+          },
+          {
+            "vector": "m540-v06",
+            "originalCu": 3165918,
+            "precomputedCu": 987979,
+            "differenceCu": 2177939,
+            "reductionPercent": 68.7933
+          },
+          {
+            "vector": "m540-v07",
+            "originalCu": 3166011,
+            "precomputedCu": 987992,
+            "differenceCu": 2178019,
+            "reductionPercent": 68.7938
+          },
+          {
+            "vector": "m540-v08",
+            "originalCu": 3165986,
+            "precomputedCu": 987951,
+            "differenceCu": 2178035,
+            "reductionPercent": 68.7948
+          },
+          {
+            "vector": "m540-v09",
+            "originalCu": 3166031,
+            "precomputedCu": 988012,
+            "differenceCu": 2178019,
+            "reductionPercent": 68.7934
+          },
+          {
+            "vector": "m540-v10",
+            "originalCu": 3166227,
+            "precomputedCu": 988176,
+            "differenceCu": 2178051,
+            "reductionPercent": 68.7901
+          },
+          {
+            "vector": "m540-v11",
+            "originalCu": 3165941,
+            "precomputedCu": 987970,
+            "differenceCu": 2177971,
+            "reductionPercent": 68.7938
+          },
+          {
+            "vector": "m540-v12",
+            "originalCu": 3166051,
+            "precomputedCu": 988064,
+            "differenceCu": 2177987,
+            "reductionPercent": 68.7919
+          },
+          {
+            "vector": "m540-v13",
+            "originalCu": 3166056,
+            "precomputedCu": 988037,
+            "differenceCu": 2178019,
+            "reductionPercent": 68.7928
+          },
+          {
+            "vector": "m540-v14",
+            "originalCu": 3165679,
+            "precomputedCu": 987692,
+            "differenceCu": 2177987,
+            "reductionPercent": 68.8
+          },
+          {
+            "vector": "m540-v15",
+            "originalCu": 3165959,
+            "precomputedCu": 988020,
+            "differenceCu": 2177939,
+            "reductionPercent": 68.7924
+          },
+          {
+            "vector": "m540-v16",
+            "originalCu": 3166019,
+            "precomputedCu": 988032,
+            "differenceCu": 2177987,
+            "reductionPercent": 68.7926
+          },
+          {
+            "vector": "m540-v17",
+            "originalCu": 3165853,
+            "precomputedCu": 987802,
+            "differenceCu": 2178051,
+            "reductionPercent": 68.7982
+          },
+          {
+            "vector": "m540-v18",
+            "originalCu": 3165831,
+            "precomputedCu": 987828,
+            "differenceCu": 2178003,
+            "reductionPercent": 68.7972
+          },
+          {
+            "vector": "m540-v19",
+            "originalCu": 3165815,
+            "precomputedCu": 987748,
+            "differenceCu": 2178067,
+            "reductionPercent": 68.7996
+          },
+          {
+            "vector": "m540-v20",
+            "originalCu": 3166101,
+            "precomputedCu": 988050,
+            "differenceCu": 2178051,
+            "reductionPercent": 68.7928
+          },
+          {
+            "vector": "m540-v21",
+            "originalCu": 3165914,
+            "precomputedCu": 987943,
+            "differenceCu": 2177971,
+            "reductionPercent": 68.7944
+          },
+          {
+            "vector": "m540-v22",
+            "originalCu": 3165842,
+            "precomputedCu": 987855,
+            "differenceCu": 2177987,
+            "reductionPercent": 68.7965
+          },
+          {
+            "vector": "m540-v23",
+            "originalCu": 3165968,
+            "precomputedCu": 987949,
+            "differenceCu": 2178019,
+            "reductionPercent": 68.7947
+          },
+          {
+            "vector": "m540-v24",
+            "originalCu": 3166106,
+            "precomputedCu": 988135,
+            "differenceCu": 2177971,
+            "reductionPercent": 68.7902
+          }
+        ],
+        "originalCu": {
+          "n": 25,
+          "min": 3165634,
+          "median": 3165968,
+          "mean": 3165955.72,
+          "p95": 3166141,
+          "max": 3166227,
+          "stdev": 138.517
+        },
+        "differenceCu": {
+          "n": 25,
+          "min": 2177939,
+          "median": 2178019,
+          "mean": 2178007.48,
+          "p95": 2178067,
+          "max": 2178083,
+          "stdev": 37.1
+        },
+        "reductionPercent": {
+          "n": 25,
+          "min": 68.7901,
+          "median": 68.7938,
+          "mean": 68.795,
+          "p95": 68.8,
+          "max": 68.802,
+          "stdev": 0.003
+        },
+        "note": "original program measured with the 5,000,000 CU diagnostic budget; it does not fit 1,400,000"
+      },
+      "staging": {
+        "transactions": 4,
+        "totalCu": {
+          "n": 25,
+          "min": 2118,
+          "median": 2118,
+          "mean": 2118.0,
+          "p95": 2118,
+          "max": 2118,
+          "stdev": 0.0
+        },
+        "perUploadCu": [
+          {
+            "n": 25,
+            "min": 528,
+            "median": 528,
+            "mean": 528.0,
+            "p95": 528,
+            "max": 528,
+            "stdev": 0.0
+          },
+          {
+            "n": 25,
+            "min": 532,
+            "median": 532,
+            "mean": 532.0,
+            "p95": 532,
+            "max": 532,
+            "stdev": 0.0
+          },
+          {
+            "n": 25,
+            "min": 528,
+            "median": 528,
+            "mean": 528.0,
+            "p95": 528,
+            "max": 528,
+            "stdev": 0.0
+          },
+          {
+            "n": 25,
+            "min": 530,
+            "median": 530,
+            "mean": 530.0,
+            "p95": 530,
+            "max": 530,
+            "stdev": 0.0
+          }
+        ],
+        "wireBytes": [[1232, 1232, 1232, 769]],
+        "originalProgramTotalCu": {
+          "n": 25,
+          "min": 1824,
+          "median": 1824,
+          "mean": 1824.0,
+          "p95": 1824,
+          "max": 1824,
+          "stdev": 0.0
+        }
+      },
+      "registration": {
+        "transactions": 3,
+        "perTransactionCu": [
+          {
+            "n": 25,
+            "min": 421758,
+            "median": 423258,
+            "mean": 423558.0,
+            "p95": 427758,
+            "max": 432258,
+            "stdev": 2449.49
+          },
+          {
+            "n": 25,
+            "min": 1015623,
+            "median": 1015655,
+            "mean": 1015649.88,
+            "p95": 1015687,
+            "max": 1015703,
+            "stdev": 23.424
+          },
+          {
+            "n": 25,
+            "min": 1038595,
+            "median": 1038643,
+            "mean": 1038636.6,
+            "p95": 1038675,
+            "max": 1038691,
+            "stdev": 24.0
+          }
+        ],
+        "perTransactionInstructionCu": [
+          [
+            {
+              "n": 25,
+              "min": 66647,
+              "median": 68147,
+              "mean": 68447.0,
+              "p95": 72647,
+              "max": 77147,
+              "stdev": 2449.49
+            },
+            {
+              "n": 25,
+              "min": 3384,
+              "median": 3384,
+              "mean": 3384.0,
+              "p95": 3384,
+              "max": 3384,
+              "stdev": 0.0
+            },
+            {
+              "n": 25,
+              "min": 3387,
+              "median": 3387,
+              "mean": 3387.0,
+              "p95": 3387,
+              "max": 3387,
+              "stdev": 0.0
+            },
+            {
+              "n": 25,
+              "min": 3384,
+              "median": 3384,
+              "mean": 3384.0,
+              "p95": 3384,
+              "max": 3384,
+              "stdev": 0.0
+            },
+            {
+              "n": 25,
+              "min": 344806,
+              "median": 344806,
+              "mean": 344806.0,
+              "p95": 344806,
+              "max": 344806,
+              "stdev": 0.0
+            }
+          ],
+          [
+            {
+              "n": 25,
+              "min": 1015473,
+              "median": 1015505,
+              "mean": 1015499.88,
+              "p95": 1015537,
+              "max": 1015553,
+              "stdev": 23.424
+            }
+          ],
+          [
+            {
+              "n": 25,
+              "min": 1015473,
+              "median": 1015521,
+              "mean": 1015514.6,
+              "p95": 1015553,
+              "max": 1015569,
+              "stdev": 24.0
+            },
+            {
+              "n": 25,
+              "min": 22972,
+              "median": 22972,
+              "mean": 22972.0,
+              "p95": 22972,
+              "max": 22972,
+              "stdev": 0.0
+            }
+          ]
+        ],
+        "maxTransactionCu": 1038691,
+        "totalCu": {
+          "n": 25,
+          "min": 2475976,
+          "median": 2477524,
+          "mean": 2477844.48,
+          "p95": 2482056,
+          "max": 2486476,
+          "stdev": 2448.382
+        },
+        "wireBytes": [472, 377, 384],
+        "withinLimit": true,
+        "accountBytes": [39136],
+        "accountLamports": [273277440]
+      },
+      "workflow": {
+        "registrationTotalCuMedian": 2477524,
+        "stagingTotalCuMedian": 2118,
+        "verificationCuMedian": 987954,
+        "verificationCuMax": 988280,
+        "firstVerificationIncludingRegistrationCu": 3467596,
+        "recurringVerificationIncludingStagingCu": 990072,
+        "transactions": {
+          "registration": 3,
+          "perVerification": 5
+        }
+      },
+      "economics": {
+        "rentExemptLamports": 273277440,
+        "rentRecoverableOnClose": true,
+        "registrationBaseFeesLamports": 30000,
+        "registrationSignaturesMeasured": 6,
+        "registrationBaseFeesMinimumLamports": 20000,
+        "registrationSignaturesMinimum": 4,
+        "registrationFeeNote": "measured flow: 2 signatures per registration transaction; minimum allowed by the program: 2 for the transaction with Init (payer and authority must differ), 1 for each later transaction if the authority is the fee payer (case R46)",
+        "perVerificationBaseFeesLamports": 25000,
+        "priorityFeeFormula": "priority lamports = CU limit requested x micro-lamports per CU / 1,000,000 (not included)",
+        "computeBreakEvenVerifications": 2,
+        "computeBreakEvenNote": "registration CU / CU saved per verification versus the original program; the original does not fit a standard transaction, so this is CU accounting only",
+        "amortization": [
+          {
+            "verifications": 1,
+            "precomputedAggregateCu": 3467596,
+            "precomputedCuPerVerification": 3467596.0,
+            "originalAggregateCuDiagnostic": 3167792,
+            "baseFeesLamports": 55000,
+            "registrationBaseFeeShareLamportsPerVerification": 30000.0,
+            "rentDepositLamportsRecoverable": 273277440
+          },
+          {
+            "verifications": 5,
+            "precomputedAggregateCu": 7427884,
+            "precomputedCuPerVerification": 1485576.8,
+            "originalAggregateCuDiagnostic": 15838960,
+            "baseFeesLamports": 155000,
+            "registrationBaseFeeShareLamportsPerVerification": 6000.0,
+            "rentDepositLamportsRecoverable": 273277440
+          },
+          {
+            "verifications": 10,
+            "precomputedAggregateCu": 12378244,
+            "precomputedCuPerVerification": 1237824.4,
+            "originalAggregateCuDiagnostic": 31677920,
+            "baseFeesLamports": 280000,
+            "registrationBaseFeeShareLamportsPerVerification": 3000.0,
+            "rentDepositLamportsRecoverable": 273277440
+          },
+          {
+            "verifications": 25,
+            "precomputedAggregateCu": 27229324,
+            "precomputedCuPerVerification": 1089173.0,
+            "originalAggregateCuDiagnostic": 79194800,
+            "baseFeesLamports": 655000,
+            "registrationBaseFeeShareLamportsPerVerification": 1200.0,
+            "rentDepositLamportsRecoverable": 273277440
+          },
+          {
+            "verifications": 100,
+            "precomputedAggregateCu": 101484724,
+            "precomputedCuPerVerification": 1014847.2,
+            "originalAggregateCuDiagnostic": 316779200,
+            "baseFeesLamports": 2530000,
+            "registrationBaseFeeShareLamportsPerVerification": 300.0,
+            "rentDepositLamportsRecoverable": 273277440
+          },
+          {
+            "verifications": 1000,
+            "precomputedAggregateCu": 992549524,
+            "precomputedCuPerVerification": 992549.5,
+            "originalAggregateCuDiagnostic": 3167792000,
+            "baseFeesLamports": 25030000,
+            "registrationBaseFeeShareLamportsPerVerification": 30.0,
+            "rentDepositLamportsRecoverable": 273277440
+          }
+        ]
+      },
+      "transactionBytes": {
+        "verify": 343,
+        "staging": 1232,
+        "registration": 472,
+        "recurringVerify": 343,
+        "max": 1232,
+        "limit": 1232,
+        "withinLimit": true
+      },
+      "adversarial": {
+        "cases": 101,
+        "passed": 101,
+        "failed": []
+      },
+      "contextSigned": {
+        "rejected": 25,
+        "total": 25
+      },
+      "derivedValues": {
+        "keys": 25,
+        "allMatchIndependentReference": true
+      },
+      "differential": {
+        "inputs": 225,
+        "acceptedValid": 25,
+        "rejectedInvalid": 200,
+        "invalidInputs": 200,
+        "verdictsEqualHostAndOriginal": true,
+        "replayRejected": 25
+      }
+    },
+    "candidate": {
+      "verification": {
+        "validTransactions": 75,
+        "transactionCu": {
+          "n": 75,
+          "min": 789194,
+          "median": 789514,
+          "mean": 789509.907,
+          "p95": 789734,
+          "max": 789838,
+          "stdev": 124.014
+        },
+        "instructionCu": {
+          "n": 75,
+          "min": 789044,
+          "median": 789364,
+          "mean": 789359.907,
+          "p95": 789584,
+          "max": 789688,
+          "stdev": 124.014
+        },
+        "corpusValidTransactionCu": {
+          "n": 25,
+          "min": 789194,
+          "median": 789548,
+          "mean": 789506.8,
+          "p95": 789686,
+          "max": 789734,
+          "stdev": 127.863
+        },
+        "recurringTransactionCu": {
+          "n": 50,
+          "min": 789213,
+          "median": 789505.0,
+          "mean": 789511.46,
+          "p95": 789750,
+          "max": 789838,
+          "stdev": 123.334
+        },
+        "withinLimit": true,
+        "perVector": [
+          {
+            "vector": "m540-v00",
+            "transactionCu": 789553,
+            "instructionCu": 789403
+          },
+          {
+            "vector": "m540-v01",
+            "transactionCu": 789194,
+            "instructionCu": 789044
+          },
+          {
+            "vector": "m540-v02",
+            "transactionCu": 789357,
+            "instructionCu": 789207
+          },
+          {
+            "vector": "m540-v03",
+            "transactionCu": 789558,
+            "instructionCu": 789408
+          },
+          {
+            "vector": "m540-v04",
+            "transactionCu": 789590,
+            "instructionCu": 789440
+          },
+          {
+            "vector": "m540-v05",
+            "transactionCu": 789588,
+            "instructionCu": 789438
+          },
+          {
+            "vector": "m540-v06",
+            "transactionCu": 789558,
+            "instructionCu": 789408
+          },
+          {
+            "vector": "m540-v07",
+            "transactionCu": 789536,
+            "instructionCu": 789386
+          },
+          {
+            "vector": "m540-v08",
+            "transactionCu": 789509,
+            "instructionCu": 789359
+          },
+          {
+            "vector": "m540-v09",
+            "transactionCu": 789577,
+            "instructionCu": 789427
+          },
+          {
+            "vector": "m540-v10",
+            "transactionCu": 789734,
+            "instructionCu": 789584
+          },
+          {
+            "vector": "m540-v11",
+            "transactionCu": 789521,
+            "instructionCu": 789371
+          },
+          {
+            "vector": "m540-v12",
+            "transactionCu": 789615,
+            "instructionCu": 789465
+          },
+          {
+            "vector": "m540-v13",
+            "transactionCu": 789581,
+            "instructionCu": 789431
+          },
+          {
+            "vector": "m540-v14",
+            "transactionCu": 789278,
+            "instructionCu": 789128
+          },
+          {
+            "vector": "m540-v15",
+            "transactionCu": 789564,
+            "instructionCu": 789414
+          },
+          {
+            "vector": "m540-v16",
+            "transactionCu": 789548,
+            "instructionCu": 789398
+          },
+          {
+            "vector": "m540-v17",
+            "transactionCu": 789381,
+            "instructionCu": 789231
+          },
+          {
+            "vector": "m540-v18",
+            "transactionCu": 789386,
+            "instructionCu": 789236
+          },
+          {
+            "vector": "m540-v19",
+            "transactionCu": 789334,
+            "instructionCu": 789184
+          },
+          {
+            "vector": "m540-v20",
+            "transactionCu": 789622,
+            "instructionCu": 789472
+          },
+          {
+            "vector": "m540-v21",
+            "transactionCu": 789494,
+            "instructionCu": 789344
+          },
+          {
+            "vector": "m540-v22",
+            "transactionCu": 789392,
+            "instructionCu": 789242
+          },
+          {
+            "vector": "m540-v23",
+            "transactionCu": 789514,
+            "instructionCu": 789364
+          },
+          {
+            "vector": "m540-v24",
+            "transactionCu": 789686,
+            "instructionCu": 789536
+          }
+        ]
+      },
+      "verificationByInputKind": {
+        "valid": {
+          "n": 25,
+          "min": 789194,
+          "median": 789548,
+          "mean": 789506.8,
+          "p95": 789686,
+          "max": 789734,
+          "stdev": 127.863
+        },
+        "tamper_ctilde": {
+          "n": 25,
+          "min": 789234,
+          "median": 789554,
+          "mean": 789518.48,
+          "p95": 789673,
+          "max": 789769,
+          "stdev": 125.472
+        },
+        "tamper_z": {
+          "n": 25,
+          "min": 789195,
+          "median": 789561,
+          "mean": 789513.8,
+          "p95": 789699,
+          "max": 789746,
+          "stdev": 129.844
+        },
+        "z_out_of_bound": {
+          "n": 25,
+          "min": 74151,
+          "median": 74151,
+          "mean": 74151.0,
+          "p95": 74151,
+          "max": 74151,
+          "stdev": 0.0
+        },
+        "hint_count_over_omega": {
+          "n": 25,
+          "min": 696342,
+          "median": 696734,
+          "mean": 696680.84,
+          "p95": 696935,
+          "max": 697001,
+          "stdev": 175.86
+        },
+        "hint_indices_unordered": {
+          "n": 25,
+          "min": 312600,
+          "median": 312632,
+          "mean": 312631.36,
+          "p95": 312664,
+          "max": 312680,
+          "stdev": 20.646
+        },
+        "hint_nonzero_padding": {
+          "n": 25,
+          "min": 696669,
+          "median": 696973,
+          "mean": 696942.88,
+          "p95": 697142,
+          "max": 697152,
+          "stdev": 124.962
+        },
+        "wrong_key": {
+          "n": 25,
+          "min": 789196,
+          "median": 789555,
+          "mean": 789512.52,
+          "p95": 789699,
+          "max": 789747,
+          "stdev": 129.456
+        },
+        "wrong_message": {
+          "n": 25,
+          "min": 789200,
+          "median": 789554,
+          "mean": 789512.8,
+          "p95": 789692,
+          "max": 789740,
+          "stdev": 127.863
+        }
+      },
+      "allInputsWithinLimit": true,
+      "diagnostic": {
+        "integrityDisabledTransactionCu": {
+          "n": 25,
+          "min": 769481,
+          "median": 769835,
+          "mean": 769793.8,
+          "p95": 769973,
+          "max": 770021,
+          "stdev": 127.863
+        },
+        "integrityRecheckCu": {
+          "n": 25,
+          "min": 19713,
+          "median": 19713,
+          "mean": 19713.0,
+          "p95": 19713,
+          "max": 19713,
+          "stdev": 0.0
+        },
+        "checksOnlyTransactionCu": {
+          "n": 25,
+          "min": 23642,
+          "median": 23642,
+          "mean": 23642.0,
+          "p95": 23642,
+          "max": 23642,
+          "stdev": 0.0
+        },
+        "checksOnlyInstructionCu": {
+          "n": 25,
+          "min": 23492,
+          "median": 23492,
+          "mean": 23492.0,
+          "p95": 23492,
+          "max": 23492,
+          "stdev": 0.0
+        },
+        "note": "diagnostic builds only; not eligible for acceptance"
+      },
+      "pairedWithOriginal": {
+        "pairs": [
+          {
+            "vector": "m540-v00",
+            "originalCu": 2967505,
+            "precomputedCu": 789553,
+            "differenceCu": 2177952,
+            "reductionPercent": 73.3934
+          },
+          {
+            "vector": "m540-v01",
+            "originalCu": 2967182,
+            "precomputedCu": 789194,
+            "differenceCu": 2177988,
+            "reductionPercent": 73.4026
+          },
+          {
+            "vector": "m540-v02",
+            "originalCu": 2967339,
+            "precomputedCu": 789357,
+            "differenceCu": 2177982,
+            "reductionPercent": 73.3985
+          },
+          {
+            "vector": "m540-v03",
+            "originalCu": 2967564,
+            "precomputedCu": 789558,
+            "differenceCu": 2178006,
+            "reductionPercent": 73.3937
+          },
+          {
+            "vector": "m540-v04",
+            "originalCu": 2967594,
+            "precomputedCu": 789590,
+            "differenceCu": 2178004,
+            "reductionPercent": 73.3929
+          },
+          {
+            "vector": "m540-v05",
+            "originalCu": 2967650,
+            "precomputedCu": 789588,
+            "differenceCu": 2178062,
+            "reductionPercent": 73.3935
+          },
+          {
+            "vector": "m540-v06",
+            "originalCu": 2967490,
+            "precomputedCu": 789558,
+            "differenceCu": 2177932,
+            "reductionPercent": 73.3931
+          },
+          {
+            "vector": "m540-v07",
+            "originalCu": 2967534,
+            "precomputedCu": 789536,
+            "differenceCu": 2177998,
+            "reductionPercent": 73.3942
+          },
+          {
+            "vector": "m540-v08",
+            "originalCu": 2967509,
+            "precomputedCu": 789509,
+            "differenceCu": 2178000,
+            "reductionPercent": 73.3949
+          },
+          {
+            "vector": "m540-v09",
+            "originalCu": 2967568,
+            "precomputedCu": 789577,
+            "differenceCu": 2177991,
+            "reductionPercent": 73.3931
+          },
+          {
+            "vector": "m540-v10",
+            "originalCu": 2967765,
+            "precomputedCu": 789734,
+            "differenceCu": 2178031,
+            "reductionPercent": 73.3896
+          },
+          {
+            "vector": "m540-v11",
+            "originalCu": 2967461,
+            "precomputedCu": 789521,
+            "differenceCu": 2177940,
+            "reductionPercent": 73.3941
+          },
+          {
+            "vector": "m540-v12",
+            "originalCu": 2967575,
+            "precomputedCu": 789615,
+            "differenceCu": 2177960,
+            "reductionPercent": 73.3919
+          },
+          {
+            "vector": "m540-v13",
+            "originalCu": 2967573,
+            "precomputedCu": 789581,
+            "differenceCu": 2177992,
+            "reductionPercent": 73.393
+          },
+          {
+            "vector": "m540-v14",
+            "originalCu": 2967247,
+            "precomputedCu": 789278,
+            "differenceCu": 2177969,
+            "reductionPercent": 73.4003
+          },
+          {
+            "vector": "m540-v15",
+            "originalCu": 2967486,
+            "precomputedCu": 789564,
+            "differenceCu": 2177922,
+            "reductionPercent": 73.3928
+          },
+          {
+            "vector": "m540-v16",
+            "originalCu": 2967527,
+            "precomputedCu": 789548,
+            "differenceCu": 2177979,
+            "reductionPercent": 73.3937
+          },
+          {
+            "vector": "m540-v17",
+            "originalCu": 2967407,
+            "precomputedCu": 789381,
+            "differenceCu": 2178026,
+            "reductionPercent": 73.3983
+          },
+          {
+            "vector": "m540-v18",
+            "originalCu": 2967372,
+            "precomputedCu": 789386,
+            "differenceCu": 2177986,
+            "reductionPercent": 73.3978
+          },
+          {
+            "vector": "m540-v19",
+            "originalCu": 2967373,
+            "precomputedCu": 789334,
+            "differenceCu": 2178039,
+            "reductionPercent": 73.3996
+          },
+          {
+            "vector": "m540-v20",
+            "originalCu": 2967650,
+            "precomputedCu": 789622,
+            "differenceCu": 2178028,
+            "reductionPercent": 73.3923
+          },
+          {
+            "vector": "m540-v21",
+            "originalCu": 2967449,
+            "precomputedCu": 789494,
+            "differenceCu": 2177955,
+            "reductionPercent": 73.3949
+          },
+          {
+            "vector": "m540-v22",
+            "originalCu": 2967362,
+            "precomputedCu": 789392,
+            "differenceCu": 2177970,
+            "reductionPercent": 73.3975
+          },
+          {
+            "vector": "m540-v23",
+            "originalCu": 2967514,
+            "precomputedCu": 789514,
+            "differenceCu": 2178000,
+            "reductionPercent": 73.3948
+          },
+          {
+            "vector": "m540-v24",
+            "originalCu": 2967647,
+            "precomputedCu": 789686,
+            "differenceCu": 2177961,
+            "reductionPercent": 73.3902
+          }
+        ],
+        "originalCu": {
+          "n": 25,
+          "min": 2967182,
+          "median": 2967509,
+          "mean": 2967493.72,
+          "p95": 2967650,
+          "max": 2967765,
+          "stdev": 132.637
+        },
+        "differenceCu": {
+          "n": 25,
+          "min": 2177922,
+          "median": 2177988,
+          "mean": 2177986.92,
+          "p95": 2178039,
+          "max": 2178062,
+          "stdev": 34.42
+        },
+        "reductionPercent": {
+          "n": 25,
+          "min": 73.3896,
+          "median": 73.3937,
+          "mean": 73.395,
+          "p95": 73.4003,
+          "max": 73.4026,
+          "stdev": 0.003
+        },
+        "note": "original program measured with the 5,000,000 CU diagnostic budget; it does not fit 1,400,000"
+      },
+      "staging": {
+        "transactions": 4,
+        "totalCu": {
+          "n": 25,
+          "min": 2120,
+          "median": 2120,
+          "mean": 2120.0,
+          "p95": 2120,
+          "max": 2120,
+          "stdev": 0.0
+        },
+        "perUploadCu": [
+          {
+            "n": 25,
+            "min": 529,
+            "median": 529,
+            "mean": 529.0,
+            "p95": 529,
+            "max": 529,
+            "stdev": 0.0
+          },
+          {
+            "n": 25,
+            "min": 532,
+            "median": 532,
+            "mean": 532.0,
+            "p95": 532,
+            "max": 532,
+            "stdev": 0.0
+          },
+          {
+            "n": 25,
+            "min": 529,
+            "median": 529,
+            "mean": 529.0,
+            "p95": 529,
+            "max": 529,
+            "stdev": 0.0
+          },
+          {
+            "n": 25,
+            "min": 530,
+            "median": 530,
+            "mean": 530.0,
+            "p95": 530,
+            "max": 530,
+            "stdev": 0.0
+          }
+        ],
+        "wireBytes": [[1232, 1232, 1232, 769]],
+        "originalProgramTotalCu": {
+          "n": 25,
+          "min": 1852,
+          "median": 1852,
+          "mean": 1852.0,
+          "p95": 1852,
+          "max": 1852,
+          "stdev": 0.0
+        }
+      },
+      "registration": {
+        "transactions": 3,
+        "perTransactionCu": [
+          {
+            "n": 25,
+            "min": 431997,
+            "median": 433497,
+            "mean": 433797.0,
+            "p95": 437997,
+            "max": 442497,
+            "stdev": 2449.49
+          },
+          {
+            "n": 25,
+            "min": 1002579,
+            "median": 1002605,
+            "mean": 1002600.84,
+            "p95": 1002631,
+            "max": 1002644,
+            "stdev": 19.032
+          },
+          {
+            "n": 25,
+            "min": 1025550,
+            "median": 1025589,
+            "mean": 1025583.8,
+            "p95": 1025615,
+            "max": 1025628,
+            "stdev": 19.5
+          }
+        ],
+        "perTransactionInstructionCu": [
+          [
+            {
+              "n": 25,
+              "min": 66649,
+              "median": 68149,
+              "mean": 68449.0,
+              "p95": 72649,
+              "max": 77149,
+              "stdev": 2449.49
+            },
+            {
+              "n": 25,
+              "min": 3382,
+              "median": 3382,
+              "mean": 3382.0,
+              "p95": 3382,
+              "max": 3382,
+              "stdev": 0.0
+            },
+            {
+              "n": 25,
+              "min": 3385,
+              "median": 3385,
+              "mean": 3385.0,
+              "p95": 3385,
+              "max": 3385,
+              "stdev": 0.0
+            },
+            {
+              "n": 25,
+              "min": 3382,
+              "median": 3382,
+              "mean": 3382.0,
+              "p95": 3382,
+              "max": 3382,
+              "stdev": 0.0
+            },
+            {
+              "n": 25,
+              "min": 355049,
+              "median": 355049,
+              "mean": 355049.0,
+              "p95": 355049,
+              "max": 355049,
+              "stdev": 0.0
+            }
+          ],
+          [
+            {
+              "n": 25,
+              "min": 1002429,
+              "median": 1002455,
+              "mean": 1002450.84,
+              "p95": 1002481,
+              "max": 1002494,
+              "stdev": 19.032
+            }
+          ],
+          [
+            {
+              "n": 25,
+              "min": 1002429,
+              "median": 1002468,
+              "mean": 1002462.8,
+              "p95": 1002494,
+              "max": 1002507,
+              "stdev": 19.5
+            },
+            {
+              "n": 25,
+              "min": 22971,
+              "median": 22971,
+              "mean": 22971.0,
+              "p95": 22971,
+              "max": 22971,
+              "stdev": 0.0
+            }
+          ]
+        ],
+        "maxTransactionCu": 1025628,
+        "totalCu": {
+          "n": 25,
+          "min": 2460126,
+          "median": 2461665,
+          "mean": 2461981.64,
+          "p95": 2466191,
+          "max": 2470626,
+          "stdev": 2448.547
+        },
+        "wireBytes": [472, 377, 384],
+        "withinLimit": true,
+        "accountBytes": [39136],
+        "accountLamports": [273277440]
+      },
+      "workflow": {
+        "registrationTotalCuMedian": 2461665,
+        "stagingTotalCuMedian": 2120,
+        "verificationCuMedian": 789514,
+        "verificationCuMax": 789838,
+        "firstVerificationIncludingRegistrationCu": 3253299,
+        "recurringVerificationIncludingStagingCu": 791634,
+        "transactions": {
+          "registration": 3,
+          "perVerification": 5
+        }
+      },
+      "economics": {
+        "rentExemptLamports": 273277440,
+        "rentRecoverableOnClose": true,
+        "registrationBaseFeesLamports": 30000,
+        "registrationSignaturesMeasured": 6,
+        "registrationBaseFeesMinimumLamports": 20000,
+        "registrationSignaturesMinimum": 4,
+        "registrationFeeNote": "measured flow: 2 signatures per registration transaction; minimum allowed by the program: 2 for the transaction with Init (payer and authority must differ), 1 for each later transaction if the authority is the fee payer (case R46)",
+        "perVerificationBaseFeesLamports": 25000,
+        "priorityFeeFormula": "priority lamports = CU limit requested x micro-lamports per CU / 1,000,000 (not included)",
+        "computeBreakEvenVerifications": 2,
+        "computeBreakEvenNote": "registration CU / CU saved per verification versus the original program; the original does not fit a standard transaction, so this is CU accounting only",
+        "amortization": [
+          {
+            "verifications": 1,
+            "precomputedAggregateCu": 3253299,
+            "precomputedCuPerVerification": 3253299.0,
+            "originalAggregateCuDiagnostic": 2969361,
+            "baseFeesLamports": 55000,
+            "registrationBaseFeeShareLamportsPerVerification": 30000.0,
+            "rentDepositLamportsRecoverable": 273277440
+          },
+          {
+            "verifications": 5,
+            "precomputedAggregateCu": 6419835,
+            "precomputedCuPerVerification": 1283967.0,
+            "originalAggregateCuDiagnostic": 14846805,
+            "baseFeesLamports": 155000,
+            "registrationBaseFeeShareLamportsPerVerification": 6000.0,
+            "rentDepositLamportsRecoverable": 273277440
+          },
+          {
+            "verifications": 10,
+            "precomputedAggregateCu": 10378005,
+            "precomputedCuPerVerification": 1037800.5,
+            "originalAggregateCuDiagnostic": 29693610,
+            "baseFeesLamports": 280000,
+            "registrationBaseFeeShareLamportsPerVerification": 3000.0,
+            "rentDepositLamportsRecoverable": 273277440
+          },
+          {
+            "verifications": 25,
+            "precomputedAggregateCu": 22252515,
+            "precomputedCuPerVerification": 890100.6,
+            "originalAggregateCuDiagnostic": 74234025,
+            "baseFeesLamports": 655000,
+            "registrationBaseFeeShareLamportsPerVerification": 1200.0,
+            "rentDepositLamportsRecoverable": 273277440
+          },
+          {
+            "verifications": 100,
+            "precomputedAggregateCu": 81625065,
+            "precomputedCuPerVerification": 816250.7,
+            "originalAggregateCuDiagnostic": 296936100,
+            "baseFeesLamports": 2530000,
+            "registrationBaseFeeShareLamportsPerVerification": 300.0,
+            "rentDepositLamportsRecoverable": 273277440
+          },
+          {
+            "verifications": 1000,
+            "precomputedAggregateCu": 794095665,
+            "precomputedCuPerVerification": 794095.7,
+            "originalAggregateCuDiagnostic": 2969361000,
+            "baseFeesLamports": 25030000,
+            "registrationBaseFeeShareLamportsPerVerification": 30.0,
+            "rentDepositLamportsRecoverable": 273277440
+          }
+        ]
+      },
+      "transactionBytes": {
+        "verify": 343,
+        "staging": 1232,
+        "registration": 472,
+        "recurringVerify": 343,
+        "max": 1232,
+        "limit": 1232,
+        "withinLimit": true
+      },
+      "adversarial": {
+        "cases": 101,
+        "passed": 101,
+        "failed": []
+      },
+      "contextSigned": {
+        "rejected": 25,
+        "total": 25
+      },
+      "derivedValues": {
+        "keys": 25,
+        "allMatchIndependentReference": true
+      },
+      "differential": {
+        "inputs": 225,
+        "acceptedValid": 25,
+        "rejectedInvalid": 200,
+        "invalidInputs": 200,
+        "verdictsEqualHostAndOriginal": true,
+        "replayRejected": 25
+      }
+    }
+  }
+}
