@@ -1,0 +1,57 @@
+#![dialect(Rust)]
+
+// Exercise the same receiver.rs as the host against a declarative layout.
+mod receiver;
+use receiver::Receiver;
+
+fn frame(index: usize) -> Vec<u8> {
+    let offsets = [0u16, 943, 1886, 2829];
+    let mut data = vec![if index == 3 { 1u8 } else { 0u8 }];
+    data.extend_from_slice(&offsets[index].to_le_bytes());
+    data.extend_from_slice(&7u64.to_le_bytes());
+    data.extend_from_slice(&100u64.to_le_bytes());
+    let size = if index == 3 { 480 } else { 943 };
+    data.extend_from_slice(&vec![index as u8; size]);
+    data
+}
+
+fn main() {
+    let owner = [9u8; 32];
+    let mut upload = Receiver::new(owner, 7, 100);
+    let mut expected = Vec::new();
+    let mut rejected = 0usize;
+    for step in 0..4 {
+        assert!(upload.sealed().is_none());
+        for other in 0..4 {
+            if step != other {
+                assert!(!upload.append(&owner, 100, &frame(other)));
+                rejected += 1;
+            }
+        }
+        let data = frame(step);
+        for at in 0..19 {
+            let mut changed = data.clone();
+            changed[at] ^= 1;
+            assert!(!upload.append(&owner, 100, &changed));
+            rejected += 1;
+        }
+        let mut longer = data.clone();
+        longer.push(0);
+        assert!(!upload.append(&owner, 100, &longer));
+        assert!(!upload.append(&owner, 100, &data[..data.len() - 1]));
+        assert!(!upload.append(&owner, 100, &[]));
+        assert!(!upload.append(&[8; 32], 100, &data));
+        assert!(!upload.append(&owner, 101, &data));
+        rejected += 5;
+        assert_eq!(upload.written(), expected.len());
+        assert!(upload.append(&owner, 100, &data));
+        expected.extend_from_slice(&data[19..]);
+    }
+    for i in 0..4 {
+        assert!(!upload.append(&owner, 100, &frame(i)));
+        rejected += 1;
+    }
+    assert_eq!(upload.sealed(), Some(expected.as_slice()));
+    assert_eq!(rejected, 112);
+    println!("receiver: 4 accepted, 112 rejected, 3309 bytes sealed");
+}
