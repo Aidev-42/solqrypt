@@ -1,3 +1,6 @@
+import { Buffer } from 'node:buffer';
+import { argv } from 'node:process';
+import { receive } from './host.mjs';
 import { transport } from '../../sdk/typescript/test/experiments/transport.ts';
 import assert from 'node:assert/strict';
 import { log } from 'node:console';
@@ -41,7 +44,19 @@ try {
   );
   const recovered = session.unpack(packets);
   assert.ok(recovered.equals(signature));
-  const submit = () => counter.submit(0n, 100n, recovered);
+  let candidate = recovered;
+  if (argv.includes('--rust')) {
+    // unpack authenticated the fixed packet layout above. The first key starts
+    // after the signature vector, message header and account count.
+    const payer = (p) => p.subarray(69, 101);
+    const input = Buffer.concat([
+      payer(packets[0]),
+      ...packets.flatMap((p) => [payer(p), p.subarray(270)]),
+    ]);
+    candidate = receive(input);
+    assert.ok(candidate.equals(recovered));
+  }
+  const submit = () => counter.submit(0n, 100n, candidate);
   const results = await Promise.allSettled([submit(), submit()]);
   assert.equal(results.filter((r) => r.status === 'fulfilled').length, 1);
   assert.equal(counter.value(), 1n);
