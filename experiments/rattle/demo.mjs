@@ -1,3 +1,4 @@
+import { transport } from '../../sdk/typescript/test/experiments/transport.ts';
 import assert from 'node:assert/strict';
 import { log } from 'node:console';
 import { readFile } from 'node:fs/promises';
@@ -32,7 +33,15 @@ try {
   await assert.rejects(counter.submit(0n, 101n, signature), { code: 'VERIFICATION_FAILED' });
   assert.equal(counter.value(), 0n);
   log('Altered expiry rejected | counter 0');
-  const submit = () => counter.submit(0n, 100n, signature);
+  const session = transport(binding, 0n, slot);
+  const packets = session.pack(signature);
+  log(
+    'Signed legacy packet sizes (offline)',
+    packets.map((p) => p.length),
+  );
+  const recovered = session.unpack(packets);
+  assert.ok(recovered.equals(signature));
+  const submit = () => counter.submit(0n, 100n, recovered);
   const results = await Promise.allSettled([submit(), submit()]);
   assert.equal(results.filter((r) => r.status === 'fulfilled').length, 1);
   assert.equal(counter.value(), 1n);
