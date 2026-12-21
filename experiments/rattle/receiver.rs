@@ -23,25 +23,31 @@ impl Receiver {
 
     // Reject without mutating state. Only the exact next fragment is valid.
     pub fn append(&mut self, signer: &[u8; 32], slot: u64, data: &[u8]) -> bool {
-        if signer != &self.owner || slot > self.expiry || self.used == self.bytes.len() {
+        if signer != &self.owner || slot > self.expiry {
             return false;
         }
-        let remaining = self.bytes.len() - self.used;
-        let size = if remaining < 943 { remaining } else { 943 };
-        if data.len() != 19 + size {
-            return false;
-        }
-        let offset = u16::from_le_bytes([data[1], data[2]]) as usize;
-        let tag = if size == remaining { 1 } else { 0 };
-        if data[0] != tag || offset != self.used
-            || data[3..11] != self.nonce.to_le_bytes()
-            || data[11..19] != self.expiry.to_le_bytes()
-        {
-            return false;
-        }
-        let end = self.used + size;
+        let count = fragment_size(self.used, self.nonce, self.expiry, data);
+        if count == 0 { return false; }
+        let end = self.used + count;
         self.bytes[self.used..end].copy_from_slice(&data[19..]);
         self.used = end;
         true
     }
+}
+
+// Shared by the Rattle fixture and the SBF staging program. Zero means reject.
+pub fn fragment_size(used: usize, nonce: u64, expiry: u64, data: &[u8]) -> usize {
+    if used >= 3309 { return 0; }
+    let remaining = 3309 - used;
+    let size = if remaining < 943 { remaining } else { 943 };
+    if data.len() != 19 + size { return 0; }
+    let offset = u16::from_le_bytes([data[1], data[2]]) as usize;
+    let tag = if size == remaining { 1 } else { 0 };
+    if data[0] != tag || offset != used
+        || data[3..11] != nonce.to_le_bytes()
+        || data[11..19] != expiry.to_le_bytes()
+    {
+        return 0;
+    }
+    size
 }
