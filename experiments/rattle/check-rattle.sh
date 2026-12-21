@@ -13,6 +13,7 @@ for name in counter receiver; do
   dir="$work/$name"
   mkdir -p "$dir/src"
   cp "$src/$name.rt" "$dir/src/main.rt"
+  if [[ "$name" == counter ]]; then cp "$src/policy.rs" "$dir/src/policy.rs"; fi
   if [[ "$name" == receiver ]]; then cp "$src/receiver.rs" "$dir/src/receiver.rs"; fi
   cat > "$dir/BUILD.bazel" <<'BUILD'
 load("//bazel:rules.bzl", "rattle_binary")

@@ -11,7 +11,8 @@ export function receive(input) {
   const dir = mkdtempSync(join(tmpdir(), 'solqrypt-'));
   try {
     const source = (file) => join(import.meta.dirname, file);
-    for (const file of ['receiver.rs', 'bridge.rs']) copyFileSync(source(file), join(dir, file));
+    for (const file of ['receiver.rs', 'bridge.rs', 'policy.rs'])
+      copyFileSync(source(file), join(dir, file));
     for (const name of ['receiver', 'counter']) {
       const model = readFileSync(source(name + '.rt'), 'utf8');
       if (!model.startsWith('#![dialect(Rust)]')) throw new Error('Unexpected dialect');

@@ -1,3 +1,4 @@
+import { argv, platform } from 'node:process';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { Buffer } from 'node:buffer';
@@ -49,6 +50,35 @@ try {
     { code: 'VERIFICATION_FAILED' },
   );
   log('Altered signature staged, then rejected by WASM.');
+  if (argv.includes('--host-verify')) {
+    const exe = join(
+      import.meta.dirname,
+      'verifier',
+      'target',
+      'release',
+      platform === 'win32' ? 'verify-fixture.exe' : 'verify-fixture',
+    );
+    const check = (input) => execFileSync(exe, [], { input, encoding: 'utf8' }).trim();
+    const snapshot = Buffer.from(result.snapshot, 'hex');
+    assert.equal(snapshot.length, 1952 + 3427 + 16);
+    assert.equal(check(snapshot), 'verified 1');
+    assert.equal(check(Buffer.from(second.snapshot, 'hex')), 'invalid-signature');
+    const replay = Buffer.from(snapshot);
+    replay.writeBigUInt64LE(1n, replay.length - 16);
+    assert.equal(check(replay), 'invalid-state');
+    const expired = Buffer.from(snapshot);
+    expired.writeBigUInt64LE(101n, expired.length - 8);
+    assert.equal(check(expired), 'invalid-state');
+    const incomplete = Buffer.from(snapshot);
+    incomplete.writeUInt16LE(2829, 1952 + 116);
+    assert.equal(check(incomplete), 'invalid-state');
+    const wrongAccount = Buffer.from(snapshot);
+    wrongAccount[1952 + 36] ^= 1;
+    assert.equal(check(wrongAccount), 'invalid-state');
+    log(
+      'Rust host: proposed counter 1. Altered signature, replay, expiry, partial upload and wrong account rejected.',
+    );
+  }
 } finally {
   pair.privateKey.destroy();
 }

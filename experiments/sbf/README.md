@@ -55,3 +55,38 @@ The VM does not verify ML-DSA. The measurements exclude that verification,
 account provisioning and cleanup. Production use would also require trusted
 registration, cluster binding, immutable account relationships, atomic
 verification and consumption, a rent recovery policy and an authority model.
+
+## ML-DSA-65 feasibility check
+
+The separate verifier crate uses fips204 0.5.1 with only the ml-dsa-65
+feature. The host command reads a snapshot from LiteSVM, reconstructs the
+162-byte message from the fixture identities, nonce and expiry, verifies
+the sealed bytes and calls the same policy.rs as the Rattle counter model.
+The proposed next value is local only. Neither this snapshot nor the host
+output is a trusted on-chain authorization.
+
+With the staging demo built and a compatible Cargo toolchain on PATH, run
+
+```bash
+cargo build --locked --release --manifest-path experiments/sbf/verifier/Cargo.toml --bin verify-fixture
+node experiments/sbf/demo.mjs --host-verify
+```
+
+The expected result is a proposed value of 1 for the valid fixture. A modified
+signature, replay, expired slot, incomplete upload and wrong counter address
+must all be rejected. This does not require the Rattle compiler.
+
+For the separate compile-only SBF check, set PLATFORM_TOOLS as above and run
+
+```bash
+bash experiments/sbf/verifier/probe.sh
+```
+
+**Expected result with v1.59 is exit 2.** The compiler estimates six frames
+above 4096 bytes, the largest at 104960 bytes for the isolated wrapper.
+Cargo itself exited successfully despite the errors. The script uses a fresh
+target directory, rejects the diagnostics and removes the output. The wrapper
+has no Solana entrypoint and must never be deployed. A clean compile would
+still require runtime checks. These are compiler estimates for this build,
+not a measured heap requirement or a general limit on ML-DSA. No CU figure
+for on-chain signature verification is available.

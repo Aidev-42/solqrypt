@@ -1,0 +1,24 @@
+[package]
+name = "solqrypt-sbf-probe"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib"]
+path = "probe.rs"
+
+[dependencies]
+fips204 = { version = "=0.5.1", default-features = false, features = ["ml-dsa-65"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[[bin]]
+name = "verify-fixture"
+path = "host.rs"

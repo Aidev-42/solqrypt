@@ -1,13 +1,7 @@
 #![dialect(Rust)]
 
-// Offline reference only. The caller supplies the signature verification result.
-// The counter is also the next expected nonce. Expiry is inclusive.
-fn advance(verified: bool, current: u64, nonce: u64, slot: u64, expiry: u64) -> Option<u64> {
-    if !verified || current != nonce || slot > expiry || current == u64::MAX {
-        return None;
-    }
-    Some(current + 1)
-}
+mod policy;
+use policy::advance;
 
 fn main() {
     let nonce = 0x0102030405060708u64;

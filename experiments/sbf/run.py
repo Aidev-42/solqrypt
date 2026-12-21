@@ -72,9 +72,11 @@ submit(parts[0], "duplicate")
 for part in parts[1:]:
     submit(part, "continuation", accept=True)
 submit(parts[-1], "sealed")
+snapshot = (vm.get_account(key).data + vm.get_account(stage).data
+            + vm.get_account(counter).data + struct.pack("<Q", vm.get_clock().slot))
 sealed = vm.get_account(stage).data[118:]
 assert sealed == sig
 put(stage, header + bytes(3311))
 vm.warp_to_slot(101)
 submit(parts[0], "expired")
-print(json.dumps(dict(accepted=accepted, rejected=rejected, signature=sealed.hex())))
+print(json.dumps(dict(accepted=accepted, rejected=rejected, signature=sealed.hex(), snapshot=snapshot.hex())))
