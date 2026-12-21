@@ -1,0 +1,16 @@
+[package]
+name = "solqrypt-m541-vectors"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "M5.4.1 additional deterministic ML-DSA-65 vectors (host only, experimental)"
+
+[workspace]
+
+[[bin]]
+name = "m541-vectors"
+path = "main.rs"
+
+[dependencies]
+fips204 = { version = "=0.5.1", default-features = false, features = ["ml-dsa-65"] }
+sha3 = { version = "=0.10.9", default-features = false }
