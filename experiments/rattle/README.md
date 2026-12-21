@@ -26,31 +26,29 @@ After building both SDK backends, run `npm test --workspace @solqrypt/sdk -- tes
 from the repository root. The test compares the independent TypeScript encoding
 to the fixture before signing. It checks WASM alone and both native/WASM directions.
 
-The optional Rattle model takes a verification result as an input. It implements
-no cryptography. It emits the fixture and asserts state transitions. The initial
-fixture was generated with rustc 1.85.1 after removing the Rust dialect directive.
-This does not establish Rattle compatibility or a formal proof.
+## Receiver and Rattle checks
 
-For an isolated Linux x86-64 experiment, follow the
-[Rattle bootstrap instructions](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md)
-at that revision. From the upstream rattle/ directory, with SQ set to the absolute
-SolQrypt root, use Bash:
+The receiver accepts four ordered writes from a single authenticated signer
+before or at expiry. It checks all 19 header bytes and the exact fragment length
+before changing its buffer. Sealing only makes the bytes available to the verifier.
+It grants no authority. The model tests 4 accepted writes and 112 rejected writes,
+including mutations, wrong signers, expiry, out-of-order writes and writes after
+sealing. Payload integrity still requires the final ML-DSA verification.
+
+For the native Rattle path use a dedicated Linux x86-64 checkout of
+[the pinned upstream revision](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md)
+with Bazel and a bootstrapped compiler. From the SolQrypt root run
 
 ```bash
-set -eu
-src="$SQ/experiments/rattle"
-bazel build --output_groups=code //library/{core,os,access,heap,global,alloc,std}
-build/rattle build --unproved --crate-name counter --output build/counter \
-  --library-crates core,os,access,heap,global,alloc,std \
-  $(for c in core os access heap global alloc std; do echo "$c=bazel-bin/library/$c/$c.rti"; done) \
-  "counter=$src/counter.rt,core,std"
-build/counter > build/counter.hex
-diff -u "$src/counter.hex" build/counter.hex
+RATTLE_ROOT=/absolute/path/to/rattle/rattle bash experiments/rattle/check-rattle.sh
 ```
 
-This optional command skips proofs. Keep the research compiler out of
-production builds and use only trusted source. No Rattle build is required
-for the Windows SDK or its CI.
+This stages two temporary Bazel targets inside the trusted checkout. It runs
+counter.rt and receiver.rt with receiver.rs and compares both outputs. Missing
+tools, build failures or mismatches fail the script. It never substitutes rustc.
+A successful execution would check these examples, not prove the protocol,
+ML-DSA implementation or Solana runtime behavior. The native Rattle path is
+experimental and has not been validated here.
 
 ## Run the offline demo
 
@@ -62,8 +60,15 @@ npm ci
 npm run build:wasm
 npm run build
 node experiments/rattle/demo.mjs
+node experiments/rattle/demo.mjs --rust
 ```
 
+The second invocation also compiles both models with rustc after removing
+their dialect directives in a temporary directory. This compatibility check
+is separate from Rattle. It feeds the authenticated fixture instructions and
+payer to the Rust receiver, compares the reassembled signature with TypeScript,
+and passes the Rust result to WASM. The bridge fixes nonce 0 and expiry 100.
+It assumes a trusted host for account binding and signer authentication.
 The demo uses Node's built-in TypeScript stripping and the local WASM backend.
 It prints raw object lengths, rejects a changed expiry, submits the same
 authorization twice concurrently, then checks replay and expiry. The final
