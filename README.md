@@ -1,6 +1,10 @@
+<img src="https://solqrypt.xyz/q.webp" alt="SolQrypt logo" width="100" />
+
 # SolQrypt
 
 An open-source post-quantum security toolkit for the Solana ecosystem.
+
+[Website](https://solqrypt.xyz/) · [Try ML-DSA-65](https://solqrypt.xyz/#playground) · [@SolQrypt on X](https://x.com/SolQrypt)
 
 > **Status: experimental (Milestone 4.2.1b). Not independently security-audited.**
 > SolQrypt performs real ML-DSA-65 and SLH-DSA (all 12 FIPS 205 variants) signing
@@ -183,6 +187,7 @@ binaries are not claimed.
 ## Roadmap
 
 Later items are proposals, each subject to approval.
+See the [Milestone 5 experiment plan](docs/milestone-5.md) for the proposed local validator and Devnet tests.
 
 | Milestone | Scope                                                                                       | Status                               |
 | --------- | ------------------------------------------------------------------------------------------- | ------------------------------------ |
