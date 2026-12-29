@@ -1,0 +1,13 @@
+FAIL: 107 transactions re-verified at finalized (single-program); 12 problems
+  no transactions recorded
+  step "D3 enrollment" missing
+  step "D4 counter" missing
+  step "D4 increments" missing
+  step "D5 replay staging" missing
+  step "D5 landed failures" missing
+  step "D6 revocation" missing
+  step "D6 rent recovery" missing
+  step "owner B partial enrollment" missing
+  step "owner B cancellation" missing
+  landed refusal 1: expected NONCE_MISMATCH
+  landed refusal 2: expected STAGE_INCOMPLETE

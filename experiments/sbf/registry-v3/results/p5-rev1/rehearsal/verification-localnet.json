@@ -1,0 +1,26 @@
+{
+  "tool": "solqrypt-devnet-verify-evidence",
+  "version": 2,
+  "time": "2026-12-23T10:11:12.198Z",
+  "mode": "rehearsal-localnet",
+  "topology": "two-program-rehearsal",
+  "verified": 154,
+  "mismatches": [],
+  "program": {
+    "programId": "4cJgNtFXvoqQ5vDfHfEQSVZAE6FcRisfoVj5NaKhQw6D",
+    "programDataAddress": "HLFWdNJLjV1jYua68RCqrAbuy8kmAjYguVM7DFfMEG4Z",
+    "programDataSha256": "66a4c1b2ef3c02b1b29654868d7e43cf0375366dfa76fa9bfd970714eaa3a6bc",
+    "elfBytes": 95232,
+    "lastDeploySlot": "3963",
+    "upgradeAuthority": "CmuNfC79zRk49CQVFVEDEWZMpHVHxMyERZMLzorgjXz1"
+  },
+  "deployedProgram": {
+    "programId": "oLgAcm7XR3woEFY4oBrv3qXNKbXtKqdngChDQEyRCtL",
+    "programDataAddress": "Fjh23pbmobJNqiZRPP7x7D9WDybMw6jfwJSKRVvVVE1g",
+    "programDataSha256": "a1d075c4f141542213ae4b7e4dd15d5ee16aac16a4d8c64f196aec6951fb4324",
+    "elfBytes": 95280,
+    "lastDeploySlot": "210",
+    "upgradeAuthority": "DxQ4CSJAcLPSc9tiafTeLViNmE2A3WFErRPk5RM84g9w"
+  },
+  "pass": true
+}

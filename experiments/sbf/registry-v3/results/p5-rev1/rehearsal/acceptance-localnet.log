@@ -1,0 +1,9 @@
+PASS D1 cluster
+PASS D3 enrollment
+PASS D4 increments
+PASS D5 refusals
+PASS D6 revocation and rent recovery
+PASS owner B interrupted and cancelled
+PASS D2 program hash
+PASS D7 limits and costs
+8/8 gates passed; 47 finalized transactions recorded

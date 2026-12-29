@@ -1,0 +1,3295 @@
+{
+  "format": "solqrypt-m56-p2-adversarial/1",
+  "vm": "LiteSVM() unmodified (litesvm via solders 0.29.0)",
+  "binaries": {
+    "registry-v3-localnet.so": {
+      "sha256": "66a4c1b2ef3c02b1b29654868d7e43cf0375366dfa76fa9bfd970714eaa3a6bc",
+      "bytes": 95232
+    },
+    "registry-v3-devnet.so": {
+      "sha256": "a1d075c4f141542213ae4b7e4dd15d5ee16aac16a4d8c64f196aec6951fb4324",
+      "bytes": 95280
+    },
+    "registry-v3-altnet.so": {
+      "sha256": "ee6901c6951778dd6dd84a14031f52b4d4caa3311311bfb3645846b82996d03d",
+      "bytes": 95232
+    },
+    "registry-v3-guard.so": {
+      "sha256": "67c78175f89f878732e04f32880d9a84ed9060c4a2a4c844d51c614fb85c7d55",
+      "bytes": 95624
+    },
+    "registry-v3-boundprobe.so": {
+      "sha256": "55f9530e5f8ab1d7e47b0d4e44eaea17e27286ca6937d98f4721c94061d0b2be",
+      "bytes": 95264
+    }
+  },
+  "cases": 362,
+  "passed": 362,
+  "byGroup": {
+    "suite": 127,
+    "replay": 100,
+    "heap": 17,
+    "account": 72,
+    "input": 46
+  },
+  "failed": [],
+  "rows": [
+    {
+      "group": "suite",
+      "case": "begin without owner signature",
+      "expected": "Custom(100)",
+      "observed": "Custom(100)",
+      "pass": true,
+      "cu": 97,
+      "bytes": 303
+    },
+    {
+      "group": "suite",
+      "case": "begin: stranger claims another owner's identity PDA (absent)",
+      "expected": "Custom(106)",
+      "observed": "Custom(106)",
+      "pass": true,
+      "cu": 1940,
+      "bytes": 367
+    },
+    {
+      "group": "suite",
+      "case": "begin: wrong key PDA (generation 1)",
+      "expected": "Custom(106)",
+      "observed": "Custom(106)",
+      "pass": true,
+      "cu": 14463,
+      "bytes": 367
+    },
+    {
+      "group": "suite",
+      "case": "begin with prefunded identity and key PDAs",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 33346,
+      "bytes": 367
+    },
+    {
+      "group": "suite",
+      "case": "begin: stranger as owner of an existing identity",
+      "expected": "Custom(100)",
+      "observed": "Custom(100)",
+      "pass": true,
+      "cu": 2266,
+      "bytes": 367
+    },
+    {
+      "group": "suite",
+      "case": "begin twice (ENROLLING)",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2276,
+      "bytes": 367
+    },
+    {
+      "group": "suite",
+      "case": "begin twice with the next generation's key PDA",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2276,
+      "bytes": 367
+    },
+    {
+      "group": "suite",
+      "case": "self-paid enrollment (payer = owner)",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 24014,
+      "bytes": 271
+    },
+    {
+      "group": "suite",
+      "case": "unknown tag 0x30",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 28,
+      "bytes": 170
+    },
+    {
+      "group": "suite",
+      "case": "M5.x verify tag 0x02 is not accepted",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 25,
+      "bytes": 170
+    },
+    {
+      "group": "suite",
+      "case": "key upload out of order (second chunk first)",
+      "expected": "Custom(102)",
+      "observed": "Custom(102)",
+      "pass": true,
+      "cu": 3904,
+      "bytes": 1216
+    },
+    {
+      "group": "suite",
+      "case": "key upload short chunk (975 bytes)",
+      "expected": "Custom(102)",
+      "observed": "Custom(102)",
+      "pass": true,
+      "cu": 3899,
+      "bytes": 1215
+    },
+    {
+      "group": "suite",
+      "case": "key upload oversized chunk (977 bytes)",
+      "expected": "Custom(102)",
+      "observed": "Custom(102)",
+      "pass": true,
+      "cu": 3899,
+      "bytes": 1217
+    },
+    {
+      "group": "suite",
+      "case": "key upload by a stranger",
+      "expected": "Custom(100)",
+      "observed": "Custom(100)",
+      "pass": true,
+      "cu": 1998,
+      "bytes": 1216
+    },
+    {
+      "group": "suite",
+      "case": "key upload into another identity's key account",
+      "expected": "Custom(97)",
+      "observed": "Custom(97)",
+      "pass": true,
+      "cu": 2028,
+      "bytes": 1216
+    },
+    {
+      "group": "suite",
+      "case": "key upload chunk 1",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 3941,
+      "bytes": 1216
+    },
+    {
+      "group": "suite",
+      "case": "key upload duplicate chunk 1",
+      "expected": "Custom(102)",
+      "observed": "Custom(102)",
+      "pass": true,
+      "cu": 3904,
+      "bytes": 1216
+    },
+    {
+      "group": "suite",
+      "case": "key upload chunk 2 seals",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 5101,
+      "bytes": 1216
+    },
+    {
+      "group": "suite",
+      "case": "sealed key digest equals SHA-256(domain || pk)",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "suite",
+      "case": "key upload after seal",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2009,
+      "bytes": 1216
+    },
+    {
+      "group": "suite",
+      "case": "precompute init before the key is sealed",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2597,
+      "bytes": 440
+    },
+    {
+      "group": "suite",
+      "case": "precompute init twice",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 4546,
+      "bytes": 440
+    },
+    {
+      "group": "suite",
+      "case": "precompute grow by a stranger",
+      "expected": "Custom(100)",
+      "observed": "Custom(100)",
+      "pass": true,
+      "cu": 2199,
+      "bytes": 310
+    },
+    {
+      "group": "suite",
+      "case": "precompute derive out of order",
+      "expected": "Custom(87)",
+      "observed": "Custom(87)",
+      "pass": true,
+      "cu": 7358,
+      "bytes": 314
+    },
+    {
+      "group": "suite",
+      "case": "activate before precompute finalize",
+      "expected": "Custom(86)",
+      "observed": "Custom(86)",
+      "pass": true,
+      "cu": 9355,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "activate with another identity's precomputation",
+      "expected": "Custom(110)",
+      "observed": "Custom(110)",
+      "pass": true,
+      "cu": 6233,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "activate with another identity's key account",
+      "expected": "Custom(97)",
+      "observed": "Custom(97)",
+      "pass": true,
+      "cu": 2293,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "activate with corrupted precomputation (harness-injected)",
+      "expected": "Custom(83)",
+      "observed": "Custom(83)",
+      "pass": true,
+      "cu": 29060,
+      "bytes": 343,
+      "note": "integrity commitment check; the account content was written by the harness"
+    },
+    {
+      "group": "suite",
+      "case": "activate after restoring the precomputation",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 908835,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "activate without a stage account (classical owner signature only)",
+      "expected": "Custom(98)",
+      "observed": "Custom(98)",
+      "pass": true,
+      "cu": 4188,
+      "bytes": 343,
+      "note": "the relayer has no stage"
+    },
+    {
+      "group": "suite",
+      "case": "activate with an allocated but empty stage",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true,
+      "cu": 6048,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "activate with 3 of 4 fragments",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true,
+      "cu": 6048,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "activate submitted by a relayer (no owner signature)",
+      "expected": "Custom(100)",
+      "observed": "Custom(100)",
+      "pass": true,
+      "cu": 2241,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "activate with staged nonce 1 (sequence 0)",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "cu": 6050,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "activate after expiry",
+      "expected": "Custom(104)",
+      "observed": "Custom(104)",
+      "pass": true,
+      "cu": 6175,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "stage upload of an expired authorization",
+      "expected": "Custom(104)",
+      "observed": "Custom(104)",
+      "pass": true,
+      "cu": 3996,
+      "bytes": 1199
+    },
+    {
+      "group": "suite",
+      "case": "activate with a proof signed by another ML-DSA key",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 908435,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "identity still PENDING_PROOF after every failed proof",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "suite",
+      "case": "activate with a valid proof",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 908699,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "activation replay (stage consumed)",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2259,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "proof with a different signed domain",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 908565,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "proof with a different signed message type (counter increment)",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 908542,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "proof with a different signed message type (revocation)",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 908612,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "proof with a different signed protocol version",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 908506,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "proof with a different signed network identity (A5..A5)",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 908602,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "proof with a different signed program",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 908545,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "proof with a different signed owner",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 908608,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "proof with a different signed key digest",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 908446,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "proof with a different signed generation",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 908664,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "proof with a different signed nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 908433,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "proof with a different signed expiry",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 908415,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "proof with every field bound correctly",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 908764,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "ACTIVE: begin (replacement) with owner signature",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2276,
+      "bytes": 367
+    },
+    {
+      "group": "suite",
+      "case": "ACTIVE: begin reusing the current key PDA",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2276,
+      "bytes": 367
+    },
+    {
+      "group": "suite",
+      "case": "ACTIVE: key upload",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2009,
+      "bytes": 1216
+    },
+    {
+      "group": "suite",
+      "case": "ACTIVE: precompute derive",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2214,
+      "bytes": 314
+    },
+    {
+      "group": "suite",
+      "case": "ACTIVE: cancel with owner signature",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2237,
+      "bytes": 270
+    },
+    {
+      "group": "suite",
+      "case": "ACTIVE: close-revoked with owner signature",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2236,
+      "bytes": 270
+    },
+    {
+      "group": "suite",
+      "case": "ACTIVE: revoke with an empty stage (classical signatures only)",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true,
+      "cu": 6030,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "ACTIVE: revoke with an increment signature",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 908751,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "ACTIVE: activate again with a fresh enrollment proof",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2259,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "rotate is unsupported",
+      "expected": "Custom(108)",
+      "observed": "Custom(108)",
+      "pass": true,
+      "cu": 24,
+      "bytes": 170
+    },
+    {
+      "group": "suite",
+      "case": "recover is unsupported",
+      "expected": "Custom(108)",
+      "observed": "Custom(108)",
+      "pass": true,
+      "cu": 24,
+      "bytes": 170
+    },
+    {
+      "group": "suite",
+      "case": "ACTIVE identity unchanged",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "suite",
+      "case": "create counter before activation",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2115,
+      "bytes": 270
+    },
+    {
+      "group": "suite",
+      "case": "create counter",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 10077,
+      "bytes": 270
+    },
+    {
+      "group": "suite",
+      "case": "create counter twice",
+      "expected": "Custom(106)",
+      "observed": "Custom(106)",
+      "pass": true,
+      "cu": 8208,
+      "bytes": 270
+    },
+    {
+      "group": "suite",
+      "case": "increment with another identity's counter",
+      "expected": "Custom(99)",
+      "observed": "Custom(99)",
+      "pass": true,
+      "cu": 4260,
+      "bytes": 376
+    },
+    {
+      "group": "suite",
+      "case": "increment without a counter account",
+      "expected": "NotEnoughAccountKeys",
+      "observed": "NotEnoughAccountKeys",
+      "pass": true,
+      "cu": 263,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "increment (first relayer)",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 910378,
+      "bytes": 376
+    },
+    {
+      "group": "suite",
+      "case": "same authorization from a second relayer",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "cu": 7760,
+      "bytes": 376
+    },
+    {
+      "group": "suite",
+      "case": "resubmit with the consumed stage",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true,
+      "cu": 7758,
+      "bytes": 376
+    },
+    {
+      "group": "suite",
+      "case": "replay: restaged used signature",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "cu": 7760,
+      "bytes": 376
+    },
+    {
+      "group": "suite",
+      "case": "increment with a revocation signature",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 910084,
+      "bytes": 376
+    },
+    {
+      "group": "suite",
+      "case": "counter incremented exactly once; other counter untouched",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "suite",
+      "case": "counter records the consumed nonce",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "suite",
+      "case": "stage write by a non-payer",
+      "expected": "Custom(100)",
+      "observed": "Custom(100)",
+      "pass": true,
+      "cu": 3851,
+      "bytes": 1199
+    },
+    {
+      "group": "suite",
+      "case": "duplicate fragment 1",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 4112,
+      "bytes": 1199,
+      "note": "offset 0 restarts the stage: a duplicate first fragment is an idempotent retry"
+    },
+    {
+      "group": "suite",
+      "case": "fragment 3 before fragment 2",
+      "expected": "Custom(102)",
+      "observed": "Custom(102)",
+      "pass": true,
+      "cu": 4034,
+      "bytes": 1199
+    },
+    {
+      "group": "suite",
+      "case": "fragment 2",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 4084,
+      "bytes": 1199
+    },
+    {
+      "group": "suite",
+      "case": "duplicate fragment 2",
+      "expected": "Custom(102)",
+      "observed": "Custom(102)",
+      "pass": true,
+      "cu": 4034,
+      "bytes": 1199
+    },
+    {
+      "group": "suite",
+      "case": "fragment 3 with a different nonce",
+      "expected": "Custom(102)",
+      "observed": "Custom(102)",
+      "pass": true,
+      "cu": 4036,
+      "bytes": 1199
+    },
+    {
+      "group": "suite",
+      "case": "fragment 3 with a different expiry",
+      "expected": "Custom(102)",
+      "observed": "Custom(102)",
+      "pass": true,
+      "cu": 4040,
+      "bytes": 1199
+    },
+    {
+      "group": "suite",
+      "case": "increment with a partial stage",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true,
+      "cu": 7758,
+      "bytes": 376
+    },
+    {
+      "group": "suite",
+      "case": "increment after restarting the stage",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 910436,
+      "bytes": 376
+    },
+    {
+      "group": "suite",
+      "case": "stage of another identity",
+      "expected": "Custom(98)",
+      "observed": "Custom(98)",
+      "pass": true,
+      "cu": 6099,
+      "bytes": 376
+    },
+    {
+      "group": "suite",
+      "case": "withheld relayer stage: owner submits through another payer",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 910566,
+      "bytes": 376
+    },
+    {
+      "group": "suite",
+      "case": "withheld relayer stage is now stale",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "cu": 7760,
+      "bytes": 376
+    },
+    {
+      "group": "suite",
+      "case": "stage copied to a non-PDA address (harness-injected)",
+      "expected": "Custom(106)",
+      "observed": "Custom(106)",
+      "pass": true,
+      "cu": 7720,
+      "bytes": 376,
+      "note": "address check; the account content was written by the harness"
+    },
+    {
+      "group": "suite",
+      "case": "close stage by a stranger",
+      "expected": "Custom(100)",
+      "observed": "Custom(100)",
+      "pass": true,
+      "cu": 245,
+      "bytes": 204
+    },
+    {
+      "group": "suite",
+      "case": "close stage by its payer",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 1942,
+      "bytes": 204
+    },
+    {
+      "group": "suite",
+      "case": "stage rent returned to the payer",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "suite",
+      "case": "stage re-creation after closing",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 27267,
+      "bytes": 270
+    },
+    {
+      "group": "suite",
+      "case": "identity sequence advanced only by successful operations",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "suite",
+      "case": "cancel before any enrollment",
+      "expected": "Custom(96)",
+      "observed": "Custom(96)",
+      "pass": true,
+      "cu": 210,
+      "bytes": 237
+    },
+    {
+      "group": "suite",
+      "case": "cancel by a stranger",
+      "expected": "Custom(100)",
+      "observed": "Custom(100)",
+      "pass": true,
+      "cu": 2113,
+      "bytes": 237
+    },
+    {
+      "group": "suite",
+      "case": "cancel in ENROLLING",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 4190,
+      "bytes": 237
+    },
+    {
+      "group": "suite",
+      "case": "cancel: EMPTY, generation 1, sequence 0, key rent returned",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "suite",
+      "case": "cancel in EMPTY",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2186,
+      "bytes": 237
+    },
+    {
+      "group": "suite",
+      "case": "cancel without the existing precomputation account",
+      "expected": "Custom(110)",
+      "observed": "Custom(110)",
+      "pass": true,
+      "cu": 4094,
+      "bytes": 237
+    },
+    {
+      "group": "suite",
+      "case": "cancel in PENDING_PROOF",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 7599,
+      "bytes": 270
+    },
+    {
+      "group": "suite",
+      "case": "cancel: generation 2, sequence unchanged",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "suite",
+      "case": "proof from a cancelled generation",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 908744,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "fresh proof for generation 2",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 908610,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "re-enrollment with a different key after cancellation",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "suite",
+      "case": "revoke by a relayer with a valid ML-DSA authorization",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 908473,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "REVOKED, sequence 2, revoked slot recorded",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "suite",
+      "case": "REVOKED: stage upload",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 1975,
+      "bytes": 1199
+    },
+    {
+      "group": "suite",
+      "case": "REVOKED: create stage",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2115,
+      "bytes": 270
+    },
+    {
+      "group": "suite",
+      "case": "REVOKED: increment",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2264,
+      "bytes": 376
+    },
+    {
+      "group": "suite",
+      "case": "REVOKED: revoke",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2241,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "REVOKED: activate",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2259,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "REVOKED: begin",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2276,
+      "bytes": 367
+    },
+    {
+      "group": "suite",
+      "case": "REVOKED: cancel",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2237,
+      "bytes": 270
+    },
+    {
+      "group": "suite",
+      "case": "REVOKED: precompute init",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2597,
+      "bytes": 440
+    },
+    {
+      "group": "suite",
+      "case": "REVOKED: create counter",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2115,
+      "bytes": 270
+    },
+    {
+      "group": "suite",
+      "case": "close revoked by a stranger",
+      "expected": "Custom(100)",
+      "observed": "Custom(100)",
+      "pass": true,
+      "cu": 2167,
+      "bytes": 270
+    },
+    {
+      "group": "suite",
+      "case": "close revoked by the owner",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 7554,
+      "bytes": 270
+    },
+    {
+      "group": "suite",
+      "case": "REVOKED after close: begin with generation 0 key PDA",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2276,
+      "bytes": 367
+    },
+    {
+      "group": "suite",
+      "case": "identity tombstone kept (never closed, never reinitialized)",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "suite",
+      "case": "close stage after revocation (rent recovery)",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 1942,
+      "bytes": 204
+    },
+    {
+      "group": "suite",
+      "case": "operation with the identity as stage",
+      "expected": "Custom(107)",
+      "observed": "Custom(107)",
+      "pass": true,
+      "cu": 336,
+      "bytes": 344
+    },
+    {
+      "group": "suite",
+      "case": "operation with the key as precomputation",
+      "expected": "Custom(107)",
+      "observed": "Custom(107)",
+      "pass": true,
+      "cu": 333,
+      "bytes": 344
+    },
+    {
+      "group": "suite",
+      "case": "begin with key = identity",
+      "expected": "Custom(107)",
+      "observed": "Custom(107)",
+      "pass": true,
+      "cu": 208,
+      "bytes": 335
+    },
+    {
+      "group": "suite",
+      "case": "operation with the submitter as identity",
+      "expected": "Custom(107)",
+      "observed": "Custom(107)",
+      "pass": true,
+      "cu": 291,
+      "bytes": 311
+    },
+    {
+      "group": "suite",
+      "case": "alternate-network build rejects a 01..01 proof",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 908818,
+      "bytes": 343
+    },
+    {
+      "group": "suite",
+      "case": "alternate-network build accepts an A5..A5 proof",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 908666,
+      "bytes": 343
+    },
+    {
+      "group": "replay",
+      "case": "identity 0: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 0: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 0: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 0: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 1: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 1: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 1: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 1: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 2: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 2: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 2: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 2: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 3: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 3: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 3: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 3: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 4: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 4: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 4: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 4: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 5: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 5: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 5: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 5: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 6: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 6: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 6: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 6: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 7: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 7: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 7: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 7: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 8: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 8: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 8: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 8: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 9: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 9: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 9: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 9: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 10: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 10: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 10: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 10: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 11: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 11: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 11: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 11: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 12: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 12: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 12: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 12: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 13: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 13: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 13: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 13: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 14: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 14: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 14: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 14: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 15: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 15: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 15: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 15: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 16: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 16: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 16: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 16: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 17: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 17: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 17: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 17: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 18: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 18: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 18: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 18: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 19: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 19: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 19: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 19: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 20: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 20: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 20: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 20: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 21: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 21: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 21: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 21: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 22: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 22: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 22: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 22: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 23: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 23: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 23: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 23: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 24: consumed stage resubmitted",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 24: accepted authorization uploaded again",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "note": "actual nonce replay"
+    },
+    {
+      "group": "replay",
+      "case": "identity 24: accepted signature under the current nonce",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true
+    },
+    {
+      "group": "replay",
+      "case": "identity 24: counter 1, sequence 2",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "heap",
+      "case": "bound probe reads HEAP_START + 32,768 with the default heap",
+      "expected": "ProgramFailedToComplete",
+      "observed": "ProgramFailedToComplete",
+      "pass": true,
+      "cu": 1400000,
+      "bytes": 343,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: Access violation in heap section at address 0x300008000 of size 1",
+      "note": "access violation at 0x300008000"
+    },
+    {
+      "group": "heap",
+      "case": "fault address is exactly HEAP_START + 32,768",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "heap",
+      "case": "bound probe with a 64 KiB heap frame (read inside the mapping)",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 908954,
+      "bytes": 351,
+      "note": "the fault follows the mapped heap size"
+    },
+    {
+      "group": "heap",
+      "case": "guard build rejects malformed proof tamper_ctilde (guard intact)",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 1106920,
+      "bytes": 343,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x41"
+    },
+    {
+      "group": "heap",
+      "case": "guard build rejects malformed proof tamper_z (guard intact)",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 1106813,
+      "bytes": 343,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x41"
+    },
+    {
+      "group": "heap",
+      "case": "guard build rejects malformed proof z_out_of_bound (guard intact)",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 272307,
+      "bytes": 343,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x41"
+    },
+    {
+      "group": "heap",
+      "case": "guard build rejects malformed proof hint_count_over_omega (guard intact)",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 1014753,
+      "bytes": 343,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x41"
+    },
+    {
+      "group": "heap",
+      "case": "guard build rejects malformed proof hint_indices_unordered (guard intact)",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 521831,
+      "bytes": 343,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x41"
+    },
+    {
+      "group": "heap",
+      "case": "guard build rejects malformed proof hint_nonzero_padding (guard intact)",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 1015047,
+      "bytes": 343,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x41"
+    },
+    {
+      "group": "heap",
+      "case": "guard build rejects malformed proof wrong_signer_key (guard intact)",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 1106932,
+      "bytes": 343,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x41"
+    },
+    {
+      "group": "heap",
+      "case": "guard build rejects malformed proof wrong_expiry (guard intact)",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 1106810,
+      "bytes": 343,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x41"
+    },
+    {
+      "group": "heap",
+      "case": "guard build rejects a context-signed proof (guard intact)",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 1106883,
+      "bytes": 343,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x41"
+    },
+    {
+      "group": "heap",
+      "case": "guard build activates with a 64 KiB heap frame (guard intact, scratch zeroized)",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 1107082,
+      "bytes": 351
+    },
+    {
+      "group": "heap",
+      "case": "guard build increment 1 (guard intact, scratch zeroized)",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 1108745,
+      "bytes": 376
+    },
+    {
+      "group": "heap",
+      "case": "guard build increment 2 (guard intact, scratch zeroized)",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 1108913,
+      "bytes": 376
+    },
+    {
+      "group": "heap",
+      "case": "guard build increment 3 (guard intact, scratch zeroized)",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 1108865,
+      "bytes": 376
+    },
+    {
+      "group": "heap",
+      "case": "guard build revocation (guard intact, scratch zeroized)",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 1107209,
+      "bytes": 343
+    },
+    {
+      "group": "account",
+      "case": "identity: one byte longer",
+      "expected": "Custom(96)",
+      "observed": "Custom(96)",
+      "pass": true,
+      "cu": 377,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x60",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "identity: one byte shorter",
+      "expected": "Custom(96)",
+      "observed": "Custom(96)",
+      "pass": true,
+      "cu": 377,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x60",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "identity: discriminator",
+      "expected": "Custom(96)",
+      "observed": "Custom(96)",
+      "pass": true,
+      "cu": 380,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x60",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "identity: format version",
+      "expected": "Custom(96)",
+      "observed": "Custom(96)",
+      "pass": true,
+      "cu": 382,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x60",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "identity: algorithm",
+      "expected": "Custom(96)",
+      "observed": "Custom(96)",
+      "pass": true,
+      "cu": 384,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x60",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "identity: parameter set",
+      "expected": "Custom(96)",
+      "observed": "Custom(96)",
+      "pass": true,
+      "cu": 386,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x60",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "identity: padding byte 14",
+      "expected": "Custom(96)",
+      "observed": "Custom(96)",
+      "pass": true,
+      "cu": 393,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x60",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "identity: reserved byte",
+      "expected": "Custom(96)",
+      "observed": "Custom(96)",
+      "pass": true,
+      "cu": 397,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x60",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "identity: state 0",
+      "expected": "Custom(96)",
+      "observed": "Custom(96)",
+      "pass": true,
+      "cu": 391,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x60",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "identity: state 6",
+      "expected": "Custom(96)",
+      "observed": "Custom(96)",
+      "pass": true,
+      "cu": 391,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x60",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "identity: program field",
+      "expected": "Custom(96)",
+      "observed": "Custom(96)",
+      "pass": true,
+      "cu": 578,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x60",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "identity: owned by the System Program",
+      "expected": "Custom(96)",
+      "observed": "Custom(96)",
+      "pass": true,
+      "cu": 362,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x60",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "identity: owner field (PDA no longer matches)",
+      "expected": "Custom(106)",
+      "observed": "Custom(106)",
+      "pass": true,
+      "cu": 2187,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6a",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "identity: stored bump",
+      "expected": "Custom(106)",
+      "observed": "Custom(106)",
+      "pass": true,
+      "cu": 2184,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6a",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "identity: state EMPTY",
+      "expected": "Custom(101)",
+      "observed": "Custom(101)",
+      "pass": true,
+      "cu": 2264,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x65",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "identity: key account field",
+      "expected": "Custom(97)",
+      "observed": "Custom(97)",
+      "pass": true,
+      "cu": 2298,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x61",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "identity: key digest field",
+      "expected": "Custom(97)",
+      "observed": "Custom(97)",
+      "pass": true,
+      "cu": 4166,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x61",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "identity: precomputation field",
+      "expected": "Custom(110)",
+      "observed": "Custom(110)",
+      "pass": true,
+      "cu": 7943,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6e",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "identity: sequence field (nonce no longer current)",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "cu": 7760,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x67",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "identity: generation field",
+      "expected": "Custom(97)",
+      "observed": "Custom(97)",
+      "pass": true,
+      "cu": 2514,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x61",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "key: one byte shorter",
+      "expected": "Custom(97)",
+      "observed": "Custom(97)",
+      "pass": true,
+      "cu": 2351,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x61",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "key: discriminator",
+      "expected": "Custom(97)",
+      "observed": "Custom(97)",
+      "pass": true,
+      "cu": 2354,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x61",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "key: format version",
+      "expected": "Custom(97)",
+      "observed": "Custom(97)",
+      "pass": true,
+      "cu": 2356,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x61",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "key: state 3",
+      "expected": "Custom(97)",
+      "observed": "Custom(97)",
+      "pass": true,
+      "cu": 2455,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x61",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "key: state UPLOADING with a full key and digest",
+      "expected": "Custom(97)",
+      "observed": "Custom(97)",
+      "pass": true,
+      "cu": 2457,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x61",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "key: received 1951 while sealed",
+      "expected": "Custom(97)",
+      "observed": "Custom(97)",
+      "pass": true,
+      "cu": 2456,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x61",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "key: reserved byte",
+      "expected": "Custom(97)",
+      "observed": "Custom(97)",
+      "pass": true,
+      "cu": 2362,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x61",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "key: owned by the System Program",
+      "expected": "Custom(97)",
+      "observed": "Custom(97)",
+      "pass": true,
+      "cu": 2310,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x61",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "key: identity field",
+      "expected": "Custom(97)",
+      "observed": "Custom(97)",
+      "pass": true,
+      "cu": 2502,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x61",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "key: generation field",
+      "expected": "Custom(97)",
+      "observed": "Custom(97)",
+      "pass": true,
+      "cu": 2514,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x61",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "key: stored bump",
+      "expected": "Custom(106)",
+      "observed": "Custom(106)",
+      "pass": true,
+      "cu": 4129,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6a",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "key: digest field",
+      "expected": "Custom(97)",
+      "observed": "Custom(97)",
+      "pass": true,
+      "cu": 4166,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x61",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "key: public key byte (structurally valid; bound by the precomputation)",
+      "expected": "Custom(81)",
+      "observed": "Custom(81)",
+      "pass": true,
+      "cu": 8315,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x51",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "counter: one byte shorter",
+      "expected": "Custom(99)",
+      "observed": "Custom(99)",
+      "pass": true,
+      "cu": 4221,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x63",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "counter: discriminator",
+      "expected": "Custom(99)",
+      "observed": "Custom(99)",
+      "pass": true,
+      "cu": 4224,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x63",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "counter: reserved byte",
+      "expected": "Custom(99)",
+      "observed": "Custom(99)",
+      "pass": true,
+      "cu": 4226,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x63",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "counter: owned by the System Program",
+      "expected": "Custom(99)",
+      "observed": "Custom(99)",
+      "pass": true,
+      "cu": 4186,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x63",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "counter: identity field",
+      "expected": "Custom(99)",
+      "observed": "Custom(99)",
+      "pass": true,
+      "cu": 4260,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x63",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "counter: stored bump",
+      "expected": "Custom(106)",
+      "observed": "Custom(106)",
+      "pass": true,
+      "cu": 5871,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6a",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "counter: value 2^64 - 1 (overflow after verification; transaction reverted)",
+      "expected": "Custom(99)",
+      "observed": "Custom(99)",
+      "pass": true,
+      "cu": 910336,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x63",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "stage: one byte shorter",
+      "expected": "Custom(98)",
+      "observed": "Custom(98)",
+      "pass": true,
+      "cu": 5933,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x62",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "stage: magic",
+      "expected": "Custom(98)",
+      "observed": "Custom(98)",
+      "pass": true,
+      "cu": 5935,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x62",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "stage: reserved byte",
+      "expected": "Custom(98)",
+      "observed": "Custom(98)",
+      "pass": true,
+      "cu": 5937,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x62",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "stage: used 3310",
+      "expected": "Custom(98)",
+      "observed": "Custom(98)",
+      "pass": true,
+      "cu": 5999,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x62",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "stage: owned by the System Program",
+      "expected": "Custom(98)",
+      "observed": "Custom(98)",
+      "pass": true,
+      "cu": 5898,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x62",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "stage: identity field",
+      "expected": "Custom(98)",
+      "observed": "Custom(98)",
+      "pass": true,
+      "cu": 6099,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x62",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "stage: payer field (PDA no longer matches)",
+      "expected": "Custom(106)",
+      "observed": "Custom(106)",
+      "pass": true,
+      "cu": 7720,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6a",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "stage: stored bump",
+      "expected": "Custom(106)",
+      "observed": "Custom(106)",
+      "pass": true,
+      "cu": 7717,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6a",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "stage: used 3308",
+      "expected": "Custom(105)",
+      "observed": "Custom(105)",
+      "pass": true,
+      "cu": 7758,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x69",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "stage: nonce field",
+      "expected": "Custom(103)",
+      "observed": "Custom(103)",
+      "pass": true,
+      "cu": 7760,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x67",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "stage: expiry in the past",
+      "expected": "Custom(104)",
+      "observed": "Custom(104)",
+      "pass": true,
+      "cu": 7885,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x68",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "stage: signature byte (structurally valid; ML-DSA rejects)",
+      "expected": "Custom(65)",
+      "observed": "Custom(65)",
+      "pass": true,
+      "cu": 910210,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x41",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "precompute: one byte shorter",
+      "expected": "Custom(80)",
+      "observed": "Custom(80)",
+      "pass": true,
+      "cu": 8005,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x50",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "precompute: discriminator",
+      "expected": "Custom(80)",
+      "observed": "Custom(80)",
+      "pass": true,
+      "cu": 7988,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x50",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "precompute: format version",
+      "expected": "Custom(80)",
+      "observed": "Custom(80)",
+      "pass": true,
+      "cu": 7990,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x50",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "precompute: reserved byte",
+      "expected": "Custom(80)",
+      "observed": "Custom(80)",
+      "pass": true,
+      "cu": 8007,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x50",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "precompute: state DERIVING with a commitment",
+      "expected": "Custom(80)",
+      "observed": "Custom(80)",
+      "pass": true,
+      "cu": 8150,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x50",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "precompute: cursor 36 while FINALIZED",
+      "expected": "Custom(80)",
+      "observed": "Custom(80)",
+      "pass": true,
+      "cu": 8004,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x50",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "precompute: owned by the System Program",
+      "expected": "Custom(80)",
+      "observed": "Custom(80)",
+      "pass": true,
+      "cu": 7927,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x50",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "precompute: program field",
+      "expected": "Custom(80)",
+      "observed": "Custom(80)",
+      "pass": true,
+      "cu": 8245,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x50",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "precompute: authority field",
+      "expected": "Custom(80)",
+      "observed": "Custom(80)",
+      "pass": true,
+      "cu": 8256,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x50",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "precompute: key account field",
+      "expected": "Custom(81)",
+      "observed": "Custom(81)",
+      "pass": true,
+      "cu": 8272,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x51",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "precompute: key digest field",
+      "expected": "Custom(81)",
+      "observed": "Custom(81)",
+      "pass": true,
+      "cu": 8319,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x51",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "precompute: key copy byte",
+      "expected": "Custom(81)",
+      "observed": "Custom(81)",
+      "pass": true,
+      "cu": 8315,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x51",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "precompute: stored bump",
+      "expected": "Custom(82)",
+      "observed": "Custom(82)",
+      "pass": true,
+      "cu": 11018,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x52",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "precompute: recipient field (committed)",
+      "expected": "Custom(83)",
+      "observed": "Custom(83)",
+      "pass": true,
+      "cu": 30770,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x53",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "precompute: init slot (committed)",
+      "expected": "Custom(83)",
+      "observed": "Custom(83)",
+      "pass": true,
+      "cu": 30770,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x53",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "precompute: commitment byte",
+      "expected": "Custom(83)",
+      "observed": "Custom(83)",
+      "pass": true,
+      "cu": 30770,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x53",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "precompute: derived byte",
+      "expected": "Custom(83)",
+      "observed": "Custom(83)",
+      "pass": true,
+      "cu": 30770,
+      "bytes": 376,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x53",
+      "note": "harness-injected"
+    },
+    {
+      "group": "account",
+      "case": "counter unchanged by every rejected case",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "account",
+      "case": "positive control: the unmodified accounts verify",
+      "expected": "OK",
+      "observed": "OK",
+      "pass": true,
+      "cu": 910373,
+      "bytes": 376
+    },
+    {
+      "group": "account",
+      "case": "counter 1 after the positive control",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "group": "input",
+      "case": "empty data, no accounts",
+      "expected": "NotEnoughAccountKeys",
+      "observed": "NotEnoughAccountKeys",
+      "pass": true,
+      "cu": 24,
+      "bytes": 169,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: insufficient account keys for instruction",
+      "note": "empty data is a fragment"
+    },
+    {
+      "group": "input",
+      "case": "empty data with fragment accounts",
+      "expected": "Custom(102)",
+      "observed": "Custom(102)",
+      "pass": true,
+      "cu": 3851,
+      "bytes": 236,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x66"
+    },
+    {
+      "group": "input",
+      "case": "fragment header only (18 bytes)",
+      "expected": "Custom(102)",
+      "observed": "Custom(102)",
+      "pass": true,
+      "cu": 3861,
+      "bytes": 254,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x66"
+    },
+    {
+      "group": "input",
+      "case": "first fragment flagged last",
+      "expected": "Custom(102)",
+      "observed": "Custom(102)",
+      "pass": true,
+      "cu": 4029,
+      "bytes": 1199,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x66"
+    },
+    {
+      "group": "input",
+      "case": "first fragment with 944 payload bytes",
+      "expected": "Custom(102)",
+      "observed": "Custom(102)",
+      "pass": true,
+      "cu": 4024,
+      "bytes": 1200,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x66"
+    },
+    {
+      "group": "input",
+      "case": "first fragment with 942 payload bytes",
+      "expected": "Custom(102)",
+      "observed": "Custom(102)",
+      "pass": true,
+      "cu": 4024,
+      "bytes": 1198,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x66"
+    },
+    {
+      "group": "input",
+      "case": "fragment at offset 1",
+      "expected": "Custom(102)",
+      "observed": "Custom(102)",
+      "pass": true,
+      "cu": 4034,
+      "bytes": 1199,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x66"
+    },
+    {
+      "group": "input",
+      "case": "fragment flag value 2 (not a fragment, unknown tag)",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 61,
+      "bytes": 1199,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6d"
+    },
+    {
+      "group": "input",
+      "case": "unknown tag 0x02",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 25,
+      "bytes": 170,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6d"
+    },
+    {
+      "group": "input",
+      "case": "unknown tag 0x10",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 25,
+      "bytes": 170,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6d"
+    },
+    {
+      "group": "input",
+      "case": "unknown tag 0x1f",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 25,
+      "bytes": 170,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6d"
+    },
+    {
+      "group": "input",
+      "case": "unknown tag 0x30",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 28,
+      "bytes": 170,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6d"
+    },
+    {
+      "group": "input",
+      "case": "unknown tag 0x7f",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 28,
+      "bytes": 170,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6d"
+    },
+    {
+      "group": "input",
+      "case": "unknown tag 0xff",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 28,
+      "bytes": 170,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6d"
+    },
+    {
+      "group": "input",
+      "case": "tag 0x20 with a trailing byte",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 24,
+      "bytes": 171,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6d"
+    },
+    {
+      "group": "input",
+      "case": "tag 0x22 with a trailing byte",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 24,
+      "bytes": 171,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6d"
+    },
+    {
+      "group": "input",
+      "case": "tag 0x23 with a trailing byte",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 25,
+      "bytes": 171,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6d"
+    },
+    {
+      "group": "input",
+      "case": "tag 0x25 with a trailing byte",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 25,
+      "bytes": 171,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6d"
+    },
+    {
+      "group": "input",
+      "case": "tag 0x26 with a trailing byte",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 24,
+      "bytes": 171,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6d"
+    },
+    {
+      "group": "input",
+      "case": "tag 0x27 with a trailing byte",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 25,
+      "bytes": 171,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6d"
+    },
+    {
+      "group": "input",
+      "case": "tag 0x28 with a trailing byte",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 24,
+      "bytes": 171,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6d"
+    },
+    {
+      "group": "input",
+      "case": "tag 0x29 with a trailing byte",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 25,
+      "bytes": 171,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6d"
+    },
+    {
+      "group": "input",
+      "case": "tag 0x2a with a trailing byte",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 24,
+      "bytes": 171,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6d"
+    },
+    {
+      "group": "input",
+      "case": "tag 0x2b with a trailing byte",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 25,
+      "bytes": 171,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6d"
+    },
+    {
+      "group": "input",
+      "case": "tag 0x2c with a trailing byte",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 27,
+      "bytes": 171,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6d"
+    },
+    {
+      "group": "input",
+      "case": "tag 0x2d with a trailing byte",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 28,
+      "bytes": 171,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6d"
+    },
+    {
+      "group": "input",
+      "case": "UploadKey with a 1-byte payload",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 25,
+      "bytes": 171,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6d"
+    },
+    {
+      "group": "input",
+      "case": "Derive with 3 payload bytes",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 24,
+      "bytes": 173,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6d"
+    },
+    {
+      "group": "input",
+      "case": "Derive with 5 payload bytes",
+      "expected": "Custom(109)",
+      "observed": "Custom(109)",
+      "pass": true,
+      "cu": 24,
+      "bytes": 175,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x6d"
+    },
+    {
+      "group": "input",
+      "case": "Begin without accounts",
+      "expected": "NotEnoughAccountKeys",
+      "observed": "NotEnoughAccountKeys",
+      "pass": true,
+      "cu": 33,
+      "bytes": 170,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: insufficient account keys for instruction"
+    },
+    {
+      "group": "input",
+      "case": "Increment without accounts",
+      "expected": "NotEnoughAccountKeys",
+      "observed": "NotEnoughAccountKeys",
+      "pass": true,
+      "cu": 60,
+      "bytes": 170,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: insufficient account keys for instruction"
+    },
+    {
+      "group": "input",
+      "case": "Revoke without accounts",
+      "expected": "NotEnoughAccountKeys",
+      "observed": "NotEnoughAccountKeys",
+      "pass": true,
+      "cu": 63,
+      "bytes": 170,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: insufficient account keys for instruction"
+    },
+    {
+      "group": "input",
+      "case": "Activate without accounts",
+      "expected": "NotEnoughAccountKeys",
+      "observed": "NotEnoughAccountKeys",
+      "pass": true,
+      "cu": 59,
+      "bytes": 170,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: insufficient account keys for instruction"
+    },
+    {
+      "group": "input",
+      "case": "Cancel without accounts",
+      "expected": "NotEnoughAccountKeys",
+      "observed": "NotEnoughAccountKeys",
+      "pass": true,
+      "cu": 48,
+      "bytes": 170,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: insufficient account keys for instruction"
+    },
+    {
+      "group": "input",
+      "case": "CreateStage without accounts",
+      "expected": "NotEnoughAccountKeys",
+      "observed": "NotEnoughAccountKeys",
+      "pass": true,
+      "cu": 33,
+      "bytes": 170,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: insufficient account keys for instruction"
+    },
+    {
+      "group": "input",
+      "case": "CreateCounter without accounts",
+      "expected": "NotEnoughAccountKeys",
+      "observed": "NotEnoughAccountKeys",
+      "pass": true,
+      "cu": 33,
+      "bytes": 170,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: insufficient account keys for instruction"
+    },
+    {
+      "group": "input",
+      "case": "CloseStage without accounts",
+      "expected": "NotEnoughAccountKeys",
+      "observed": "NotEnoughAccountKeys",
+      "pass": true,
+      "cu": 34,
+      "bytes": 170,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: insufficient account keys for instruction"
+    },
+    {
+      "group": "input",
+      "case": "PrecomputeInit without accounts",
+      "expected": "NotEnoughAccountKeys",
+      "observed": "NotEnoughAccountKeys",
+      "pass": true,
+      "cu": 33,
+      "bytes": 170,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: insufficient account keys for instruction"
+    },
+    {
+      "group": "input",
+      "case": "Begin with a sixth account",
+      "expected": "NotEnoughAccountKeys",
+      "observed": "NotEnoughAccountKeys",
+      "pass": true,
+      "cu": 97,
+      "bytes": 400,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: insufficient account keys for instruction",
+      "note": "exact arity required"
+    },
+    {
+      "group": "input",
+      "case": "Derive count 0",
+      "expected": "Custom(87)",
+      "observed": "Custom(87)",
+      "pass": true,
+      "cu": 7349,
+      "bytes": 314,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x57"
+    },
+    {
+      "group": "input",
+      "case": "Derive count 17 (above the maximum of 16)",
+      "expected": "Custom(87)",
+      "observed": "Custom(87)",
+      "pass": true,
+      "cu": 7349,
+      "bytes": 314,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x57"
+    },
+    {
+      "group": "input",
+      "case": "Derive start + count beyond 37",
+      "expected": "Custom(87)",
+      "observed": "Custom(87)",
+      "pass": true,
+      "cu": 7358,
+      "bytes": 314,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x57"
+    },
+    {
+      "group": "input",
+      "case": "Derive start before the cursor",
+      "expected": "Custom(87)",
+      "observed": "Custom(87)",
+      "pass": true,
+      "cu": 7358,
+      "bytes": 314,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x57"
+    },
+    {
+      "group": "input",
+      "case": "Derive start after the cursor",
+      "expected": "Custom(87)",
+      "observed": "Custom(87)",
+      "pass": true,
+      "cu": 7358,
+      "bytes": 314,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x57"
+    },
+    {
+      "group": "input",
+      "case": "Derive start 65535",
+      "expected": "Custom(87)",
+      "observed": "Custom(87)",
+      "pass": true,
+      "cu": 7358,
+      "bytes": 314,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x57"
+    },
+    {
+      "group": "input",
+      "case": "Finalize before every task is derived",
+      "expected": "Custom(86)",
+      "observed": "Custom(86)",
+      "pass": true,
+      "cu": 7336,
+      "bytes": 310,
+      "log": "Program 8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR failed: custom program error: 0x56"
+    }
+  ],
+  "maxCu": 1400000,
+  "maxBytes": 1217
+}

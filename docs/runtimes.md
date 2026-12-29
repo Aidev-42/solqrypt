@@ -1,8 +1,15 @@
 # Runtimes: Node.js and WebAssembly
 
-Status: Milestone 4.2.1b. Experimental and not independently security-audited. The
-algorithms follow FIPS 203, 204 and 205; SolQrypt is not FIPS validated or certified and
-does not provide post-quantum protection for Solana accounts or wallets.
+Status: experimental public developer preview preparation.
+
+M6.6 accepted offline runtime and packaging validation for
+`0.1.0-preview.1`. Publication remains unauthorized.
+Historical results below refer to their named milestones and hosts.
+
+SolQrypt has not been independently security-audited.
+The algorithms follow FIPS 203, 204 and 205; SolQrypt is not
+FIPS validated or certified and does not provide post-quantum
+protection for Solana accounts or wallets.
 
 SolQrypt performs all cryptography in the Rust core. The TypeScript SDK contains no
 cryptographic implementation. It reaches the Rust core through one of two bindings
@@ -23,6 +30,28 @@ that expose the same interface:
 | `solqrypt-node`          | Node-API adapter (napi). No cryptographic logic.       | `deny`, see below |
 | `solqrypt-wasm`          | wasm-bindgen adapter. No cryptographic logic.          | `forbid`          |
 | core, backends, keystore | Unchanged cryptography and formats                     | `forbid`          |
+
+## Developer preview boundary
+
+M6.6 validated offline installations on Linux x64 glibc and
+Windows x64 MSVC, including automatic native package selection,
+WASM-only installations and Registry consumers.
+
+The validation used Node.js 26.14.0 on Linux and 26.15.1 on Windows,
+with npm 11.21.3. Microsoft Edge was used for the final Windows
+browser checks. This does not establish support across every
+declared Node.js version, browser, bundler or operating system.
+
+The SDK and Registry preview version is `0.1.0-preview.1`.
+The public preview packaging command stages the exact optional
+native dependencies without modifying the source SDK manifest.
+Local test archives remain private and use local integrity manifests.
+
+See [Developer Quick Start](developer-quickstart.md) and
+[Public Preview Packaging](public-preview-packaging.md).
+
+M6.3 private bundle evidence remains historical.
+HOLD DEVNET remains active.
 
 ## Capability levels
 
@@ -172,8 +201,7 @@ Only digests of shared secrets are compared.
 
 ## Package layout (Milestones 4.1.1, 4.1.2 and 4.1.3)
 
-`@solqrypt/sdk` stays `private` and is not published to npm. The package can be built and
-packed locally; its layout is:
+`@solqrypt/sdk` has a public preview packaging workflow, but npm publication remains pending. Private test archives remain separate. Its package layout is:
 
 | Subpath                     | Target                                                   | Notes                                                  |
 | --------------------------- | -------------------------------------------------------- | ------------------------------------------------------ |
@@ -199,10 +227,12 @@ packed locally; its layout is:
   (`scripts/private-test-pack.mjs`, used by `test:package` and `test:native-packages`).
   `prepack` guards the documented workflow; it is not an unbypassable boundary, because npm
   skips it with `--ignore-scripts`.
-- The SDK package does **not** contain the native addon: `native/` is not packed, and the SDK
-  declares no `optionalDependencies` and no install scripts. The addon is distributed as separate
-  platform packages (see "Native platform packages" below), which are generated locally and not
-  published.
+- The SDK package does **not** contain the native addon: `native/` is not packed.
+  The source SDK manifest declares no optional native dependencies.
+  The public preview packaging workflow adds both exact native package
+  versions to the staged SDK manifest. No installation lifecycle scripts
+  are introduced.
+
 - The package ships the repository's MIT `LICENSE` (a byte-identical copy, checked by the tests) and its own `README.md`.
   `npm run test:package` packs the SDK, installs the real tarball into a clean project and runs Node.js, TypeScript
   and Chrome consumers against it (run `npm run build` and `npm run build:wasm` first). No bundler is exercised.
@@ -218,7 +248,7 @@ packed locally; its layout is:
 | `./wasm/module` URL resolution in a bundler                                                                          | Implemented, not tested                                                    |
 | Browser run through the repository's own Chrome harness (not through the packed package)                             | Implemented and tested                                                     |
 | Native addon from locally generated platform packages (`npm run test:native-packages`)                               | Implemented and tested (Linux x64 glibc; Windows x64 MSVC, see below)      |
-| Publishing the SDK or the platform packages to npm                                                                   | Not available: all packages are `private`                                  |
+| Publishing the SDK or the platform packages to npm                                                                   | Prepared and validated offline; publication pending                        |
 | CommonJS                                                                                                             | Unsupported                                                                |
 
 ### Verification results
@@ -244,9 +274,7 @@ This document records no CI test counts or durations, because none were observed
 
 ### Native platform packages (Milestone 4.1.3)
 
-The native addon is shipped as one package per platform. These packages are `private`, are
-generated from an addon that was compiled beforehand, and are **not published**. Installing one
-compiles nothing and runs no script.
+The native addon is distributed as one package per supported platform, generated from an already compiled addon. Local test packages are private. The public preview packaging workflow generates public release candidates with release integrity manifests. Publication is pending. Installing one compiles nothing and runs no script.
 
 | Package                               | Platform                                      | Status                                                                                                                                                                       |
 | ------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -303,39 +331,25 @@ environment variable. On Linux the C library is detected explicitly (glibc or mu
 Node.js diagnostic report; musl and an undetermined library are refused. The generated manifests
 have `os` and `cpu` but no `libc` field, and npm's `libc` field is not used for selection.
 
-Because the platform packages are not published, the SDK manifest cannot list them as
-`optionalDependencies` yet (the install would fail with a 404). Until publication, a consumer
-installs the SDK tarball and the platform tarball together.
+The source SDK manifest intentionally contains no optional native
+dependencies. Public preview packaging adds the exact version of both
+supported native packages to the staged SDK manifest.
 
-#### Installing the SDK and the matching native package by hand
+#### Installing verified private test archives
 
-From a checkout, with the Rust toolchain installed, in a POSIX shell (on Windows, Git Bash; set the
-variables for your host first):
+The private SDK and matching native platform archives must be produced
+using the local integrity manifest and installed together from verified
+local files. Do not mix private local artifacts with public release
+artifacts.
 
-```sh
-TARBALLS="$PWD/../solqrypt-tarballs"   # a directory outside the repository
-PACKAGES="$PWD/../solqrypt-packages"   # created if missing; must not already hold this package
-TARGET=linux-x64-gnu                   # win32-x64-msvc on Windows
-ADDON=sdk/typescript/native/solqrypt-node.linux-x64.node   # solqrypt-node.win32-x64.node on Windows
+The public preview workflow and its required inputs are documented in
+[Public Preview Packaging](public-preview-packaging.md).
 
-npm ci
-npm run build && npm run build:wasm && npm run build:node
-mkdir -p "$TARBALLS"
-npm run pack:private-test -- "$TARBALLS"
-node scripts/make-platform-package.mjs --addon "$ADDON" --manifest sdk/typescript/native-integrity.json --out "$PACKAGES"
-(cd "$PACKAGES/sdk-native-$TARGET" && npm pack --pack-destination "$TARBALLS")
-```
+Without a matching native package, `loadNodeBackend()` rejects with
+`RUNTIME_UNAVAILABLE`. It does not silently select WebAssembly.
+Select `loadWasmBackend()` explicitly for WASM-only installations.
 
-In the consumer project, install both tarballs in one command (the platform package must match
-the host):
-
-```sh
-npm install --ignore-scripts "$TARBALLS/solqrypt-sdk-0.1.0-private-test-local.tgz" "$TARBALLS/solqrypt-sdk-native-$TARGET-0.1.0.tgz"
-```
-
-If the native package is missing, `loadNodeBackend()` rejects with `RUNTIME_UNAVAILABLE`
-and names the package to install. It does not use WebAssembly instead: call `loadWasmBackend`
-explicitly if that is what you want. Nothing is compiled during installation or at runtime.
+Public registry installation remains pending separate authorization.
 
 #### Linux glibc and musl
 
@@ -357,7 +371,7 @@ A clean machine without that runtime was not tested.
 Not verified for native packages: the glibc requirement on any distribution other than the build
 host, Windows on any machine other than the one tested (including a clean machine without
 development tools, so the Visual C++ runtime dependency is untested), macOS, musl, other
-architectures, Node.js versions other than 22 and 24 on Linux and 26.14.0 on Windows, and any bundler.
+architectures, Node.js versions other than those recorded in the historical and M6.6 validation evidence, and any bundler.
 This is experimental software that has not been independently audited and is not FIPS validated.
 
 #### Native integrity, Milestone 4.2.1b
@@ -407,7 +421,7 @@ Not verified: macOS, Windows CPU architectures other than x64, other Windows ver
 Windows machine (the Visual C++ runtime dependency of the addon is untested), Firefox, Safari, and
 loading `./wasm/module` through a bundler (the browser tests use a native import map).
 
-The SDK and the platform packages remain `private` and are not published. This is not a security
+The historical packages described in this verification subsection were private and unpublished. M6.6 subsequently accepted public preview packaging offline; npm publication remains pending. This is not a security
 audit and not a FIPS validation or certification, and the project is not production-ready.
 
 #### Local review

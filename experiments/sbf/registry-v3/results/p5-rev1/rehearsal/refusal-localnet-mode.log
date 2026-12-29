@@ -1,0 +1,1 @@
+REFUSED: deploy-devnet.sh deploys the Devnet build only; use --rehearsal-devnet-elf

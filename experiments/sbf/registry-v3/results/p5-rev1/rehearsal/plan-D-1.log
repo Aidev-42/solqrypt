@@ -1,0 +1,21 @@
+{
+  "state": "deployed",
+  "reasons": [],
+  "buffer": {
+    "address": "58bQeVgASL6NH1pVLNdsN2vxqkoPuVFnapH15wGXXu5s",
+    "exists": false,
+    "owner": null,
+    "authority": null,
+    "lamports": null,
+    "chunks": null
+  },
+  "program": {
+    "exists": true,
+    "programData": "HhP59Aa9JEh95LgvXCmyS3frm81ZcdfsUtbxcweFZz6J",
+    "sha256": "a1d075c4f141542213ae4b7e4dd15d5ee16aac16a4d8c64f196aec6951fb4324",
+    "upgradeAuthority": "8Fkf9KW6RqhdaVp9ApKcNGwfCpKjBextugAL5wtG5CGC"
+  },
+  "contextSlot": "3860"
+}
+next: recover-evidence if deploy-evidence.json is missing
+Nothing was changed.

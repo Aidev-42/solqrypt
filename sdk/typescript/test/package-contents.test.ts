@@ -275,9 +275,14 @@ describe('npm CLI resolution', () => {
 });
 
 describe('package manifest', () => {
-  it('stays private, ESM-only and without native distribution', () => {
+  it('declares the public preview policy and keeps the SDK ESM-only', () => {
     const manifest = readManifest(SDK_DIRECTORY);
-    expect(manifest.private).toBe(true);
+    expect(manifest.private).toBe(false);
+    expect(manifest).toHaveProperty('version', '0.1.0-preview.1');
+    expect(manifest).toHaveProperty('publishConfig', {
+      access: 'public',
+      tag: 'preview',
+    });
     expect(manifest.type).toBe('module');
     expect(manifest.optionalDependencies).toBeUndefined();
     expect(manifest.bin).toBeUndefined();
@@ -339,7 +344,7 @@ describe('packed files', () => {
     const readme = readFileSync(join(installed, 'README.md'), 'utf8')
       .replace(/\s+/g, ' ')
       .replace(/> /g, '');
-    expect(readme).toContain('Not published to npm');
+    expect(readme).toContain('Public developer preview');
     expect(readme).toContain('not been independently security-audited');
     expect(readme).toContain('not FIPS validated or certified');
     expect(readme).toContain('**not** currently protect Solana wallets');

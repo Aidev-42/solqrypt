@@ -1,6 +1,7 @@
 # Architecture
 
-Status: Milestone 4.2.1b. Experimental and not independently security-audited. This
+Status: experimental; M6.3 private local developer preview: local workflow demonstrated; final review pending.
+Not independently security-audited. This
 document describes boundaries. The runtime layers added in Milestone 2 and the SLH-DSA
 backend added in Milestone 3 are described in [runtimes.md](runtimes.md); the integrity
 verification of the Node.js native addon (Milestone 4.2.1b) is described in
@@ -25,6 +26,15 @@ certified.
 | `@solqrypt/sdk`   | none at runtime        | TypeScript types and validation   |
 
 Dependencies point towards the core. The core knows nothing about Solana.
+
+The implemented experimental registry is separate from the original
+`programs/quantum-verifier` proposal. `sdk/registry` draws ML-DSA-65 authorization
+from the selected SDK backend and uses `@solana/kit` for classical transaction
+encoding, signing and RPC. The sBPF v3 program in
+`experiments/sbf/registry-v3` controls its own application state. It does not
+replace Ed25519 transaction authorization or protect arbitrary wallet funds.
+See [Registry API guide](registry-api.md) and
+[Solana integration](solana-integration.md).
 
 ## Core module boundaries
 

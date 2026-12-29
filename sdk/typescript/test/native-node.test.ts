@@ -63,15 +63,26 @@ describe('native addon surface', () => {
     ]);
   });
 
-  it('reports the workspace version, which is the version of the SDK package', () => {
+  it('reports the SDK version shared by both runtime crates', () => {
     const sdk = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as {
       version: string;
     };
-    const cargo = readFileSync(new URL('../../../Cargo.toml', import.meta.url), 'utf8');
-    const workspaceVersion = /\[workspace\.package\][^[]*?\nversion\s*=\s*"([^"]+)"/.exec(
-      cargo,
-    )?.[1];
-    expect(workspaceVersion).toBe(sdk.version);
+
+    for (const runtime of ['node', 'wasm']) {
+      const cargo = readFileSync(
+        new URL(`../../../packages/${runtime}/Cargo.toml`, import.meta.url),
+        'utf8',
+      );
+      const packageSection = /^\[package\]\s*$([\s\S]*?)(?=^\[|(?![\s\S]))/m.exec(cargo)?.[1];
+      expect(packageSection).toBeDefined();
+
+      const crateName = /^name\s*=\s*"([^"]+)"\s*$/m.exec(packageSection ?? '')?.[1];
+      const crateVersion = /^version\s*=\s*"([^"]+)"\s*$/m.exec(packageSection ?? '')?.[1];
+
+      expect(crateName).toBe(`solqrypt-${runtime}`);
+      expect(crateVersion).toBe(sdk.version);
+    }
+
     expect(addon.nativeVersion()).toBe(sdk.version);
   });
 

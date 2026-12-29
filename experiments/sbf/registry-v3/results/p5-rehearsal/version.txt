@@ -1,0 +1,1 @@
+solana-cli 4.4.2 (src:1def29ed; feat:9fd5a0b5, client:Agave)

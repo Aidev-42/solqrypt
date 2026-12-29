@@ -1,0 +1,2 @@
+Feature                                      | Status                  | Activation Slot | Description
+B8JJXCy5amZyWG9r7EnUYLwzXSXTxG7GZ1qZ1qggo83g | active since epoch 0    | 0               | SIMD-0500: Disable deployment of SBPF v0, v1 and v2 programs

@@ -1,0 +1,2 @@
+FAIL: 154 transactions re-verified at finalized (single-program); 1 problems
+  deployment and scenario name different programs

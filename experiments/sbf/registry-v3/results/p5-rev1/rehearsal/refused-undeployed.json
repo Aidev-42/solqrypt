@@ -1,0 +1,64 @@
+{
+  "tool": "solqrypt-devnet-acceptance",
+  "version": 2,
+  "mode": "rehearsal-devnet-elf",
+  "cluster": "rehearsal-devnet-elf",
+  "network": "devnet",
+  "networkIdHex": "ce59db5080fc2c6d3bcf7ca90712d3c2e5e6c28f27f0dfbb9953bdb0894c03ab",
+  "endpointHost": "127.0.0.1:8899",
+  "genesisHash": "FArQtzeagnhjheP6EMhShVtK8rk63bWh7mLfcqGv6Pte",
+  "programId": "CMzG9TRHQXAuhFZ91FfSPAtpPsY5zUnc8Xwafwx6rYwQ",
+  "programExplorer": null,
+  "programSha256": "a1d075c4f141542213ae4b7e4dd15d5ee16aac16a4d8c64f196aec6951fb4324",
+  "backend": "native",
+  "allowLandedFailures": false,
+  "commitment": "finalized",
+  "refused": "D1 not ready: program ID state unused: acceptance needs exactly this build",
+  "gates": {
+    "D1 cluster": {
+      "pass": false,
+      "detail": {
+        "genesis": "FArQtzeagnhjheP6EMhShVtK8rk63bWh7mLfcqGv6Pte",
+        "blockers": ["program ID state unused: acceptance needs exactly this build"],
+        "checks": [
+          {
+            "id": "genesis-hash",
+            "status": "pass",
+            "detail": {
+              "genesis": "FArQtzeagnhjheP6EMhShVtK8rk63bWh7mLfcqGv6Pte",
+              "expected": "a local validator"
+            }
+          },
+          {
+            "id": "cluster-version",
+            "status": "pass",
+            "detail": {
+              "version": "4.4.2"
+            }
+          },
+          {
+            "id": "feature-simd-0500",
+            "status": "pass",
+            "detail": {
+              "active": true,
+              "slot": "0",
+              "contextSlot": "3863",
+              "note": "sBPF v3 is required for deployment; the Devnet build is sBPF v3"
+            }
+          },
+          {
+            "id": "feature-transaction-v1",
+            "status": "info",
+            "detail": {
+              "active": true,
+              "slot": "0",
+              "note": "the client sends legacy transactions only (E10)"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "transactions": [],
+  "simulations": []
+}

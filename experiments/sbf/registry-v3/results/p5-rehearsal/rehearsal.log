@@ -1,0 +1,17 @@
+identities
+local balance deployer: 10 SOL
+local balance owner-a: 10 SOL
+local balance relayer: 10 SOL
+local balance owner-b: 10 SOL
+preflight (rehearsal)
+deployment gates
+PASS gate mainnet-url refused: REFUSED: the URL names Mainnet
+PASS gate localnet-binary refused: REFUSED: this is the localnet build; it is never deployed to Devnet
+PASS gate no-approval refused: REFUSED: approval requires an interactive terminal
+PASS gate devnet-mode-on-local refused: REFUSED: Devnet requires an https URL
+approved rehearsal deployment of the Devnet build
+PASS preflight recognises the deployed Devnet build
+PASS gate repeated-deploy refused: REFUSED: program ID FWyyhBSdBmN2WeWamMFv1RhY9gnRxL4KLXgSTRg5HNd2 already exists; this script performs first deployments only
+localnet build for the scenario rehearsal (the Devnet build binds the Devnet network id)
+acceptance scenario (rehearsal, finalized, landed failures allowed)
+rehearsal finished: status 0 (0 = every step and gate as expected)

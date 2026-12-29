@@ -1,0 +1,20 @@
+== 1 Agave CLI
+solana-cli 4.4.2 (src:1def29ed; feat:9fd5a0b5, client:Agave)
+== 2 URL
+== 3 genesis hash
+genesis accepted for rehearsal-devnet-elf
+FArQtzeagnhjheP6EMhShVtK8rk63bWh7mLfcqGv6Pte
+== 4 binary
+a1d075c4f141542213ae4b7e4dd15d5ee16aac16a4d8c64f196aec6951fb4324  registry-v3-devnet.so (95280 bytes, sBPF v3)
+== 5 keys
+deployer 3pc2nrwXgpiuxJWH8wY1rzA95KwuvyzwpiQDEhSXfQtg; upgrade authority j8a8ZBqTLT3otEcmF6TfGxdEenFKtUH8Txeu3AgnR9F; program CMzG9TRHQXAuhFZ91FfSPAtpPsY5zUnc8Xwafwx6rYwQ; buffer EQzRK61pT9EQLX7TM1NJxDjjLmQo5F2cqmk7k48Sz1tv
+== 6 preflight
+preflight 2026-12-23T09:56:08.784Z: ready for deploy
+== 7 chain state
+== 8 approval
+About to deploy registry-v3-devnet.so (a1d075c4f141542213ae4b7e4dd15d5ee16aac16a4d8c64f196aec6951fb4324) as CMzG9TRHQXAuhFZ91FfSPAtpPsY5zUnc8Xwafwx6rYwQ
+  cluster rehearsal-devnet-elf at 127.0.0.1:8899 (genesis FArQtzeagnhjheP6EMhShVtK8rk63bWh7mLfcqGv6Pte), upgrade authority j8a8ZBqTLT3otEcmF6TfGxdEenFKtUH8Txeu3AgnR9F, fee payer 3pc2nrwXgpiuxJWH8wY1rzA95KwuvyzwpiQDEhSXfQtg, buffer EQzRK61pT9EQLX7TM1NJxDjjLmQo5F2cqmk7k48Sz1tv
+deployment intent recorded in /home/claude/m56/p5r1runs/val/rehearsal/deploy-C/deploy-intent.json
+== deploy
+Deployment failed (raw CLI output withheld). Inspect and recover with:
+  bash sdk/registry/devnet/cleanup-devnet.sh plan --keys /tmp/tmp.fMbOcsD6IF/keys/C --intent /home/claude/m56/p5r1runs/val/rehearsal/deploy-C/deploy-intent.json

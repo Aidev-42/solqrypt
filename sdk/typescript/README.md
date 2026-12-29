@@ -2,7 +2,7 @@
 
 TypeScript SDK for SolQrypt, an experimental post-quantum security toolkit for Solana.
 
-> **Status: experimental. Not published to npm.** This package is marked `private`. It has
+> **Status: experimental. Public developer preview.** This package has
 > not been independently security-audited and is not FIPS validated or certified. It does
 > **not** currently protect Solana wallets, accounts or transactions against quantum
 > attacks: Solana transactions are still authorized with Ed25519 signatures.
@@ -26,16 +26,51 @@ The package is ESM only. CommonJS is not supported.
 
 The declarations do not need the DOM library or the Node.js type definitions.
 
+## Installation
+
+For a published preview, install the exact preview version:
+
+    npm install @solqrypt/sdk@0.1.0-preview.1
+
+The public preview distribution declares the two matching native platform packages
+as pinned optional dependencies. Supported hosts can install their native package
+automatically. To install only the SDK and its WebAssembly runtime:
+
+    npm install --omit=optional @solqrypt/sdk@0.1.0-preview.1
+
+The commands above require the preview to be available from the npm registry.
+For offline evaluation, use the reviewed local tarballs instead. Private local
+test archives are separate from the public preview and must not be published.
+
 ## Usage
 
-```ts
+The following ESM example is for Node.js with the SDK installed.
+It reads the installed WASM module and makes no RPC or remote fetch:
+
+```js
+import { readFile } from 'node:fs/promises';
 import { loadWasmBackend } from '@solqrypt/sdk/wasm';
 import * as glue from '@solqrypt/sdk/wasm/glue';
 
-// `wasm` is a URL to fetch, the module bytes or a compiled module.
+const wasm = await readFile(new URL(import.meta.resolve('@solqrypt/sdk/wasm/module')));
 const backend = await loadWasmBackend({ glue, wasm });
 const scheme = await backend.signatureScheme('ML-DSA-65');
+const keyPair = await scheme.generateKeyPair();
+try {
+  const message = new TextEncoder().encode('SolQrypt local SDK example');
+  const signature = await scheme.sign(keyPair.privateKey, message);
+  await scheme.verify(keyPair.publicKey, message, signature);
+  console.log(backend.runtime, 'verified');
+} finally {
+  keyPair.privateKey.destroy();
+}
 ```
+
+For the native runtime, explicitly load `loadNodeBackend()` from
+`@solqrypt/sdk/node` instead, with the matching local native platform package
+installed. There is no automatic WASM fallback. Verification resolves on success
+and rejects on failure. See the repository's `docs/developer-quickstart.md` for
+the historical private preview workflow. M6.6 validated offline installed-package consumers on Linux x64 and Windows x64, including native/WASM interoperability.
 
 Calls return Promises, but the work is synchronous and runs on the calling thread
 (WebAssembly: every operation, including the Keystore's 64 MiB Argon2id derivation). In a
@@ -43,29 +78,25 @@ browser, call these operations from a Web Worker.
 
 ## Limitations
 
-- **Not installable from npm.** Publication is unavailable: this package and the native
-  platform packages are `private` and unpublished. Manual installation from locally generated
-  tarballs is supported and documented in `docs/runtimes.md`: build the package from the
-  repository (`npm run build`, `npm run build:wasm`, `npm run build:node`), pack it as a private
-  test package with `npm run pack:private-test -- OUTPUT_DIRECTORY` (a directory of your choice) (`npm pack` itself
-  accepts only a release integrity manifest), generate the platform package with
-  `node scripts/make-platform-package.mjs --manifest sdk/typescript/native-integrity.json`, and
-  install both tarballs together.
-- **No native addon in the package.** The addon is distributed as separate, private platform
-  packages (`@solqrypt/sdk-native-linux-x64-gnu` and `@solqrypt/sdk-native-win32-x64-msvc`) that
-  are generated locally and not published. `@solqrypt/sdk/node` uses an installed platform
-  package, otherwise (with a local integrity manifest only) a development build from the
-  repository, otherwise it fails with `RUNTIME_UNAVAILABLE`. Whatever its source, including an
-  explicit `addonPath`, the addon must match the size and SHA-256 that the SDK's own
-  `native-integrity.json` pins for the host before it is loaded; on Windows its directory must
-  also pass a directory check. This check is not atomic with loading, trusts the SDK's own files,
-  and cannot control how the operating system resolves the addon's dependencies (see the
-  repository's `docs/native-integrity.md`). It never falls back to WebAssembly. The SDK declares no
-  `optionalDependencies`. The platform package and the addon must have exactly the version of
-  the SDK, otherwise loading fails with `RUNTIME_UNAVAILABLE`; this detects mismatched builds and
-  is not an integrity check. A relative `addonPath` is resolved against `process.cwd()`. See
-  `docs/runtimes.md` for the manual installation steps.
-- **Platforms.** The native platform package is verified on Linux x64 with glibc (Node.js 22
+- **Native distribution.** The SDK includes WebAssembly but does not contain a native addon.
+  The public preview uses separate optional platform packages:
+  @solqrypt/sdk-native-linux-x64-gnu and @solqrypt/sdk-native-win32-x64-msvc.
+  Local private test packages require explicit installation of their matching platform package.
+- **Native integrity.** The Node.js entry point uses an installed platform package or,
+  with a local integrity manifest only, a development build from the repository.
+  A release integrity manifest does not authorize the development-build fallback.
+  Whatever its source, including an explicit addonPath, the addon must match the
+  size and SHA-256 pinned by the SDK's own native-integrity.json before loading.
+  Windows also applies directory checks. This verification is not atomic with loading,
+  trusts the SDK files and cannot control operating-system dependency resolution.
+  See docs/native-integrity.md in the repository.
+  The SDK and platform package versions must match exactly. A relative addonPath is
+  resolved against process.cwd(). Missing or unusable native packages fail with
+  RUNTIME_UNAVAILABLE; the loader never automatically falls back to WebAssembly.
+- **Security and release scope.** M6.6 accepted offline preview packaging and local
+  validation, not public registry availability, independent security auditing,
+  FIPS certification or production readiness. Do not use SolQrypt to protect real assets.
+- **Platforms (historical verification).** The native platform package was verified on Linux x64 with glibc (Node.js 22
   and 24) and, as reported by the maintainer, on one Windows x64 machine with the MSVC target
   (Node.js 26.14.0): the SDK and the platform tarball installed together and the native backend
   loaded from the installed package on both. The WebAssembly backend was exercised in Chrome 158
@@ -73,7 +104,7 @@ browser, call these operations from a Web Worker.
   newer; this is a property of that binary, not a general Linux requirement. Not verified:
   macOS, Linux musl (refused), other CPU architectures, Firefox, Safari, bundler loading of
   `@solqrypt/sdk/wasm/module`, and Windows on a clean machine without the Visual C++ runtime.
-- **API stability.** The API may change before a first release.
+- **API stability.** The experimental preview API may change without compatibility guarantees.
 - **Test vectors.** Official NIST/ACVP known-answer test vectors are not part of the test
   suite.
 

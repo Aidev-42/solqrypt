@@ -1,0 +1,9 @@
+$ cleanup-devnet.sh close-buffer --keys <dir> <buffer>   (no deploy-evidence.json exists after an interrupted deployment)
+exit 1
+$ recovery metadata written before the deployment by the original deploy-devnet.sh
+none: nothing is recorded before 'solana program deploy' runs (DEFECT F13)
+$ advice the original prints after a failed deployment
+167:    echo "resume with the same command or close it with cleanup-devnet.sh close-buffer $buffer." >&2
+$ original deploy-devnet.sh refuses an existing evidence directory and has no resume path
+61:[[ ! -e $evidence ]] || fail "use a new evidence directory"
+occurrences of --resume: 0 (DEFECT F13: the same command refuses the existing evidence directory)

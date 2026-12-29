@@ -1,0 +1,88 @@
+--- S0 connection and program checks
+PASS [S0 connection and program checks] (real) client created (localnet genesis, loader-v3 program, ProgramData SHA-256)
+PASS [S0 connection and program checks] (real) wrong expected ProgramData SHA-256 → PROGRAM_MISMATCH
+PASS [S0 connection and program checks] (real) rent queried from the validator
+--- S1 enrollment and activation
+PASS [S1 enrollment and activation] (real) identity 1: ACTIVE, sequence 1, on-chain key digest = digest of our ML-DSA-65 key
+PASS [S1 enrollment and activation] (real) identity 1: one ML-DSA signature (proof of possession)
+PASS [S1 enrollment and activation] (real) identity 1: activation observed in a coherent snapshot
+PASS [S1 enrollment and activation] (real) identity 2: ACTIVE, sequence 1, on-chain key digest = digest of our ML-DSA-65 key
+PASS [S1 enrollment and activation] (real) identity 2: one ML-DSA signature (proof of possession)
+PASS [S1 enrollment and activation] (real) identity 2: activation observed in a coherent snapshot
+PASS [S1 enrollment and activation] (real) identity 3: ACTIVE, sequence 1, on-chain key digest = digest of our ML-DSA-65 key
+PASS [S1 enrollment and activation] (real) identity 3: one ML-DSA signature (proof of possession)
+PASS [S1 enrollment and activation] (real) identity 3: activation observed in a coherent snapshot
+--- S2 proof of possession enforced by the program
+PASS [S2 proof of possession enforced by the program] (real) activation with a signature from another key → INVALID_SIGNATURE
+PASS [S2 proof of possession enforced by the program] (real) identity stays PENDING_PROOF
+PASS [S2 proof of possession enforced by the program] (real) the same proof submitted as a landed transaction → INVALID_SIGNATURE on the ledger
+PASS [S2 proof of possession enforced by the program] (real) cancellation returns key and precomputation rent exactly (minus the fee)
+PASS [S2 proof of possession enforced by the program] (real) identity EMPTY with generation 1 after cancellation
+--- S3 counter and repeated increments
+PASS [S3 counter and repeated increments] (real) increment 1: confirmed, nonce 1, counter 1 observed
+PASS [S3 counter and repeated increments] (real) increment 2: confirmed, nonce 2, counter 2 observed
+PASS [S3 counter and repeated increments] (real) increment 3: confirmed, nonce 3, counter 3 observed
+PASS [S3 counter and repeated increments] (real) increment 4: confirmed, nonce 4, counter 4 observed
+PASS [S3 counter and repeated increments] (real) increment 5: confirmed, nonce 5, counter 5 observed
+PASS [S3 counter and repeated increments] (real) increment 6: confirmed, nonce 6, counter 6 observed
+PASS [S3 counter and repeated increments] (real) increment 7: confirmed, nonce 7, counter 7 observed
+PASS [S3 counter and repeated increments] (real) increment 8: confirmed, nonce 8, counter 8 observed
+PASS [S3 counter and repeated increments] (real) increment 9: confirmed, nonce 9, counter 9 observed
+PASS [S3 counter and repeated increments] (real) increment 10: confirmed, nonce 10, counter 10 observed
+PASS [S3 counter and repeated increments] (real) on-chain counter 10, last nonce 10, sequence 11
+PASS [S3 counter and repeated increments] (real) authorizer signed 11 times (1 proof + 10 increments)
+--- S4 concurrent clients and independent relayers
+PASS [S4 concurrent clients and independent relayers] (real) every confirmed outcome consumed a distinct nonce
+PASS [S4 concurrent clients and independent relayers] (real) on-chain counter = number of confirmed outcomes (no duplicate or lost effect)
+PASS [S4 concurrent clients and independent relayers] (real) each client signed at most once per call
+PASS [S4 concurrent clients and independent relayers] (real) only documented outcomes (confirmed, consumed-externally, rejected, STALE_AUTHORIZATION)
+--- S5 real getMultipleAccounts observations
+PASS [S5 real getMultipleAccounts observations] (real) every observed outcome: context slot ≥ confirmed slot and coherent under the state machine
+PASS [S5 real getMultipleAccounts observations] (real) getMultipleAccounts returns both accounts at one context slot, equal to single reads
+PASS [S5 real getMultipleAccounts observations] (real) the client read its post-confirmation observations with getMultipleAccounts
+--- S6 replay rejection
+PASS [S6 replay rejection] (real) explicit prepare / sign / submit: confirmed
+PASS [S6 replay rejection] (real) client: resubmitting the consumed authorization → consumed-externally, nothing signed or sent
+PASS [S6 replay rejection] (real) program: the accepted authorization staged again and submitted → NONCE_MISMATCH
+PASS [S6 replay rejection] (real) program: the old signature under the current nonce uploads, then verification fails (INVALID_SIGNATURE)
+PASS [S6 replay rejection] (real) counter unchanged by the replays
+--- S7 expired authorization
+PASS [S7 expired authorization] (real) client: submitting after expiry → STALE_AUTHORIZATION, nothing sent
+PASS [S7 expired authorization] (real) program: the fully staged authorization after its expiry slot → EXPIRED
+PASS [S7 expired authorization] (real) counter unchanged
+--- S8 invalid ML-DSA signature
+PASS [S8 invalid ML-DSA signature] (real) a corrupted ML-DSA-65 signature → rejected INVALID_SIGNATURE
+PASS [S8 invalid ML-DSA signature] (real) counter unchanged; one signature
+PASS [S8 invalid ML-DSA signature] (real) the staged corrupted signature submitted as a landed transaction → INVALID_SIGNATURE on the ledger
+--- S9 interrupted uploads and recovery
+PASS [S9 interrupted uploads and recovery] (client-interruption) enrollment stopped after 5 confirmed transactions (ABORTED)
+PASS [S9 interrupted uploads and recovery] (client-interruption) a new client resumes from chain state and activates
+PASS [S9 interrupted uploads and recovery] (client-interruption) one proof signature in total (interrupted before the proof)
+PASS [S9 interrupted uploads and recovery] (client-interruption) staging stopped after 2 of 4 fragments
+PASS [S9 interrupted uploads and recovery] (client-interruption) resumed at the byte-identical prefix: only fragments 3/4 and 4/4 re-sent, then confirmed
+--- S10 ambiguous transaction reconciliation
+PASS [S10 ambiguous transaction reconciliation] (injected-fault) (a) withheld operation → ambiguous
+PASS [S10 ambiguous transaction reconciliation] (injected-fault) (a) resolve(): confirmed with the late-landed signature; observation unavailable (F4); nothing sent
+PASS [S10 ambiguous transaction reconciliation] (injected-fault) (a) one ML-DSA signature for the operation
+PASS [S10 ambiguous transaction reconciliation] (injected-fault) (b) lost send response → confirmed through status polling, one signature
+PASS [S10 ambiguous transaction reconciliation] (injected-fault) (c) withheld until expiry → rebuilt with the same ML-DSA signature and confirmed; the withheld transaction never landed
+PASS [S10 ambiguous transaction reconciliation] (injected-fault) (d) F1: confirmed with receipt when post-confirmation reads fail (observation unavailable)
+PASS [S10 ambiguous transaction reconciliation] (real) on-chain counter = confirmed increments of this identity
+--- S11 revocation and terminal state
+PASS [S11 revocation and terminal state] (real) revocation confirmed; REVOKED observed in a coherent snapshot
+PASS [S11 revocation and terminal state] (real) program: an increment staged before the revocation → INVALID_STATE
+PASS [S11 revocation and terminal state] (real) client: increment after revocation → REVOKED, nothing signed or sent
+PASS [S11 revocation and terminal state] (real) client: re-enrollment of a revoked identity refused
+--- S12 rent recovery and account lifecycle
+PASS [S12 rent recovery and account lifecycle] (real) closeRevoked returns key + precomputation rent exactly (minus the fee)
+PASS [S12 rent recovery and account lifecycle] (real) key and precomputation accounts closed; identity kept as a REVOKED tombstone
+PASS [S12 rent recovery and account lifecycle] (real) closeStage returns the stage rent exactly to each relayer
+PASS [S12 rent recovery and account lifecycle] (real) identity and counter accounts remain (no instruction closes them; rent measured)
+--- S13 no duplicate effects or re-signing
+PASS [S13 no duplicate effects or re-signing] (real) identity GT15qfF6mjkg2FXf18EdUGk51PCc9vX7dLFWL4o2777a: counter = confirmed increments; sequence = 1 + confirmed operations
+PASS [S13 no duplicate effects or re-signing] (real) no confirmed operation reported twice
+PASS [S13 no duplicate effects or re-signing] (real) receipt accounting: every confirmed outcome has exactly one client receipt; receipts are distinct
+PASS [S13 no duplicate effects or re-signing] (real) final receipt verification: one status per signature (response count = request count)
+PASS [S13 no duplicate effects or re-signing] (real) final receipt verification: every successful operation landed without error at confirmed or finalized commitment
+PASS [S13 no duplicate effects or re-signing] (real) final receipt verification: every low-level transaction landed at confirmed or finalized commitment with exactly its recorded result (error code, program error code, instruction index)
+73/73 checks passed in 190 s

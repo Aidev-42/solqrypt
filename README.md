@@ -2,7 +2,8 @@
 
 An open-source post-quantum security toolkit for the Solana ecosystem.
 
-> **Status: experimental (Milestone 4.2.1b). Not independently security-audited.**
+> **Status: experimental developer preview (0.1.0-preview.1).**
+> Not independently security-audited.
 > SolQrypt performs real ML-DSA-65 and SLH-DSA (all 12 FIPS 205 variants) signing
 > and ML-KEM-768 key encapsulation through established libraries, from Rust, from
 > Node.js (native addon) and from browsers (WebAssembly). The algorithms follow
@@ -10,6 +11,22 @@ An open-source post-quantum security toolkit for the Solana ecosystem.
 > certified**. It does **not** provide post-quantum protection for Solana accounts
 > or wallets, and it must not be used for security purposes before an independent
 > review.
+
+## Start here
+
+- [Developer Quick Start](docs/developer-quickstart.md): offline SDK use, private
+  installation and the demonstrated local-only registry preview.
+- [Registry API guide](docs/registry-api.md): application-level ML-DSA-65
+  authorization, explicit network binding and operation outcomes.
+- [Runtime and packaging notes](docs/runtimes.md): runtime selection, platform
+  limits and historical validation.
+
+The Rev8 native Devnet Alpha (M5.6) was closed after its recorded acceptance
+and independent evidence review on 2026-12-26. M6.1 and M6.2 were subsequently
+accepted for limited local use: the evidence verifier's cluster policy and raw
+terminal journal records were corrected. The M6 source has not been exercised
+on public Devnet. M6.3 demonstrated the private installed-package workflow on WSL2 with Node-native and WASM-on-Node, including the registry lifecycle on two disposable local validators. M6.6 subsequently accepted runtime validation, offline preview packaging and local integration on Linux and Windows. Publication requires separate authorization. HOLD DEVNET remains active. Earlier A9 full-suite
+exceptions remain open. No result here establishes production readiness.
 
 ## Project vision
 
@@ -35,6 +52,9 @@ financial functionality.
   native code; see [docs/native-integrity.md](docs/native-integrity.md) for the trust model and
   its limits.
 - A CLI that lists known algorithms and generates keys for all of them.
+- An experimental ML-DSA-65 application-level key registry (sBPF v3) and its
+  TypeScript client, with localnet and Devnet profiles. See
+  [sdk/registry/README.md](sdk/registry/README.md).
 - Tests, linting and CI configuration.
 
 | Algorithm identifier | Standard | Purpose           | Implemented |
@@ -79,7 +99,11 @@ bytes (`-256f`), see [docs/architecture.md](docs/architecture.md).
                      @solqrypt/sdk/node      @solqrypt/sdk/wasm
                                └──── @solqrypt/sdk (TypeScript, no cryptography) ────┘
 
- programs/quantum-verifier: documentation only
+ @solqrypt/registry --> @solqrypt/sdk (authorization backend)
+                   --> @solana/kit (classical transaction layer)
+                   --> experimental registry-v3 program (application state)
+
+ programs/quantum-verifier: original proposal, documentation only
 ```
 
 The TypeScript SDK contains no cryptographic implementation: both entry points
@@ -92,25 +116,27 @@ See [docs/architecture.md](docs/architecture.md),
 
 ## Repository structure
 
-| Path                        | Contents                                            |
-| --------------------------- | --------------------------------------------------- |
-| `packages/core`             | `solqrypt-core`: identifiers and interfaces         |
-| `packages/backend-fips204`  | ML-DSA-65 backend (FIPS 204)                        |
-| `packages/backend-fips203`  | ML-KEM-768 backend (FIPS 203)                       |
-| `packages/backend-fips205`  | SLH-DSA backend, 12 variants (FIPS 205)             |
-| `packages/keystore`         | Keystore v1: Argon2id and AES-256-GCM               |
-| `packages/runtime`          | `solqrypt-runtime`: facade shared by bindings       |
-| `packages/node`             | `solqrypt-node`: Node.js native addon (napi)        |
-| `packages/wasm`             | `solqrypt-wasm`: WebAssembly bindings               |
-| `packages/solana`           | `solqrypt-solana`: runtime limits                   |
-| `packages/cli`              | `solqrypt-cli`: the `solqrypt` binary               |
-| `sdk/typescript`            | `@solqrypt/sdk` (not published)                     |
-| `programs/quantum-verifier` | Reserved for a future on-chain program              |
-| `scripts`                   | Addon and WebAssembly builds, browser tests, checks |
-| `tests`                     | Fixtures shared across languages                    |
-| `benchmarks`, `examples`    | Reserved                                            |
-| `docs`                      | Architecture, Solana analysis, decision records     |
-| `.github`                   | CI workflows and Dependabot                         |
+| Path                          | Contents                                            |
+| ----------------------------- | --------------------------------------------------- |
+| `packages/core`               | `solqrypt-core`: identifiers and interfaces         |
+| `packages/backend-fips204`    | ML-DSA-65 backend (FIPS 204)                        |
+| `packages/backend-fips203`    | ML-KEM-768 backend (FIPS 203)                       |
+| `packages/backend-fips205`    | SLH-DSA backend, 12 variants (FIPS 205)             |
+| `packages/keystore`           | Keystore v1: Argon2id and AES-256-GCM               |
+| `packages/runtime`            | `solqrypt-runtime`: facade shared by bindings       |
+| `packages/node`               | `solqrypt-node`: Node.js native addon (napi)        |
+| `packages/wasm`               | `solqrypt-wasm`: WebAssembly bindings               |
+| `packages/solana`             | `solqrypt-solana`: runtime limits                   |
+| `packages/cli`                | `solqrypt-cli`: the `solqrypt` binary               |
+| `sdk/typescript`              | `@solqrypt/sdk` (experimental preview)              |
+| `sdk/registry`                | Experimental `@solqrypt/registry` preview client    |
+| `experiments/sbf/registry-v3` | Experimental sBPF v3 registry program and reports   |
+| `programs/quantum-verifier`   | Reserved for a future on-chain program              |
+| `scripts`                     | Addon and WebAssembly builds, browser tests, checks |
+| `tests`                       | Fixtures shared across languages                    |
+| `benchmarks`, `examples`      | Reserved                                            |
+| `docs`                        | Architecture, Solana analysis, decision records     |
+| `.github`                     | CI workflows and Dependabot                         |
 
 ## Technology stack
 
@@ -137,7 +163,11 @@ npm ci
 cargo install cargo-deny --locked
 ```
 
-The Solana CLI and SDK are not required yet.
+The Solana CLI is not required for offline SDK operations. The experimental
+registry's local validator workflow additionally requires the pinned Agave and
+platform tools; see the [Developer Quick Start](docs/developer-quickstart.md).
+The general development commands above are not an instruction to fetch new
+dependencies or contact public networks during restricted offline validation.
 
 ## Build and test
 
@@ -184,24 +214,26 @@ binaries are not claimed.
 
 Later items are proposals, each subject to approval.
 
-| Milestone | Scope                                                                                       | Status                               |
-| --------- | ------------------------------------------------------------------------------------------- | ------------------------------------ |
-| 1         | Foundation and repository architecture                                                      | Delivered                            |
-| 2         | Cross-platform SDK: Node.js native addon and WebAssembly; ML-DSA-65 and ML-KEM-768 backends | Delivered                            |
-| 3         | SLH-DSA: all 12 variants in the Rust backend, TypeScript SDK and CLI (ML-KEM is in M2)      | Implemented (M3.3)                   |
-| 4         | TypeScript bindings to the Rust core                                                        | Implemented in M2; SDK not published |
-| 5         | On-chain verification research on local validator and devnet                                | Proposed                             |
+| Milestone | Scope                                                                                       | Status                                          |
+| --------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| 1         | Foundation and repository architecture                                                      | Delivered                                       |
+| 2         | Cross-platform SDK: Node.js native addon and WebAssembly; ML-DSA-65 and ML-KEM-768 backends | Delivered                                       |
+| 3         | SLH-DSA: all 12 variants in the Rust backend, TypeScript SDK and CLI (ML-KEM is in M2)      | Implemented (M3.3)                              |
+| 4         | TypeScript bindings to the Rust core                                                        | Implemented in M2; npm publication pending      |
+| 5         | On-chain verification research on local validator and Devnet                                | Experimental registry; Rev8 native Alpha closed |
+| 6         | Local evidence hardening and developer preview                                              | M6.6 local acceptance complete                  |
+| 7         | Public developer preview release                                                            | In preparation; publication not authorized      |
 
 Milestone 4 ("TypeScript bindings to the Rust core") has no separate scope definition
 in this repository beyond that roadmap line. Its binding work was implemented as part of
 Milestone 2: the Node.js native addon and the WebAssembly module over the shared Rust
 runtime, and the `@solqrypt/sdk/node` and `@solqrypt/sdk/wasm` entry points
 (see [ADR 0006](docs/adr/0006-runtimes.md) and [docs/runtimes.md](docs/runtimes.md)).
-What is not done: `@solqrypt/sdk` is private and not published to npm, and no Milestone 4
+What is not done: the public preview has not been published to npm, and no Milestone 4
 acceptance criteria are recorded. The row is therefore marked as implemented in
 Milestone 2, with the open items above, rather than as a separately delivered milestone.
 
-### Verification status (Milestone 3.3)
+### Historical verification status (Milestone 3.3)
 
 Results are listed separately by where they were obtained. Local counts and GitHub
 Actions results are different measurements and must not be mixed. See

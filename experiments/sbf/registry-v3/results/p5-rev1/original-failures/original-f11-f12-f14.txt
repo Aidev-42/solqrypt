@@ -1,0 +1,9 @@
+F11 ok     native: localnet activation message signed (3309 bytes)
+F11 DEFECT native: Devnet activation message refused: AUTHORIZER_REFUSED: message for another network
+F11 ok     wasm: localnet activation message signed (3309 bytes)
+F11 DEFECT wasm: Devnet activation message refused: AUTHORIZER_REFUSED: message for another network
+F12 DEFECT runPreflight with empty roles and a mocked RPC: status ready
+F12 DEFECT program-ID read error is not a check result: runPreflight threw (503 Service Unavailable)
+F14 DEFECT verifyTransactions with an empty transaction list: 0 mismatches
+F14 DEFECT a transaction recorded without slot, fee or compute units: 0 mismatches
+original P5: 6 defects reproduced

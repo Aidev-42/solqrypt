@@ -6,7 +6,8 @@
 //   node scripts/make-platform-package.mjs --list-targets
 //
 // The package contains only the compiled addon, a package.json that identifies the platform,
-// the MIT LICENSE and a README. It is `private`: nothing here publishes it. The addon is built
+// the MIT LICENSE and a README. Packages are private by default; an explicit public preview
+// requires release integrity. Nothing here publishes a package. The addon is built
 // by `npm run build:node` (or by the release build) and is never compiled by this script or by a
 // consumer.
 //
@@ -141,9 +142,13 @@ export function createPlatformPackage({
   outDirectory,
   manifestPath,
   release = false,
+  publicPreview = false,
   io = nodeFileIo,
   fs = defaultPackageFs,
 }) {
+  if (publicPreview && !release) {
+    throw new Error('public preview requires release integrity');
+  }
   const target = PLATFORM_TARGETS.find((candidate) => candidate.id === targetId);
   if (target === undefined) {
     throw new Error(
@@ -167,6 +172,9 @@ export function createPlatformPackage({
 
   const sdk = JSON.parse(readFileSync(join(root, 'sdk', 'typescript', 'package.json'), 'utf8'));
   const sdkVersion = readSdkVersion();
+  if (publicPreview && (sdkVersion !== '0.1.0-preview.1' || sdk.private !== false)) {
+    throw new Error('public preview requires the approved public SDK candidate');
+  }
   const { manifest: integrity, entry } = approvedEntry({
     manifestPath,
     targetId: target.id,
@@ -209,8 +217,9 @@ export function createPlatformPackage({
     const packageManifest = {
       name: target.packageName,
       version: sdk.version,
-      private: true,
-      description: `Native addon of @solqrypt/sdk for ${target.platform} ${target.arch}. Experimental, unpublished and not security-audited. It contains no cryptographic logic beyond the compiled Rust core.`,
+      private: !publicPreview,
+      ...(publicPreview ? { publishConfig: { access: 'public', tag: 'preview' } } : {}),
+      description: `Native addon of @solqrypt/sdk for ${target.platform} ${target.arch}. ${publicPreview ? 'Experimental public preview; not security-audited.' : 'Experimental, unpublished and not security-audited.'} It contains no cryptographic logic beyond the compiled Rust core.`,
       license: 'MIT',
       os: [target.platform],
       cpu: [target.arch],
@@ -243,7 +252,7 @@ manifest of the SDK. It is not an official release package and must not be distr
 Native addon of \`@solqrypt/sdk\` for ${target.platform} ${target.arch}. It is loaded by
 \`@solqrypt/sdk/node\`; do not import it directly.
 
-> **Status: experimental. Not published to npm.** This package is marked \`private\`. It has not
+> ${publicPreview ? '**Status: experimental. Public developer preview.**' : '**Status: experimental. Not published to npm.** This package is marked `private`.'} It has not
 > been independently security-audited and is not FIPS validated or certified. It does **not**
 > currently protect Solana wallets, accounts or transactions against quantum attacks.
 
@@ -271,6 +280,8 @@ function parseArguments(argv) {
     const argument = argv[index];
     if (argument === '--list-targets') {
       options.list = true;
+    } else if (argument === '--public-preview') {
+      options.publicPreview = true;
     } else if (argument === '--release') {
       options.release = true;
     } else if (['--addon', '--manifest', '--out', '--target'].includes(argument)) {
@@ -315,6 +326,7 @@ if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.a
         outDirectory: resolve(options.out),
         manifestPath: resolve(options.manifest),
         release: options.release === true,
+        publicPreview: options.publicPreview === true,
       });
       console.log(`${manifest.name}@${manifest.version} -> ${directory}`);
     }

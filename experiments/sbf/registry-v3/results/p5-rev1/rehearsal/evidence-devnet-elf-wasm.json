@@ -1,0 +1,797 @@
+{
+  "tool": "solqrypt-devnet-acceptance",
+  "version": 2,
+  "mode": "rehearsal-devnet-elf",
+  "cluster": "rehearsal-devnet-elf",
+  "network": "devnet",
+  "networkIdHex": "ce59db5080fc2c6d3bcf7ca90712d3c2e5e6c28f27f0dfbb9953bdb0894c03ab",
+  "endpointHost": "127.0.0.1:8899",
+  "genesisHash": "FArQtzeagnhjheP6EMhShVtK8rk63bWh7mLfcqGv6Pte",
+  "programId": "oLgAcm7XR3woEFY4oBrv3qXNKbXtKqdngChDQEyRCtL",
+  "programExplorer": null,
+  "programSha256": "a1d075c4f141542213ae4b7e4dd15d5ee16aac16a4d8c64f196aec6951fb4324",
+  "backend": "wasm",
+  "allowLandedFailures": true,
+  "commitment": "finalized",
+  "networkBinding": [
+    {
+      "network": "devnet",
+      "networkIdHex": "ce59db5080fc2c6d3bcf7ca90712d3c2e5e6c28f27f0dfbb9953bdb0894c03ab",
+      "probeSignatureBytes": 3309,
+      "otherNetworkRefused": "AUTHORIZER_REFUSED",
+      "mainnetRefused": "MAINNET_REJECTED"
+    },
+    {
+      "network": "devnet",
+      "networkIdHex": "ce59db5080fc2c6d3bcf7ca90712d3c2e5e6c28f27f0dfbb9953bdb0894c03ab",
+      "probeSignatureBytes": 3309,
+      "otherNetworkRefused": "AUTHORIZER_REFUSED",
+      "mainnetRefused": "MAINNET_REJECTED"
+    }
+  ],
+  "durationSeconds": 661.072694914,
+  "roles": {
+    "owner-a": {
+      "address": "CyH2kU2s7g5jREe4RyGTKTsKsZ7SwNNVzE5TJU5V2LSE",
+      "before": "10000000000",
+      "after": "9995916040"
+    },
+    "relayer": {
+      "address": "6fJ8KnUnPkWYVcEe5jtmhWmrn2UXDGyscj9LEdpVujtz",
+      "before": "10000000000",
+      "after": "9999865000"
+    },
+    "owner-b": {
+      "address": "HVxhCr1r4iNeRTSJcuzyx11ABvKsiDkMj8HvzW6cqZgx",
+      "before": "10000000000",
+      "after": "9997302360"
+    }
+  },
+  "gates": {
+    "D1 cluster": {
+      "pass": true,
+      "detail": {
+        "genesis": "FArQtzeagnhjheP6EMhShVtK8rk63bWh7mLfcqGv6Pte",
+        "blockers": [],
+        "checks": [
+          {
+            "id": "genesis-hash",
+            "status": "pass",
+            "detail": {
+              "genesis": "FArQtzeagnhjheP6EMhShVtK8rk63bWh7mLfcqGv6Pte",
+              "expected": "a local validator"
+            }
+          },
+          {
+            "id": "cluster-version",
+            "status": "pass",
+            "detail": {
+              "version": "4.4.2"
+            }
+          },
+          {
+            "id": "feature-simd-0500",
+            "status": "pass",
+            "detail": {
+              "active": true,
+              "slot": "0",
+              "contextSlot": "1885",
+              "note": "sBPF v3 is required for deployment; the Devnet build is sBPF v3"
+            }
+          },
+          {
+            "id": "feature-transaction-v1",
+            "status": "info",
+            "detail": {
+              "active": true,
+              "slot": "0",
+              "note": "the client sends legacy transactions only (E10)"
+            }
+          }
+        ]
+      }
+    },
+    "D3 enrollment": {
+      "pass": true,
+      "detail": {
+        "transactions": 11,
+        "solanaSignatures": "11",
+        "mlDsaProofSignatures": 1,
+        "identity": "8Yq6yPU4jfEVwwhpz9zvS6MUsWRRvk1tkAxKjrF5i97W"
+      }
+    },
+    "D4 increments": {
+      "pass": true,
+      "detail": {
+        "counter": "3",
+        "sequence": "4"
+      }
+    },
+    "D5 refusals": {
+      "pass": true,
+      "detail": {
+        "client": "consumed-externally",
+        "replay": {
+          "code": "NONCE_MISMATCH",
+          "programErrorCode": 103,
+          "instructionIndex": 1,
+          "description": "instruction 1: custom error 103"
+        },
+        "classicalRevoke": {
+          "code": "STAGE_INCOMPLETE",
+          "programErrorCode": 105,
+          "instructionIndex": 1,
+          "description": "instruction 1: custom error 105"
+        },
+        "landed": [
+          {
+            "signature": "5a4RYiqfXLGgvJgiJtDBS3BjKtvHn6JxWh6hsNi4yfwzaZ4kKzg6y8WUVe2rwHX9HMRvHequKrEa6VA2t6rWyNYR",
+            "error": {
+              "code": "NONCE_MISMATCH",
+              "programErrorCode": 103,
+              "instructionIndex": 1,
+              "description": "instruction 1: custom error 103"
+            }
+          },
+          {
+            "signature": "4MJ5mTCpNYrFHxCLyQ432C7xG1EugKtjBJAjYiKSto2ZyrT74Bz9LegVrzc3dwGtYir62L9wmYKce1xNpLjnmi5q",
+            "error": {
+              "code": "STAGE_INCOMPLETE",
+              "programErrorCode": 105,
+              "instructionIndex": 1,
+              "description": "instruction 1: custom error 105"
+            }
+          }
+        ],
+        "counterUnchanged": true
+      }
+    },
+    "D6 revocation and rent recovery": {
+      "pass": true,
+      "detail": {
+        "postRevocation": {
+          "client": "REVOKED",
+          "program": {
+            "code": "INVALID_STATE",
+            "programErrorCode": 101,
+            "instructionIndex": 1,
+            "description": "instruction 1: custom error 101"
+          }
+        },
+        "closeRevokedRecovered": "288640120",
+        "closeStageRecovered": {
+          "6fJ8KnUnPkWYVcEe5jtmhWmrn2UXDGyscj9LEdpVujtz": "24737800",
+          "CyH2kU2s7g5jREe4RyGTKTsKsZ7SwNNVzE5TJU5V2LSE": "24737800"
+        }
+      }
+    },
+    "owner B interrupted and cancelled": {
+      "pass": true,
+      "detail": {
+        "interrupted": "ABORTED",
+        "resumeStep": "precompute",
+        "generation": "1"
+      }
+    },
+    "D2 program hash": {
+      "pass": true,
+      "detail": {
+        "expected": "a1d075c4f141542213ae4b7e4dd15d5ee16aac16a4d8c64f196aec6951fb4324",
+        "before": {
+          "sha256": "a1d075c4f141542213ae4b7e4dd15d5ee16aac16a4d8c64f196aec6951fb4324",
+          "lastDeploySlot": "210"
+        },
+        "after": {
+          "sha256": "a1d075c4f141542213ae4b7e4dd15d5ee16aac16a4d8c64f196aec6951fb4324",
+          "lastDeploySlot": "210"
+        },
+        "upgradeAuthority": "DxQ4CSJAcLPSc9tiafTeLViNmE2A3WFErRPk5RM84g9w"
+      }
+    },
+    "D7 limits and costs": {
+      "pass": true,
+      "detail": {
+        "transactions": 47,
+        "maxComputeUnits": "1046395",
+        "maxBytes": 1216,
+        "spent": {
+          "owner-a": "0.004083960",
+          "relayer": "0.000135000",
+          "owner-b": "0.002697640"
+        },
+        "scenarioSpent": "0.006916600",
+        "expectedSpent": "0.006916600",
+        "lamportsPerByte": "6960"
+      }
+    }
+  },
+  "transactions": [
+    {
+      "step": "D3 enrollment",
+      "label": "begin + create stage",
+      "signature": "4ubNVhMNk2mquSGhbjK4qCPCMpkSUpEGrQGd39ymxJdTdEEMqGPT69m23ZEX54fMkmvhg6xL1oft3sbewsCVwTfs",
+      "slot": "1917",
+      "bytes": 311,
+      "computeUnits": "51281",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D3 enrollment",
+      "label": "upload key 1/2",
+      "signature": "mqSZSUkDXFKqWzFzP9wqGYaah5SVLGptVPFHdcHHBx5jtdZkn9j8HCYFB5EWjtMj4toZkgPZw79gMBkpuVHSU6k",
+      "slot": "1950",
+      "bytes": 1216,
+      "computeUnits": "3941",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D3 enrollment",
+      "label": "upload key 2/2 (seal)",
+      "signature": "4G381tNS2CMmoE28qxbN27g1eFRjVWp4G3mA7J3qEsGXYeruDqtVxNqopxwd9tqbF4FGC97hcvYzf9wL1rmbxNMT",
+      "slot": "1983",
+      "bytes": 1216,
+      "computeUnits": "5101",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D3 enrollment",
+      "label": "precompute init grow x3 derive 0-6",
+      "signature": "3bnvzGJzdQ82CnCyKzvphFHQssigzA7s8mKNdJ4ZEnyEfTgW2XRQ1s8DFPDHA1MvXUReRLK6qoavhPf74h46YZcG",
+      "slot": "2016",
+      "bytes": 380,
+      "computeUnits": "441387",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D3 enrollment",
+      "label": "precompute derive 7-21",
+      "signature": "2z1vFsns8ceuLZbq2YDf16CNCRer9o9eGhd4NHVZExZnbccziAZnxoKRmKTkdABqhoUvCuUNYECJkEhR1nDqeVRb",
+      "slot": "2049",
+      "bytes": 314,
+      "computeUnits": "1019473",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D3 enrollment",
+      "label": "precompute derive 22-36 finalize",
+      "signature": "5DRRvdNhJHZckLy3ArxmPvoGqy3vocCzdvGgzXNWbeKdcqNKpmWfq2dMr4RdgURgg3kLtVZ42BnA3FmSSX9V7ft",
+      "slot": "2082",
+      "bytes": 322,
+      "computeUnits": "1046395",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D3 enrollment",
+      "label": "stage fragment 1/4",
+      "signature": "2ajqrHDWXJZ7R78eLq3V1hrxfTsbh5xMomZymdTMasEGjMURQcT8JLyhcrSfbjC62N7zkG7zp4mUH2KQetTC4wpb",
+      "slot": "2115",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D3 enrollment",
+      "label": "stage fragment 2/4",
+      "signature": "2t8avgY23MvAsBfkq5iiyPoQ1ZYp1KLtELzXFrEVA97FJZ8ZQSkCEWEniwt9niw4YENiPF1fxncUZHYTfj6VXBGm",
+      "slot": "2148",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D3 enrollment",
+      "label": "stage fragment 3/4",
+      "signature": "Fy9ABNQ5veohJ6tPs46CJqffB7VMqHAze7kL2v69Yd7fJVYp9kGhPoKX7wtCAHd81HtM5jaKgjDLpBkjGcx76iG",
+      "slot": "2181",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D3 enrollment",
+      "label": "stage fragment 4/4",
+      "signature": "2SpbKkAW5CB4uKPgV8ppFxd8WLP8NQF6fVkAUEd3fnMnN9SNY9Sf3e2s2vJUzP2Q9LAtg7FfKpV9Lbh5LrNm4ttx",
+      "slot": "2214",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D3 enrollment",
+      "label": "activate (proof of possession)",
+      "signature": "WLaX7snTaKsSTQ2cuw6Hquy46idXKua81gUAmM1Aj3pUjCHDeFbD4AXQaSQfFNp2v81dQFKP1BUo5Rzs94wuWex",
+      "slot": "2247",
+      "bytes": 343,
+      "computeUnits": "908720",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D4 counter",
+      "label": "create counter",
+      "signature": "SqrnbVWTPVfuu11fLgJsao4Dra4iLeZv3jYWi8yJR5SsohGSc9Etut7ztc6HjbrgxVE4Boda5Hxbvad2gbsZfvA",
+      "slot": "2280",
+      "bytes": 270,
+      "computeUnits": "7077",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D4 increments",
+      "label": "create stage",
+      "signature": "5gFTkSiX4ENYoK7CH2B7cUiFKp1KkiaXNU2XBhTfzp7tpGdU3FHBzK6jQepDYBWYRkB4NXeHqPJbbNosrXweW9wH",
+      "slot": "2313",
+      "bytes": 270,
+      "computeUnits": "27267",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D4 increments",
+      "label": "stage fragment 1/4",
+      "signature": "4RpVn8Jxe8D87oeWpNyvY8JJ5HjUfdQoo8kN9WYFJbkBP8jNUMSYFckdqTHHqX4sqcepNgwckVF34KMorVgfsVA5",
+      "slot": "2346",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D4 increments",
+      "label": "stage fragment 2/4",
+      "signature": "5wKBnwLNifnJdHM2vKV9vx3XAc8F2CJRYVX77WSgBzfQSr9VR3wq2WvNhmA7fDWkY4y1mSKV2JUsG5Bh9X3sNjXp",
+      "slot": "2379",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D4 increments",
+      "label": "stage fragment 3/4",
+      "signature": "V14YcdZaAKhWxwRZUQALvXBGUENSJuoMex2DoRm7E5SESQwSRxjmbby9PtBYf7TUiKz3HDkdvWTqpFUkaBVrkW1",
+      "slot": "2412",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D4 increments",
+      "label": "stage fragment 4/4",
+      "signature": "2YTRtUT7ThsfNcr2bxWGhuHGuFNwMq4b5PyPjnj8dHzy6UcGuwnozxE6eguM7SyEVvgYAygKUu3diGPJprkBeYan",
+      "slot": "2445",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D4 increments",
+      "label": "increment",
+      "signature": "432wF36UeTmecY5fzvGUyMsvusS5PCRcHAzmB3Bd1uZBhuiNW9LGzWzuz2r3XKz58ELm22Qvd2Vw4FeR5B848cc5",
+      "slot": "2478",
+      "bytes": 376,
+      "computeUnits": "910352",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D4 increments",
+      "label": "stage fragment 1/4",
+      "signature": "2rSvVA5NZ4udr1DtTwhjDkwVHUPTtMWnTseDftjFFFPotzpybX9aq9w7Z1jPzExUZBJcQ8GwSLMP7PX4wkHVGcnG",
+      "slot": "2510",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D4 increments",
+      "label": "stage fragment 2/4",
+      "signature": "4duihcztLcuhJ7fv1zfvUL5J8a9yK8bRv7WbB8bH82876RufAA33q2wxLVE4CREfpQ9u499WnXaiEkY52o9s6v9",
+      "slot": "2543",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D4 increments",
+      "label": "stage fragment 3/4",
+      "signature": "W3hcwBnQL2SW8THtZH8Xm8VUNZnKYXKY7hjE98fnhDFy8WyzGT4qEGuaMhyLTqofinpYk2hHKtY7fdJxBJn9aWi",
+      "slot": "2576",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D4 increments",
+      "label": "stage fragment 4/4",
+      "signature": "2NSpd62gpAQ34bET1F7VsHucYmESj8U8a9sYkmyzQX3jqXAKQkM1ruWr5dJHkDG3sCsefxumSc9RFiajmzXx5m4P",
+      "slot": "2609",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D4 increments",
+      "label": "increment",
+      "signature": "8moxDQz1B8Qru44HjLiEAUXYtuUnnt1g2i5E8xr7h3jiM1qPrJtRxsoQGWtU2CKos6jtaq7pVf4RtreYyJje8Lw",
+      "slot": "2642",
+      "bytes": 376,
+      "computeUnits": "910576",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D4 increments",
+      "label": "stage fragment 1/4",
+      "signature": "hESS21epnjmkFh9EByFZwbVYvV9s9udJ37JyTxk4W2jx3P6a8aR7S6LZpxetiPywxZmocBUYukhNtkgYLsAhtLz",
+      "slot": "2675",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D4 increments",
+      "label": "stage fragment 2/4",
+      "signature": "eXeiJVw1dfmQXZ8XSNp8WTY3QCeUJT3A6ZAkHN1S1WoWbSLoATbnDteSdion9SDk1gR7yrqqv4JGx71gDcDKdA6",
+      "slot": "2708",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D4 increments",
+      "label": "stage fragment 3/4",
+      "signature": "4p69VUdtprJTLUrTuZfqna9b94vB8bPGGKetv7bgR8uQ21hv1P55eq2j7LcA4q3pHbM74j4PsLmzA5gRpfBLgGnr",
+      "slot": "2741",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D4 increments",
+      "label": "stage fragment 4/4",
+      "signature": "4UJFF5jUSz5Bd58YMU7xbPG9xCRdXVivGvDaKVznd7v6WmhvPesjH9bufSzgyjfNK2C3GqMD2kkVNv8ea56jd67S",
+      "slot": "2774",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D4 increments",
+      "label": "increment",
+      "signature": "3hYAt6jz79j57Y8pqFB4sHPn8CtcYtLzGLFpgrDrZe7WLZy7oNxQDLPq3E1GJ63wFssoVMRa53Dj3WTu4P5jcHvj",
+      "slot": "2807",
+      "bytes": 376,
+      "computeUnits": "910427",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D5 replay staging",
+      "label": "replay fragment 1/4 (old nonce)",
+      "signature": "23vG2JxmqqQfR4nd1LY9xW2B3risuu5k6cEnZiLozP42YsJCNoJNuB2CTgNwnFbtWRV8qzhAdYgSj8P1CK66Vsmy",
+      "slot": "2840",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D5 replay staging",
+      "label": "replay fragment 2/4 (old nonce)",
+      "signature": "61HBP2McUu1zNXmN92JQURHHZeqaLtD1XWqak1qKW1xu2yFRtjvp9nyrzg7xtxFi6BMe6szS9LoAyjnTEDufzuVK",
+      "slot": "2872",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D5 replay staging",
+      "label": "replay fragment 3/4 (old nonce)",
+      "signature": "474w3PnQRbaoZPTXRLicXN4PdSSiY8yDtfHa53ezN4CtB3igM5MuaDwrqbTGrVhPwBh31e1EaXsFGB1mXXo1xm9u",
+      "slot": "2904",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D5 replay staging",
+      "label": "replay fragment 4/4 (old nonce)",
+      "signature": "2MCsxPEfTYsbJeMjvUVpWHZMU6nfc2rKBJCzYeUx5nPsNNdBPeXvPZabs8n7s97H1ooQGwnJdkgiBZcc6nbdgcDK",
+      "slot": "2936",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D5 landed failures",
+      "label": "replayed increment (landed failure)",
+      "signature": "5a4RYiqfXLGgvJgiJtDBS3BjKtvHn6JxWh6hsNi4yfwzaZ4kKzg6y8WUVe2rwHX9HMRvHequKrEa6VA2t6rWyNYR",
+      "slot": "2968",
+      "bytes": 376,
+      "computeUnits": "7760",
+      "feeLamports": "5000",
+      "error": {
+        "code": "NONCE_MISMATCH",
+        "programErrorCode": 103,
+        "instructionIndex": 1,
+        "description": "instruction 1: custom error 103"
+      },
+      "explorer": null
+    },
+    {
+      "step": "D5 landed failures",
+      "label": "classical-only revocation (landed failure)",
+      "signature": "4MJ5mTCpNYrFHxCLyQ432C7xG1EugKtjBJAjYiKSto2ZyrT74Bz9LegVrzc3dwGtYir62L9wmYKce1xNpLjnmi5q",
+      "slot": "3000",
+      "bytes": 343,
+      "computeUnits": "6030",
+      "feeLamports": "5000",
+      "error": {
+        "code": "STAGE_INCOMPLETE",
+        "programErrorCode": 105,
+        "instructionIndex": 1,
+        "description": "instruction 1: custom error 105"
+      },
+      "explorer": null
+    },
+    {
+      "step": "D6 revocation",
+      "label": "stage fragment 1/4",
+      "signature": "23RqMe2gv5vQsKsCcUe8kXR97w1jWyZSdw9EAeL9Zkx4Rtr4WwdmXkCbU4NAP3FjYXRGjgJvik7fte1w6hVySpA2",
+      "slot": "3032",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D6 revocation",
+      "label": "stage fragment 2/4",
+      "signature": "2DiAp1gDicnNVv3jD3kkhQYrq81rgzZBW3FgF5H7mG2ZY6F9oNvnNrNkgkkgaahW6z9dLF1BaHBGLZFq67PGN62e",
+      "slot": "3065",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D6 revocation",
+      "label": "stage fragment 3/4",
+      "signature": "5cBzmdiYQuVC45nyRTLZt9X8Kkvk27QKyMkdjXsWGroB932GnAvxbZxqvH4TeC8z6hGLhdRWxA4qWi1oP7AxGLa2",
+      "slot": "3098",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D6 revocation",
+      "label": "stage fragment 4/4",
+      "signature": "63F8LQgRBfDXDQjkJtXUZVvADjrvu2xj3hXL2WM2grLXobyKHQN2fSiwM4dj7yP35seSXz7ZErgGcaFyGvzuCoUL",
+      "slot": "3131",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D6 revocation",
+      "label": "revoke",
+      "signature": "5e8cqj2bX2NefyGjW5qEoy7i9wXMxuvESqC1sP7W7UmS7VhMkteZKb1qHb2kBVqbidbGZQGp5mVk2N3q3Z1pTLQY",
+      "slot": "3164",
+      "bytes": 343,
+      "computeUnits": "908644",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D6 rent recovery",
+      "label": "close revoked key material",
+      "signature": "5wnVJfSr37HLoZeBvp3NcVvWseqtrM9KhR8B6Y1qcrPUYmSWW7X1834KQfr14aJfjNhAFKgAbZyUd3hi2brRsxwf",
+      "slot": "3197",
+      "bytes": 270,
+      "computeUnits": "7554",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D6 rent recovery",
+      "label": "close stage",
+      "signature": "5PoMiYmxj6P4XY5e9FZa75e9tJjBAVUzxJ5Ytisb6s6rFAXuUiKPmyDBZyDE6dy1hYrfSSbWsxxdjcS9c84qu7z6",
+      "slot": "3230",
+      "bytes": 204,
+      "computeUnits": "1942",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "D6 rent recovery",
+      "label": "close stage",
+      "signature": "2eBaESBUr8EBQGzLb3uWXfHW9GodL4AatwU5UCZo7pKKWZPMdY9nxirp9joJKHoSXXCPtJA5vgudzMjq55xK6TTm",
+      "slot": "3262",
+      "bytes": 204,
+      "computeUnits": "1942",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "owner B cancellation",
+      "label": "cancel enrollment",
+      "signature": "mddNzGteXQvd9YDzyHySoYdKU5DAnwhHuCDxi1LBLu1nb971f5N362J9ZMCZNb4Z65vDB9ieUp4xuCH3uBRYpJ2",
+      "slot": "3394",
+      "bytes": 237,
+      "computeUnits": "4187",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "owner B cancellation",
+      "label": "close stage",
+      "signature": "VSgrufkJdCxZSHYpuVvFLL7gAaXE8Lt8vsc97ZBt5E8SxuTxNghxm8GRKw3nSGbkeQ6VLEYpTuTpg3P8yj9Cjmk",
+      "slot": "3427",
+      "bytes": 204,
+      "computeUnits": "1942",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "owner B partial enrollment",
+      "label": "begin + create stage",
+      "signature": "4V1nhYFVUn6uBJ9kRdpZ7zQpNoaMSjCuzHMB9kM8svHddZeiWL4AwV5smEZB8Q6esbHGVcGtfiXEZzQa1UDd5oGD",
+      "slot": "3295",
+      "bytes": 311,
+      "computeUnits": "49781",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "owner B partial enrollment",
+      "label": "upload key 1/2",
+      "signature": "3qc7sWrk4XV425XgwieNWKwk5JUhZA9v3erhB4R1GnG5x2kLYxo5NR75Qgww7rE3bvXrttuvfkk4NK9J4MwiLbVW",
+      "slot": "3328",
+      "bytes": 1216,
+      "computeUnits": "3941",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    },
+    {
+      "step": "owner B partial enrollment",
+      "label": "upload key 2/2 (seal)",
+      "signature": "5BK9tzyuwTi4QytwmyXP7GGBf8W5YsdUpu452yCxLsKpKetUsgtGdSoJ831zo4SQ3kHTMYwAYD5onn4Zuu2Siceb",
+      "slot": "3361",
+      "bytes": 1216,
+      "computeUnits": "5101",
+      "feeLamports": "5000",
+      "error": null,
+      "explorer": null
+    }
+  ],
+  "simulations": [
+    {
+      "step": "D5 replay",
+      "label": "replayed increment (simulation)",
+      "bytes": 376,
+      "error": {
+        "code": "NONCE_MISMATCH",
+        "programErrorCode": 103,
+        "instructionIndex": 1,
+        "description": "instruction 1: custom error 103"
+      },
+      "computeUnits": "7760",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program oLgAcm7XR3woEFY4oBrv3qXNKbXtKqdngChDQEyRCtL invoke [1]",
+        "Program oLgAcm7XR3woEFY4oBrv3qXNKbXtKqdngChDQEyRCtL consumed 7610 of 1399850 compute units",
+        "Program oLgAcm7XR3woEFY4oBrv3qXNKbXtKqdngChDQEyRCtL failed: custom program error: 0x67"
+      ]
+    },
+    {
+      "step": "D5 classical-only revoke",
+      "label": "classical-only revocation (simulation)",
+      "bytes": 343,
+      "error": {
+        "code": "STAGE_INCOMPLETE",
+        "programErrorCode": 105,
+        "instructionIndex": 1,
+        "description": "instruction 1: custom error 105"
+      },
+      "computeUnits": "6030",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program oLgAcm7XR3woEFY4oBrv3qXNKbXtKqdngChDQEyRCtL invoke [1]",
+        "Program oLgAcm7XR3woEFY4oBrv3qXNKbXtKqdngChDQEyRCtL consumed 5880 of 1399850 compute units",
+        "Program oLgAcm7XR3woEFY4oBrv3qXNKbXtKqdngChDQEyRCtL failed: custom program error: 0x69"
+      ]
+    },
+    {
+      "step": "D6 post-revocation",
+      "label": "increment after revocation (simulation)",
+      "bytes": 376,
+      "error": {
+        "code": "INVALID_STATE",
+        "programErrorCode": 101,
+        "instructionIndex": 1,
+        "description": "instruction 1: custom error 101"
+      },
+      "computeUnits": "2264",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program oLgAcm7XR3woEFY4oBrv3qXNKbXtKqdngChDQEyRCtL invoke [1]",
+        "Program oLgAcm7XR3woEFY4oBrv3qXNKbXtKqdngChDQEyRCtL consumed 2114 of 1399850 compute units",
+        "Program oLgAcm7XR3woEFY4oBrv3qXNKbXtKqdngChDQEyRCtL failed: custom program error: 0x65"
+      ]
+    }
+  ],
+  "note": "D8: run verify-evidence.ts on this file to re-fetch every transaction at finalized."
+}

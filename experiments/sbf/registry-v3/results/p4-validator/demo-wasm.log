@@ -1,0 +1,12 @@
+connected: localnet, program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV (ProgramData SHA-256 checked); ML-DSA-65 backend: wasm
+estimated enrollment: 11 transactions, rent 0.317397 SOL
+owner EmaZJpuXJc4UFhXG41ndYvJDMXHfRcuz9oWyQzT3deBd; relayer ADGBjaGxDJyv9LyWHELH6jHQwusRpcCHtuNVbUneVex7
+enrolled: 11 transactions, activation confirmed, identity 5EqXpakw1TKhopyjAQAXc8LCqCFMBGXLxLXQY1sumapK
+counter created in slot 1003
+increment 1: confirmed in slot 1009, 910386 CU, counter 1 at slot 1009
+increment 2: confirmed in slot 1014, 910487 CU, counter 2 at slot 1014
+increment 3: confirmed in slot 1019, 910636 CU, counter 3 at slot 1019
+revocation: confirmed
+increment after revocation: refused (REVOKED), nothing signed or sent
+rent recovered: 0.288640 SOL (fee 5000 lamports)
+ML-DSA signatures made by the authorizer: 5 (1 proof, 3 increments, 1 revocation)

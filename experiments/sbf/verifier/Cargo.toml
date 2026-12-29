@@ -3,6 +3,7 @@ name = "solqrypt-sbf-probe"
 version = "0.0.0"
 edition = "2021"
 publish = false
+license = "MIT"
 
 [workspace]
 
@@ -11,7 +12,7 @@ crate-type = ["cdylib"]
 path = "probe.rs"
 
 [dependencies]
-fips204 = { version = "=0.5.1", default-features = false, features = ["ml-dsa-65"] }
+fips204 = { version = "=0.5.2", default-features = false, features = ["ml-dsa-65"] }
 
 [profile.release]
 opt-level = 3

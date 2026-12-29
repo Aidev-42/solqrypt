@@ -1,0 +1,49 @@
+== Part A: actual Devnet build, Devnet-domain messages (rehearsal-devnet-elf)
+PASS deploy preflight ready (all roles, funded, program ID unused)
+PASS gate mainnet-url refused: REFUSED: the URL names Mainnet
+PASS gate localnet-binary refused: REFUSED: this is the localnet build; it is never deployed to Devnet
+PASS gate localnet-mode refused: REFUSED: deploy-devnet.sh deploys the Devnet build only; use --rehearsal-devnet-elf
+PASS gate devnet-mode-on-local refused: REFUSED: Devnet requires an https URL
+PASS gate hook-outside-rehearsal refused: REFUSED: test hooks and rehearsal approvals are refused outside a rehearsal
+PASS gate informational-preflight refused: REFUSED: preflight: purpose info, expected deploy; not ready (informational)
+PASS gate stale-preflight refused: REFUSED: preflight: stale (older than the maximum age)
+PASS gate future-preflight refused: REFUSED: preflight: timestamp in the future
+PASS gate other-endpoint refused: REFUSED: preflight: endpoint 127.0.0.1:8899 differs from localhost:8899
+PASS gate no-approval refused: REFUSED: approval requires an interactive terminal
+PASS gate approval-for-devnet refused: REFUSED: approval phrase not given
+PASS no gate refusal sent anything (program ID and buffer still unused)
+-- interruption 1: stopped after the intent
+PASS stopped after the intent (exit 3), intent written before anything was sent
+PASS state after interruption 1 is not-started
+-- interruption 2: killed during the upload, then resumed
+state after the kill: buffer-partial
+PASS state after interruption 2 is resumable (buffer-partial or buffer-complete)
+PASS a new deployment over the interrupted one is refused
+PASS resumed deployment recorded with evidence
+PASS state after the resume is deployed
+PASS acceptance preflight ready (exactly this build deployed)
+-- acceptance D1–D8 on the Devnet build: native backend
+-- acceptance D1–D8 on the Devnet build: WASM backend (second set of owners)
+PASS single-program topology for both backends
+== Part B: recovery of interrupted deployments
+state after the kill: buffer-partial
+PASS killed deployment C is resumable or closable
+PASS gate close-other-buffer refused: REFUSED: 5XVMibMkLYpEVzR9ZmyVJMxxjFQ7DnA372zef5LnFD6h is not this run's buffer (EQzRK61pT9EQLX7TM1NJxDjjLmQo5F2cqmk7k48Sz1tv)
+PASS gate close-buffer-wrong-phrase refused: REFUSED: approval phrase not given
+deployer C: 9335637120 → 9999980000 lamports after closing the buffer
+PASS buffer closed, rent returned, state back to not-started
+PASS stopped after the deployment, before the evidence (exit 3, no evidence)
+PASS state after the stop is deployed
+PASS evidence recovered with every deployment transaction
+PASS gate recover-twice refused: REFUSED: /home/claude/m56/p5r1runs/val/rehearsal/deploy-D/deploy-evidence.json exists; existing evidence is preserved
+PASS existing evidence preserved
+== Part C: refusals before any write
+PASS acceptance against an undeployed program stops at D1 (exit 2, no transactions)
+PASS gate acceptance-wrong-phrase refused: REFUSED approval gate: --approve must be exactly "RUN ACCEPTANCE ON oLgAcm7XR3woEFY4oBrv3qXNKbXtKqdngChDQEyRCtL IN DEVNET-ELF-REHEARSAL AT 127.0.0.1:8899"
+PASS no balance changed by the refused runs
+== Part D: evidence verification failures
+PASS verify-evidence fails on empty evidence
+PASS verify-evidence fails when the deployment names another program
+== Part E: localnet build, localnet-domain messages (explicit two-program rehearsal)
+PASS localnet run verified as an explicit two-program rehearsal
+rehearsal finished: status 0 (0 = every step and gate as expected)

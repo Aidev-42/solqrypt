@@ -1,0 +1,26 @@
+{
+  "state": "buffer-partial",
+  "reasons": [],
+  "buffer": {
+    "address": "5XVMibMkLYpEVzR9ZmyVJMxxjFQ7DnA372zef5LnFD6h",
+    "exists": true,
+    "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+    "authority": "DxQ4CSJAcLPSc9tiafTeLViNmE2A3WFErRPk5RM84g9w",
+    "lamports": "664352880",
+    "chunks": {
+      "chunks": 105,
+      "written": 0,
+      "empty": 105,
+      "differing": 0
+    }
+  },
+  "program": {
+    "exists": false,
+    "programData": null,
+    "sha256": null,
+    "upgradeAuthority": null
+  },
+  "contextSlot": "139"
+}
+next: resume with deploy-devnet.sh --resume, or close-buffer 5XVMibMkLYpEVzR9ZmyVJMxxjFQ7DnA372zef5LnFD6h
+Nothing was changed.

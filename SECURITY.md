@@ -11,7 +11,7 @@ Solana accounts, wallets or transactions quantum-resistant.
 
 ## Supported versions
 
-No version has been released. Only the `main` branch receives fixes.
+Developer preview versions are experimental and carry no production security support guarantees. Only the `main` branch receives fixes.
 
 ## Reporting a vulnerability
 
@@ -70,5 +70,4 @@ dynamic loader configuration.
   loaded. The check is not atomic with loading, and it relies on the SDK files being trustworthy.
   It cannot control how the operating system resolves the addon's dependencies. See
   [docs/native-integrity.md](docs/native-integrity.md).
-- Release packaging checks run as npm lifecycle scripts, which can be skipped. No release
-  artifacts, checksums or provenance records exist yet.
+- Release packaging checks run as npm lifecycle scripts, which can be skipped. Local preview artifacts and SHA-256 verification records exist. These do not establish public registry provenance, independent auditing or production readiness.
