@@ -1,0 +1,12 @@
+deployed registry-v3-localnet.so as FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV
+running acceptance.ts (backend native)
+acceptance.ts: exit 0
+running acceptance.ts (backend wasm)
+acceptance.ts: exit 0
+running interop.ts (backend native)
+interop.ts: exit 0
+running demo.ts (backend native)
+demo.ts: exit 0
+running demo.ts (backend wasm)
+demo.ts: exit 0
+validator stopped; temporary ledger and keypairs deleted on exit

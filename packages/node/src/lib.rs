@@ -356,7 +356,7 @@ pub fn peek_keystore_algorithm(encrypted: Uint8Array) -> Result<String> {
         .map_err(|error| js_error(&error))
 }
 
-/// Version of this addon, equal to the Rust workspace version.
+/// Version of this addon, which must match the TypeScript SDK package version.
 #[napi]
 pub fn native_version() -> String {
     env!("CARGO_PKG_VERSION").to_owned()

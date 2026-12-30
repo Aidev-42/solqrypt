@@ -1,0 +1,15 @@
+Feature                                      | Status                  | Activation Slot | Description
+B8JJXCy5amZyWG9r7EnUYLwzXSXTxG7GZ1qZ1qggo83g | active since epoch 0    | 0               | SIMD-0500: Disable deployment of SBPF v0, v1 and v2 programs
+txv1aq4pp281K9um3tnPgkfX8UqtFT6wcVW3hNezGLL  | active since epoch 0    | 0               | SIMD-0385: Transaction V1
+
+
+Tool Software Version: 4.4.2
+Software Version  Stake      RPC
+4.4.2             0.00%  100.00%  <-- me
+
+
+To activate features the stake must be >= 95%
+
+Tool Feature Set: 2681577653
+Software Version  Feature Set  Stake      RPC
+4.4.2              2681577653  0.00%  100.00%  <-- me

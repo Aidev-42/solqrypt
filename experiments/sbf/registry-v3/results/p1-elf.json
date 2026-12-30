@@ -1,0 +1,57 @@
+[
+  {
+    "file": "registry-v3-altnet.so",
+    "sha256": "ee6901c6951778dd6dd84a14031f52b4d4caa3311311bfb3645846b82996d03d",
+    "bytes": 95232,
+    "e_flags": 3,
+    "sbpfVersion": "v3",
+    "entry": "0x100007cd0",
+    "textBytes": 84880,
+    "rodataBytes": 2632,
+    "sections": [".rodata", ".text", ".symtab", ".shstrtab", ".strtab"]
+  },
+  {
+    "file": "registry-v3-boundprobe.so",
+    "sha256": "55f9530e5f8ab1d7e47b0d4e44eaea17e27286ca6937d98f4721c94061d0b2be",
+    "bytes": 95264,
+    "e_flags": 3,
+    "sbpfVersion": "v3",
+    "entry": "0x100007cd0",
+    "textBytes": 84912,
+    "rodataBytes": 2632,
+    "sections": [".rodata", ".text", ".symtab", ".shstrtab", ".strtab"]
+  },
+  {
+    "file": "registry-v3-devnet.so",
+    "sha256": "a1d075c4f141542213ae4b7e4dd15d5ee16aac16a4d8c64f196aec6951fb4324",
+    "bytes": 95280,
+    "e_flags": 3,
+    "sbpfVersion": "v3",
+    "entry": "0x100007d00",
+    "textBytes": 84928,
+    "rodataBytes": 2632,
+    "sections": [".rodata", ".text", ".symtab", ".shstrtab", ".strtab"]
+  },
+  {
+    "file": "registry-v3-guard.so",
+    "sha256": "67c78175f89f878732e04f32880d9a84ed9060c4a2a4c844d51c614fb85c7d55",
+    "bytes": 95624,
+    "e_flags": 3,
+    "sbpfVersion": "v3",
+    "entry": "0x100007cd0",
+    "textBytes": 85272,
+    "rodataBytes": 2632,
+    "sections": [".rodata", ".text", ".symtab", ".shstrtab", ".strtab"]
+  },
+  {
+    "file": "registry-v3-localnet.so",
+    "sha256": "66a4c1b2ef3c02b1b29654868d7e43cf0375366dfa76fa9bfd970714eaa3a6bc",
+    "bytes": 95232,
+    "e_flags": 3,
+    "sbpfVersion": "v3",
+    "entry": "0x100007cd0",
+    "textBytes": 84880,
+    "rodataBytes": 2632,
+    "sections": [".rodata", ".text", ".symtab", ".shstrtab", ".strtab"]
+  }
+]

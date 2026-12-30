@@ -2,7 +2,10 @@
 
 Facts checked against public sources on **2026-12-04**. Solana changes through
 feature activations and roadmaps move, so re-check before designing against them.
-Nothing described here is implemented or deployed.
+Sections 2–7 retain the original dated design and research assumptions; their
+network limits and third-party figures are historical, not refreshed claims.
+The original proposed `programs/quantum-verifier` architecture is not built.
+The separate experimental sBPF v3 ML-DSA-65 registry is implemented.
 
 ## 1. What a program can and cannot protect
 
@@ -22,7 +25,22 @@ state it controls. That gives a narrow property, and only under conditions:
 SolQrypt must never describe such a design as making Solana, a wallet or a
 transaction quantum-safe.
 
-## 2. Program architecture (proposed, not built)
+## Implemented experimental registry
+
+The registry in `experiments/sbf/registry-v3` uses staged enrollment,
+ML-DSA-65 application authorization, counter increments and revocation. Its
+client is `@solqrypt/registry`. It uses legacy transactions and a separate
+classical Solana signer/payer; program state, not the Solana wallet, is the
+scope of the extra authorization.
+
+The Rev8 native Devnet Alpha (M5.6) closed on 2026-12-26. M6.1/M6.2 corrections
+were accepted locally and have not been tested on public Devnet. The Alpha's
+upgrade authority was retained under offline custody; the program is not
+claimed to be immutable. M6.3 demonstrated the private installed-package Registry lifecycle on two fresh local validators, native and WASM-on-Node. Final local review is pending.
+No public network activity is authorized. See [Registry API guide](registry-api.md)
+and [Developer Quick Start](developer-quickstart.md).
+
+## 2. Program architecture (original proposal, not built)
 
 ```text
 client (off-chain)                     quantum-verifier program (on-chain)
@@ -83,7 +101,10 @@ independently audited, and SolQrypt has not reproduced the figures.
 
 The prepared key is 20,544 bytes. ML-DSA-65 uses a 6×5 matrix against 4×4 for
 ML-DSA-44, so it should be expected to cost more; it has **not been measured**.
-SLH-DSA on-chain cost has not been measured either.
+SLH-DSA on-chain cost has not been measured either in this original analysis.
+For subsequent ML-DSA-65 measurements, see the experimental registry and
+precomputation reports under `experiments/sbf/`. Their measured configurations
+are not interchangeable with these original third-party reference numbers.
 
 ## 6. Account storage
 
@@ -105,8 +126,11 @@ not list ML-DSA-65. This affects what SolQrypt should build and when.
 
 ## 8. Rules for future work
 
-Local validator first, then devnet. No mainnet deployment without an independent
-audit and explicit approval.
+Local validator first; public Devnet requires a separate reviewed authorization.
+M6.3 remains under HOLD DEVNET, and the original A9 exceptions remain open.
+Mainnet is rejected by the implemented Registry client; no Mainnet deployment
+is authorized. An independent audit and explicit approval would be prerequisites
+to any future Mainnet design or release.
 
 ## Sources
 

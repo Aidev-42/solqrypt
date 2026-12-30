@@ -1,0 +1,19 @@
+== 1 Agave CLI
+solana-cli 4.4.2 (src:1def29ed; feat:9fd5a0b5, client:Agave)
+== 2 URL
+== 3 genesis hash
+genesis accepted for rehearsal-devnet-elf
+FArQtzeagnhjheP6EMhShVtK8rk63bWh7mLfcqGv6Pte
+== 4 binary
+a1d075c4f141542213ae4b7e4dd15d5ee16aac16a4d8c64f196aec6951fb4324  registry-v3-devnet.so (95280 bytes, sBPF v3)
+== 5 keys
+deployer HtQE6hJfPdgNa4JhoSuqt5FeWt3SAc6rcLnVmMpHgBvD; upgrade authority 8Fkf9KW6RqhdaVp9ApKcNGwfCpKjBextugAL5wtG5CGC; program 5tuMc1qF4z5ZRdvNSEvEUJmiWY7iDKq39DV1WEGEMi3; buffer 58bQeVgASL6NH1pVLNdsN2vxqkoPuVFnapH15wGXXu5s
+== 6 preflight
+preflight 2026-12-23T09:57:45.017Z: ready for deploy
+== 7 chain state
+== 8 approval
+About to deploy registry-v3-devnet.so (a1d075c4f141542213ae4b7e4dd15d5ee16aac16a4d8c64f196aec6951fb4324) as 5tuMc1qF4z5ZRdvNSEvEUJmiWY7iDKq39DV1WEGEMi3
+  cluster rehearsal-devnet-elf at 127.0.0.1:8899 (genesis FArQtzeagnhjheP6EMhShVtK8rk63bWh7mLfcqGv6Pte), upgrade authority 8Fkf9KW6RqhdaVp9ApKcNGwfCpKjBextugAL5wtG5CGC, fee payer HtQE6hJfPdgNa4JhoSuqt5FeWt3SAc6rcLnVmMpHgBvD, buffer 58bQeVgASL6NH1pVLNdsN2vxqkoPuVFnapH15wGXXu5s
+deployment intent recorded in /home/claude/m56/p5r1runs/val/rehearsal/deploy-D/deploy-intent.json
+== deploy
+TEST HOOK: stopped after the deployment, before the evidence

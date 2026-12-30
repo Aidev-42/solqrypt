@@ -1,0 +1,7 @@
+== 1 Agave CLI
+solana-cli 4.4.2 (src:1def29ed; feat:9fd5a0b5, client:Agave)
+== 2 URL
+== 3 genesis hash
+CDdE7mhaTFfGcFw7Si3fnisQPbRX95WCPvr6bZDSWsEP
+== 4 binary
+REFUSED: this is the localnet build; it is never deployed to Devnet

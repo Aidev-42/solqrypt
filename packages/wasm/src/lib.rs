@@ -281,7 +281,7 @@ pub fn peek_keystore_algorithm(encrypted: &[u8]) -> Result<String, JsError> {
         .map_err(|error| js_error(&error))
 }
 
-/// Version of this module, equal to the Rust workspace version.
+/// Version of this module, which must match the TypeScript SDK package version.
 #[wasm_bindgen(js_name = wasmVersion)]
 pub fn wasm_version() -> String {
     env!("CARGO_PKG_VERSION").to_owned()

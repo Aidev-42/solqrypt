@@ -1,0 +1,19 @@
+PASS endpoint
+PASS genesis-hash
+PASS cluster-version
+PASS feature-simd-0500
+INFO feature-transaction-v1
+INFO feature-rent-steps
+PASS transaction-format
+PASS program-elf
+PASS loader-v3
+PASS program-id
+PASS rent
+INFO fees
+PASS roles
+PASS balance-deployer
+PASS balance-owner-a
+PASS balance-relayer
+PASS balance-owner-b
+required (peak, all roles): 1.716024320 SOL; recommended funding: 2.170000000 SOL
+status: ready (purpose deploy, mode rehearsal-devnet-elf)

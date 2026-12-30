@@ -4,7 +4,8 @@
   "license": "MIT",
   "type": "module",
   "workspaces": [
-    "sdk/typescript"
+    "sdk/typescript",
+    "sdk/registry"
   ],
   "engines": {
     "node": "^22.13.0 || ^24.0.0 || >=26.0.0"
@@ -18,11 +19,13 @@
     "test:native-packages": "node scripts/test-native-packages.mjs",
     "pack:private-test": "node scripts/private-test-pack.mjs",
     "typecheck": "npm run typecheck --workspaces",
-    "test": "npm run test --workspaces",
+    "test": "npm run test --workspaces && npm run test:public-preview",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build",
+    "pack:public-preview": "node scripts/pack-public-preview.mjs",
+    "test:public-preview": "node --test scripts/pack-public-preview.test.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

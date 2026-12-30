@@ -1,0 +1,2 @@
+FAIL D1 cluster
+REFUSED before any transaction: D1 not ready: program ID state unused: acceptance needs exactly this build

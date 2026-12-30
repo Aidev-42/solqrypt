@@ -1,0 +1,10 @@
+== 1 Agave CLI
+solana-cli 4.4.2 (src:1def29ed; feat:9fd5a0b5, client:Agave)
+== 2 URL
+== 3 genesis hash
+CDdE7mhaTFfGcFw7Si3fnisQPbRX95WCPvr6bZDSWsEP
+== 4 binary
+a1d075c4f141542213ae4b7e4dd15d5ee16aac16a4d8c64f196aec6951fb4324  registry-v3-devnet.so (95280 bytes, sBPF v3)
+== 5 keys
+deployer 5K5xYb7LTWR89vmpwBhNvt23YamkbdNH5GKNEQQJpLWj; upgrade authority HfzuYfzG9Lw8ZKCuVR5qjMempWUMyiBTUJZDP4cvkR7F; program FWyyhBSdBmN2WeWamMFv1RhY9gnRxL4KLXgSTRg5HNd2; buffer CdEdQHAXEzfUPLhZHgkERw2KYhCECFrGXxu9EyHkv8Zu
+REFUSED: program ID FWyyhBSdBmN2WeWamMFv1RhY9gnRxL4KLXgSTRg5HNd2 already exists; this script performs first deployments only

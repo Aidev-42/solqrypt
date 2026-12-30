@@ -1,0 +1,17 @@
+[package]
+name = "solqrypt-m56-client-vectors"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "M5.6 P3 host check: the Rust registry code re-encodes the TypeScript client's message vectors and parses its LiteSVM account fixtures (experimental)"
+
+[workspace]
+
+[lib]
+path = "check.rs"
+
+[dependencies]
+
+[lints.rust]
+# The alternate-network build flag of registry_lifecycle.rs (see ../../registry/build.sh).
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(network_alt)"] }

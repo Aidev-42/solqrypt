@@ -1,0 +1,11 @@
+{
+  "transactions": 235,
+  "succeeded": 200,
+  "failedAsExpected": 35,
+  "maxCu": 1046395,
+  "maxVerificationCu": 910670,
+  "incrementVerifyCu": [910433, 910466, 910507, 910528, 910668, 910670],
+  "maxBytes": 1216,
+  "totalFeesLamports": 1225000,
+  "feePerSignatureLamports": [5000]
+}

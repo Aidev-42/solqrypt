@@ -1,0 +1,327 @@
+{
+  "program": "FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV",
+  "sdkRuntimes": {
+    "native": "node-native",
+    "wasm": "wasm"
+  },
+  "durationSeconds": 39.798872256,
+  "summary": {
+    "checks": 22,
+    "passed": 22,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "scenario": "A native-generated key",
+      "check": "offline: native and wasm signatures with the transferred key verify in the other backend",
+      "pass": true
+    },
+    {
+      "scenario": "A native-generated key",
+      "check": "enrollment with a native proof: activation confirmed, ACTIVE",
+      "pass": true,
+      "detail": "confirmed"
+    },
+    {
+      "scenario": "A native-generated key",
+      "check": "increment 1 signed by wasm: confirmed, counter 1 observed",
+      "pass": true,
+      "detail": "confirmed"
+    },
+    {
+      "scenario": "A native-generated key",
+      "check": "increment 2 signed by native: confirmed, counter 2 observed",
+      "pass": true,
+      "detail": "confirmed"
+    },
+    {
+      "scenario": "A native-generated key",
+      "check": "increment 3 signed by wasm: confirmed, counter 3 observed",
+      "pass": true,
+      "detail": "confirmed"
+    },
+    {
+      "scenario": "A native-generated key",
+      "check": "native-signed authorization confirmed once; resubmitting it → consumed-externally",
+      "pass": true,
+      "detail": {
+        "first": "confirmed",
+        "again": "consumed-externally"
+      }
+    },
+    {
+      "scenario": "A native-generated key",
+      "check": "revocation signed by wasm: confirmed, REVOKED observed",
+      "pass": true,
+      "detail": "confirmed"
+    },
+    {
+      "scenario": "A native-generated key",
+      "check": "increment after revocation signed by native → REVOKED, nothing signed or sent",
+      "pass": true,
+      "detail": {
+        "backend": "native",
+        "code": "REVOKED",
+        "signedDelta": 0,
+        "sendsDelta": 0
+      }
+    },
+    {
+      "scenario": "A native-generated key",
+      "check": "increment after revocation signed by wasm → REVOKED, nothing signed or sent",
+      "pass": true,
+      "detail": {
+        "backend": "wasm",
+        "code": "REVOKED",
+        "signedDelta": 0,
+        "sendsDelta": 0
+      }
+    },
+    {
+      "scenario": "A native-generated key",
+      "check": "rent recovered exactly after revocation",
+      "pass": true,
+      "detail": {
+        "recovered": "288640120",
+        "expected": "288640120"
+      }
+    },
+    {
+      "scenario": "A native-generated key",
+      "check": "counter = 4 confirmed increments; signatures: origin 2 + proof, other 2 + revocation",
+      "pass": true,
+      "detail": {
+        "counter": "4",
+        "native": 3,
+        "wasm": 3
+      }
+    },
+    {
+      "scenario": "B wasm-generated key",
+      "check": "offline: wasm and native signatures with the transferred key verify in the other backend",
+      "pass": true
+    },
+    {
+      "scenario": "B wasm-generated key",
+      "check": "enrollment with a wasm proof: activation confirmed, ACTIVE",
+      "pass": true,
+      "detail": "confirmed"
+    },
+    {
+      "scenario": "B wasm-generated key",
+      "check": "increment 1 signed by native: confirmed, counter 1 observed",
+      "pass": true,
+      "detail": "confirmed"
+    },
+    {
+      "scenario": "B wasm-generated key",
+      "check": "increment 2 signed by wasm: confirmed, counter 2 observed",
+      "pass": true,
+      "detail": "confirmed"
+    },
+    {
+      "scenario": "B wasm-generated key",
+      "check": "increment 3 signed by native: confirmed, counter 3 observed",
+      "pass": true,
+      "detail": "confirmed"
+    },
+    {
+      "scenario": "B wasm-generated key",
+      "check": "wasm-signed authorization confirmed once; resubmitting it → consumed-externally",
+      "pass": true,
+      "detail": {
+        "first": "confirmed",
+        "again": "consumed-externally"
+      }
+    },
+    {
+      "scenario": "B wasm-generated key",
+      "check": "revocation signed by native: confirmed, REVOKED observed",
+      "pass": true,
+      "detail": "confirmed"
+    },
+    {
+      "scenario": "B wasm-generated key",
+      "check": "increment after revocation signed by wasm → REVOKED, nothing signed or sent",
+      "pass": true,
+      "detail": {
+        "backend": "wasm",
+        "code": "REVOKED",
+        "signedDelta": 0,
+        "sendsDelta": 0
+      }
+    },
+    {
+      "scenario": "B wasm-generated key",
+      "check": "increment after revocation signed by native → REVOKED, nothing signed or sent",
+      "pass": true,
+      "detail": {
+        "backend": "native",
+        "code": "REVOKED",
+        "signedDelta": 0,
+        "sendsDelta": 0
+      }
+    },
+    {
+      "scenario": "B wasm-generated key",
+      "check": "rent recovered exactly after revocation",
+      "pass": true,
+      "detail": {
+        "recovered": "288640120",
+        "expected": "288640120"
+      }
+    },
+    {
+      "scenario": "B wasm-generated key",
+      "check": "counter = 4 confirmed increments; signatures: origin 2 + proof, other 2 + revocation",
+      "pass": true,
+      "detail": {
+        "counter": "4",
+        "wasm": 3,
+        "native": 3
+      }
+    }
+  ],
+  "steps": [
+    {
+      "identity": "A native-generated key",
+      "step": "enroll (proof)",
+      "signer": "native",
+      "outcome": "confirmed",
+      "ms": 5256.734904999999,
+      "signature": "5f5h4ziCKRZavgWYmQ5FJTP5t5VuNveDaPacubfVRPp6HjdDTbPAFbm74HP6ZAXkpUrfkhKUbqBbzm9CkyJWyPYy",
+      "slot": "881",
+      "computeUnits": "908678",
+      "bytes": 343
+    },
+    {
+      "identity": "A native-generated key",
+      "step": "increment 1",
+      "signer": "wasm",
+      "outcome": "confirmed",
+      "ms": 2749.6916440000005,
+      "signature": "3tWc5KGg9L2Nkmhda7gYsuCy6Y6ABuodRWNuhhHe73vg4k9U2QRXMXg2xs6bjjmNDDEWuRxP14hREP6mYgpVQWXp",
+      "slot": "888",
+      "computeUnits": "910638",
+      "bytes": 376
+    },
+    {
+      "identity": "A native-generated key",
+      "step": "increment 2",
+      "signer": "native",
+      "outcome": "confirmed",
+      "ms": 2227.534558000001,
+      "signature": "JEiGrt3DtxGPydC1A3DrzFHNQb7Lf4hwCJCX8cJuPsr52QPKkb5V7zEY7mVCs74XCsZ3bg7XXi4tUu6jDKdL9sc",
+      "slot": "893",
+      "computeUnits": "910480",
+      "bytes": 376
+    },
+    {
+      "identity": "A native-generated key",
+      "step": "increment 3",
+      "signer": "wasm",
+      "outcome": "confirmed",
+      "ms": 2220.392779,
+      "signature": "3Lp9CdJhr3aT6R9ZALpc4AsWF3h2iVWk1nLiFSkiDyTJZkv8z21ouhJaR68pgggjq7TbfzR1jLWURJiFf1krkEaB",
+      "slot": "898",
+      "computeUnits": "910413",
+      "bytes": 376
+    },
+    {
+      "identity": "A native-generated key",
+      "step": "revoke",
+      "signer": "wasm",
+      "outcome": "confirmed",
+      "ms": 2199.8592409999983,
+      "signature": "cbg6SEzCTp8x6MzTKUXwcJVFZNnaZAdMJaMHevKoAVRCzHZUWeaqLZQ7maLEmhs1uqThPqPQ6YFyYJ9YrPUEFuA",
+      "slot": "908",
+      "computeUnits": "908797",
+      "bytes": 343
+    },
+    {
+      "identity": "B wasm-generated key",
+      "step": "enroll (proof)",
+      "signer": "wasm",
+      "outcome": "confirmed",
+      "ms": 5109.993483999999,
+      "signature": "45jGpY7XJ2kxuHAyCR8aE5QB41Fm8vYvFGSZiRzdLmXWucX9G1HmoPwj4pxi51AwEQBvQd59A1LnSXYcD5zZYQUv",
+      "slot": "924",
+      "computeUnits": "908669",
+      "bytes": 343
+    },
+    {
+      "identity": "B wasm-generated key",
+      "step": "increment 1",
+      "signer": "native",
+      "outcome": "confirmed",
+      "ms": 2722.265403999998,
+      "signature": "3oPwhgN2i9W5Y3twWm63zj2KmC3mjqg8HXTvZLKvsVJ6FbqmVchfNzYuo8g6GJahVmq8LxjQG83SMJ2756kTJrju",
+      "slot": "931",
+      "computeUnits": "910472",
+      "bytes": 376
+    },
+    {
+      "identity": "B wasm-generated key",
+      "step": "increment 2",
+      "signer": "wasm",
+      "outcome": "confirmed",
+      "ms": 2479.7191569999995,
+      "signature": "5Pndbm5XurMeYzrxeiqVNNPXggEiCMxjAwCfjhXLbvPR41LveMxSs9T9FgsWEj6bJn8Un1FmiGHwmREg4Hvs1mTs",
+      "slot": "936",
+      "computeUnits": "910488",
+      "bytes": 376
+    },
+    {
+      "identity": "B wasm-generated key",
+      "step": "increment 3",
+      "signer": "native",
+      "outcome": "confirmed",
+      "ms": 2199.162215000004,
+      "signature": "4cF48h9NCkcpBrm4FT3UTSXaEQF8gcfvhfikjuXNP9mCr5p3P12S6SSkZTR629eQppFzwMCxat2JYo3sQztVFw9E",
+      "slot": "941",
+      "computeUnits": "910436",
+      "bytes": 376
+    },
+    {
+      "identity": "B wasm-generated key",
+      "step": "revoke",
+      "signer": "native",
+      "outcome": "confirmed",
+      "ms": 2249.987577,
+      "signature": "3z12UvekxBAXXmenULRYe4q33UeajV8YQNefdgV3ZjYr8inGxQ4HhiehL5xptVUEz1BNWkTjko4orhQ8Pswoc8Zy",
+      "slot": "951",
+      "computeUnits": "908691",
+      "bytes": 343
+    }
+  ],
+  "postRevocationProbes": [
+    {
+      "identity": "A native-generated key",
+      "backend": "native",
+      "code": "REVOKED",
+      "signedDelta": 0,
+      "sendsDelta": 0
+    },
+    {
+      "identity": "A native-generated key",
+      "backend": "wasm",
+      "code": "REVOKED",
+      "signedDelta": 0,
+      "sendsDelta": 0
+    },
+    {
+      "identity": "B wasm-generated key",
+      "backend": "wasm",
+      "code": "REVOKED",
+      "signedDelta": 0,
+      "sendsDelta": 0
+    },
+    {
+      "identity": "B wasm-generated key",
+      "backend": "native",
+      "code": "REVOKED",
+      "signedDelta": 0,
+      "sendsDelta": 0
+    }
+  ]
+}

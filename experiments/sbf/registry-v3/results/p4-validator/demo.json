@@ -1,0 +1,870 @@
+{
+  "backend": "native",
+  "sdkRuntime": "node-native",
+  "program": "FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV",
+  "owner": "Dr2FrHob7LM3r2MsVfyUwGLBSpz3NTETcrf9xeSiLXur",
+  "steps": [
+    {
+      "step": "enroll",
+      "result": {
+        "identity": {
+          "address": "DWNUQ1k4WWkPap6KTRa4cxiDwviF81HYutc264X8RgsZ",
+          "status": 4,
+          "bump": 255,
+          "programId": "FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV",
+          "owner": "Dr2FrHob7LM3r2MsVfyUwGLBSpz3NTETcrf9xeSiLXur",
+          "generation": "0",
+          "sequence": "1",
+          "keyAccount": "3yixgrQJsjkr5aKRjLw8roPQEWZhiMvfADy8uMQkcQ2c",
+          "keyDigest": "<32 bytes>",
+          "precompute": "HsW5ppwdniXcTFN1rcRbfbdET2HkBSpGtZruf8Q6pNVS",
+          "activatedSlot": "966",
+          "revokedSlot": "0",
+          "lamports": "2672640"
+        },
+        "transactions": [
+          {
+            "label": "begin + create stage",
+            "signature": "drvexs5TT52TDcdf49v5faLomZXTnnfGiBygZ7zMtCWS8ZcBT2fvRBL2aYWo85bJh6PkY1wqfRNCCNGrFPwka7u",
+            "slot": "956",
+            "bytes": 311,
+            "computeUnits": "52781",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program 11111111111111111111111111111111 invoke [2]",
+              "Program 11111111111111111111111111111111 success",
+              "Program 11111111111111111111111111111111 invoke [2]",
+              "Program 11111111111111111111111111111111 success",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 22514 of 400000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program 11111111111111111111111111111111 invoke [2]",
+              "Program 11111111111111111111111111111111 success",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 30267 of 377486 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "upload key 1/2",
+            "signature": "2S5adsRrNnhaGecnHHQ9Tg4ALbBtbndeP8AWtWh5RSKXUNso9ND4aDunzSEroPkTVyaWMnbxShF6H4RhcABnMVUD",
+            "slot": "957",
+            "bytes": 1216,
+            "computeUnits": "3941",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 3941 of 200000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "upload key 2/2 (seal)",
+            "signature": "27n3KX2aUqeeDDbFdHiYt7ZiAGwXCw6VGdfWKigA6vb6SPGrzuRRQsuXqSXqQskvcQvCCshU6n5opQhoiQjE1j4i",
+            "slot": "958",
+            "bytes": 1216,
+            "computeUnits": "5101",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 5101 of 200000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "precompute init grow x3 derive 0-6",
+            "signature": "57H6sanD7iCp6rPVjW3vCNghaYGbp6V2BSqKkeGJvTJsPMRoLJKtwF3xpzFGZy1u9RnGTXkyzkey7dDSKeaSKcbo",
+            "slot": "959",
+            "bytes": 380,
+            "computeUnits": "441387",
+            "feeLamports": "5000",
+            "logs": [
+              "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+              "Program ComputeBudget111111111111111111111111111111 success",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program 11111111111111111111111111111111 invoke [2]",
+              "Program 11111111111111111111111111111111 success",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 70683 of 1399850 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 7280 of 1329167 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 7283 of 1321887 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 7275 of 1314604 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 348716 of 1307329 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "precompute derive 7-21",
+            "signature": "2934NxCqgX28WzZs8k4UHZ1JRDmB3AG1Xg8LtPk66k5ZYxZUbibymcq8RSnbHFFk6WApscYUEiAWAqpWQNqxGREu",
+            "slot": "960",
+            "bytes": 314,
+            "computeUnits": "1019473",
+            "feeLamports": "5000",
+            "logs": [
+              "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+              "Program ComputeBudget111111111111111111111111111111 success",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 1019323 of 1399850 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "precompute derive 22-36 finalize",
+            "signature": "317d2rMvGq4DcxazJvTnno4W51RK1v96ovvH7DYjkYsnLqnjLAdsKsjyqnSMdm3zgpc256Gj6Uf93JHm5SFk8Ybm",
+            "slot": "961",
+            "bytes": 322,
+            "computeUnits": "1046347",
+            "feeLamports": "5000",
+            "logs": [
+              "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+              "Program ComputeBudget111111111111111111111111111111 success",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 1019323 of 1399850 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 26874 of 380527 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "stage fragment 1/4",
+            "signature": "4NxAGZH9TFY4w4uawsj4QPuwpXxtxV71ub7kx638vfhDkbvak1TXRq3XxweQ3ZpDx7mLowwtBBo9HJAxuUoT6vS8",
+            "slot": "962",
+            "bytes": 1199,
+            "computeUnits": "4112",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4112 of 200000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "stage fragment 2/4",
+            "signature": "5Sazabzn9hqcXTnvEe1eDtVEB36G2GUyi6ixzJKbs22mdMRzcAUv1fJxqpXurvvF37aTpRDB3R3STURqB35H8rcV",
+            "slot": "963",
+            "bytes": 1199,
+            "computeUnits": "4084",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4084 of 200000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "stage fragment 3/4",
+            "signature": "5eX2U16fBugyHAW6W9soWrsWL73DtAQK1MhQHXwqz7BG6ZEr73nXkBPAwzXcizRW6Mm6hgA9exnVJMsMc4qRcR2w",
+            "slot": "964",
+            "bytes": 1199,
+            "computeUnits": "4084",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4084 of 200000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "stage fragment 4/4",
+            "signature": "65FunWKHCap2txW37Hh89DDDQ1ZhFBRtk5NHriJc7rvETPVdjaTbxb5rZ4GLBKjephMEusvYZTiJVeASvo1gMEjS",
+            "slot": "965",
+            "bytes": 736,
+            "computeUnits": "4082",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4082 of 200000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "activate (proof of possession)",
+            "signature": "K4aE5BBTvQn9uzPLaVQ8SkrR8rjBFEtTS3UmGZDqBrwe5vj8KLNwBcq867L6eMMoXojVifvNrkZ34Gd2YyMqPkv",
+            "slot": "966",
+            "bytes": 343,
+            "computeUnits": "908811",
+            "feeLamports": "5000",
+            "logs": [
+              "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+              "Program ComputeBudget111111111111111111111111111111 success",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 908661 of 1399850 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          }
+        ],
+        "resumedFrom": "begin",
+        "activation": {
+          "kind": "confirmed",
+          "signature": "K4aE5BBTvQn9uzPLaVQ8SkrR8rjBFEtTS3UmGZDqBrwe5vj8KLNwBcq867L6eMMoXojVifvNrkZ34Gd2YyMqPkv",
+          "slot": "966",
+          "receipt": {
+            "label": "activate (proof of possession)",
+            "signature": "K4aE5BBTvQn9uzPLaVQ8SkrR8rjBFEtTS3UmGZDqBrwe5vj8KLNwBcq867L6eMMoXojVifvNrkZ34Gd2YyMqPkv",
+            "slot": "966",
+            "bytes": 343,
+            "computeUnits": "908811",
+            "feeLamports": "5000",
+            "logs": [
+              "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+              "Program ComputeBudget111111111111111111111111111111 success",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 908661 of 1399850 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          "nonce": "0",
+          "observation": {
+            "status": "observed",
+            "identityStatus": 4,
+            "sequence": "1",
+            "includesLaterOperations": false,
+            "contextSlot": "966"
+          },
+          "transactions": [
+            {
+              "label": "begin + create stage",
+              "signature": "drvexs5TT52TDcdf49v5faLomZXTnnfGiBygZ7zMtCWS8ZcBT2fvRBL2aYWo85bJh6PkY1wqfRNCCNGrFPwka7u",
+              "slot": "956",
+              "bytes": 311,
+              "computeUnits": "52781",
+              "feeLamports": "5000",
+              "logs": [
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+                "Program 11111111111111111111111111111111 invoke [2]",
+                "Program 11111111111111111111111111111111 success",
+                "Program 11111111111111111111111111111111 invoke [2]",
+                "Program 11111111111111111111111111111111 success",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 22514 of 400000 compute units",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+                "Program 11111111111111111111111111111111 invoke [2]",
+                "Program 11111111111111111111111111111111 success",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 30267 of 377486 compute units",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+              ]
+            },
+            {
+              "label": "upload key 1/2",
+              "signature": "2S5adsRrNnhaGecnHHQ9Tg4ALbBtbndeP8AWtWh5RSKXUNso9ND4aDunzSEroPkTVyaWMnbxShF6H4RhcABnMVUD",
+              "slot": "957",
+              "bytes": 1216,
+              "computeUnits": "3941",
+              "feeLamports": "5000",
+              "logs": [
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 3941 of 200000 compute units",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+              ]
+            },
+            {
+              "label": "upload key 2/2 (seal)",
+              "signature": "27n3KX2aUqeeDDbFdHiYt7ZiAGwXCw6VGdfWKigA6vb6SPGrzuRRQsuXqSXqQskvcQvCCshU6n5opQhoiQjE1j4i",
+              "slot": "958",
+              "bytes": 1216,
+              "computeUnits": "5101",
+              "feeLamports": "5000",
+              "logs": [
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 5101 of 200000 compute units",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+              ]
+            },
+            {
+              "label": "precompute init grow x3 derive 0-6",
+              "signature": "57H6sanD7iCp6rPVjW3vCNghaYGbp6V2BSqKkeGJvTJsPMRoLJKtwF3xpzFGZy1u9RnGTXkyzkey7dDSKeaSKcbo",
+              "slot": "959",
+              "bytes": 380,
+              "computeUnits": "441387",
+              "feeLamports": "5000",
+              "logs": [
+                "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+                "Program ComputeBudget111111111111111111111111111111 success",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+                "Program 11111111111111111111111111111111 invoke [2]",
+                "Program 11111111111111111111111111111111 success",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 70683 of 1399850 compute units",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 7280 of 1329167 compute units",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 7283 of 1321887 compute units",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 7275 of 1314604 compute units",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 348716 of 1307329 compute units",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+              ]
+            },
+            {
+              "label": "precompute derive 7-21",
+              "signature": "2934NxCqgX28WzZs8k4UHZ1JRDmB3AG1Xg8LtPk66k5ZYxZUbibymcq8RSnbHFFk6WApscYUEiAWAqpWQNqxGREu",
+              "slot": "960",
+              "bytes": 314,
+              "computeUnits": "1019473",
+              "feeLamports": "5000",
+              "logs": [
+                "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+                "Program ComputeBudget111111111111111111111111111111 success",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 1019323 of 1399850 compute units",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+              ]
+            },
+            {
+              "label": "precompute derive 22-36 finalize",
+              "signature": "317d2rMvGq4DcxazJvTnno4W51RK1v96ovvH7DYjkYsnLqnjLAdsKsjyqnSMdm3zgpc256Gj6Uf93JHm5SFk8Ybm",
+              "slot": "961",
+              "bytes": 322,
+              "computeUnits": "1046347",
+              "feeLamports": "5000",
+              "logs": [
+                "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+                "Program ComputeBudget111111111111111111111111111111 success",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 1019323 of 1399850 compute units",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 26874 of 380527 compute units",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+              ]
+            },
+            {
+              "label": "stage fragment 1/4",
+              "signature": "4NxAGZH9TFY4w4uawsj4QPuwpXxtxV71ub7kx638vfhDkbvak1TXRq3XxweQ3ZpDx7mLowwtBBo9HJAxuUoT6vS8",
+              "slot": "962",
+              "bytes": 1199,
+              "computeUnits": "4112",
+              "feeLamports": "5000",
+              "logs": [
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4112 of 200000 compute units",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+              ]
+            },
+            {
+              "label": "stage fragment 2/4",
+              "signature": "5Sazabzn9hqcXTnvEe1eDtVEB36G2GUyi6ixzJKbs22mdMRzcAUv1fJxqpXurvvF37aTpRDB3R3STURqB35H8rcV",
+              "slot": "963",
+              "bytes": 1199,
+              "computeUnits": "4084",
+              "feeLamports": "5000",
+              "logs": [
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4084 of 200000 compute units",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+              ]
+            },
+            {
+              "label": "stage fragment 3/4",
+              "signature": "5eX2U16fBugyHAW6W9soWrsWL73DtAQK1MhQHXwqz7BG6ZEr73nXkBPAwzXcizRW6Mm6hgA9exnVJMsMc4qRcR2w",
+              "slot": "964",
+              "bytes": 1199,
+              "computeUnits": "4084",
+              "feeLamports": "5000",
+              "logs": [
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4084 of 200000 compute units",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+              ]
+            },
+            {
+              "label": "stage fragment 4/4",
+              "signature": "65FunWKHCap2txW37Hh89DDDQ1ZhFBRtk5NHriJc7rvETPVdjaTbxb5rZ4GLBKjephMEusvYZTiJVeASvo1gMEjS",
+              "slot": "965",
+              "bytes": 736,
+              "computeUnits": "4082",
+              "feeLamports": "5000",
+              "logs": [
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4082 of 200000 compute units",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+              ]
+            },
+            {
+              "label": "activate (proof of possession)",
+              "signature": "K4aE5BBTvQn9uzPLaVQ8SkrR8rjBFEtTS3UmGZDqBrwe5vj8KLNwBcq867L6eMMoXojVifvNrkZ34Gd2YyMqPkv",
+              "slot": "966",
+              "bytes": 343,
+              "computeUnits": "908811",
+              "feeLamports": "5000",
+              "logs": [
+                "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+                "Program ComputeBudget111111111111111111111111111111 success",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 908661 of 1399850 compute units",
+                "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": "create counter",
+      "result": {
+        "label": "create counter",
+        "signature": "25aAjXgytEVuXdouafFmpE48Yd4ShcLFz9u2QX78HzXCJozsJCydpZeyZGuMgUNnKm77A7GxknrAXJf9QwgCou7a",
+        "slot": "967",
+        "bytes": 270,
+        "computeUnits": "5577",
+        "feeLamports": "5000",
+        "logs": [
+          "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+          "Program 11111111111111111111111111111111 invoke [2]",
+          "Program 11111111111111111111111111111111 success",
+          "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 5577 of 200000 compute units",
+          "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+        ]
+      }
+    },
+    {
+      "step": "increment 1",
+      "result": {
+        "kind": "confirmed",
+        "signature": "5ownaZ4yTkiEsSbXBgMG7NqAoMFhgKu12HDYYJHBD16zU5GDawpb6wbb4wpHnCr4QqSx9MsCrcJ9ZqgMV6RNcsNz",
+        "slot": "973",
+        "receipt": {
+          "label": "increment",
+          "signature": "5ownaZ4yTkiEsSbXBgMG7NqAoMFhgKu12HDYYJHBD16zU5GDawpb6wbb4wpHnCr4QqSx9MsCrcJ9ZqgMV6RNcsNz",
+          "slot": "973",
+          "bytes": 376,
+          "computeUnits": "910378",
+          "feeLamports": "5000",
+          "logs": [
+            "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+            "Program ComputeBudget111111111111111111111111111111 success",
+            "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+            "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 910228 of 1399850 compute units",
+            "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+          ]
+        },
+        "nonce": "1",
+        "observation": {
+          "status": "observed",
+          "identityStatus": 4,
+          "sequence": "2",
+          "counter": "1",
+          "includesLaterOperations": false,
+          "contextSlot": "973"
+        },
+        "transactions": [
+          {
+            "label": "create stage",
+            "signature": "5pT5HVn7LKYbD38ZqhTyhNZeZka9Bp91KrVUPBdhQdpBbk5kvnJpGCnthGo5inNEiX5Qt9Nzd3vJPiuxVwm9j9yp",
+            "slot": "968",
+            "bytes": 270,
+            "computeUnits": "28767",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program 11111111111111111111111111111111 invoke [2]",
+              "Program 11111111111111111111111111111111 success",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 28767 of 200000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "stage fragment 1/4",
+            "signature": "3pPpGbwZFgw9vQyjVh7adnrTKY3pt3zT1q96oT9qYnCrVA9SJuRWHaqsvXTzDztjf4xe37uyGsMHSAVdkRSJ7GkB",
+            "slot": "969",
+            "bytes": 1199,
+            "computeUnits": "4112",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4112 of 200000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "stage fragment 2/4",
+            "signature": "5D6R4iquvDFjAnrJuNs6CpBf3tp58SQYSpqpuPtpG3r2zk3AcCV4mrAAFFqjAA1w66csC5dskaAw6jxUxuW6PFCs",
+            "slot": "970",
+            "bytes": 1199,
+            "computeUnits": "4084",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4084 of 200000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "stage fragment 3/4",
+            "signature": "LfT2r6X76smCFTo4aaXvUCepeeACnYkLtHvAqHPgvwsmT2RXG6VkCKV9ftHdUCz6fNccz6pD1dNALgHRQLptTuL",
+            "slot": "971",
+            "bytes": 1199,
+            "computeUnits": "4084",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4084 of 200000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "stage fragment 4/4",
+            "signature": "2Ak6JUG2SbjqwMoWY7dPcfMtwjuA4njsM7RSsQ5YLRuHfK1i9zCtXmZQyMMAktvj3xZbAtXLEu2T27D3YrYmXkwx",
+            "slot": "972",
+            "bytes": 736,
+            "computeUnits": "4082",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4082 of 200000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "increment",
+            "signature": "5ownaZ4yTkiEsSbXBgMG7NqAoMFhgKu12HDYYJHBD16zU5GDawpb6wbb4wpHnCr4QqSx9MsCrcJ9ZqgMV6RNcsNz",
+            "slot": "973",
+            "bytes": 376,
+            "computeUnits": "910378",
+            "feeLamports": "5000",
+            "logs": [
+              "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+              "Program ComputeBudget111111111111111111111111111111 success",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 910228 of 1399850 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step": "increment 2",
+      "result": {
+        "kind": "confirmed",
+        "signature": "5cnRcqR6UUPmt3SNfChGpwcj32Tu8sZc1GbRvWVEJDQKx9PJpneXtr239KQNM2e2Ewhu6ELtxo5896YNGR7AyZTF",
+        "slot": "978",
+        "receipt": {
+          "label": "increment",
+          "signature": "5cnRcqR6UUPmt3SNfChGpwcj32Tu8sZc1GbRvWVEJDQKx9PJpneXtr239KQNM2e2Ewhu6ELtxo5896YNGR7AyZTF",
+          "slot": "978",
+          "bytes": 376,
+          "computeUnits": "910521",
+          "feeLamports": "5000",
+          "logs": [
+            "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+            "Program ComputeBudget111111111111111111111111111111 success",
+            "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+            "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 910371 of 1399850 compute units",
+            "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+          ]
+        },
+        "nonce": "2",
+        "observation": {
+          "status": "observed",
+          "identityStatus": 4,
+          "sequence": "3",
+          "counter": "2",
+          "includesLaterOperations": false,
+          "contextSlot": "978"
+        },
+        "transactions": [
+          {
+            "label": "stage fragment 1/4",
+            "signature": "4W8G4nC6513ohhroHDHVE5CYNYb2cSb3ZxJ1UpvjynfAanb9yo8o7gA4p9NhG7XDZ99hPNTc8GEr3427fNGA9889",
+            "slot": "974",
+            "bytes": 1199,
+            "computeUnits": "4112",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4112 of 200000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "stage fragment 2/4",
+            "signature": "5ASPqUsQdHnNsgCvwGMsUcnJmFsTokrf9L2HRmjaaW2nXVUoBYE464QYv2hUi2YAD86EBBPZNBe7ay7JsGGb4xRe",
+            "slot": "975",
+            "bytes": 1199,
+            "computeUnits": "4084",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4084 of 200000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "stage fragment 3/4",
+            "signature": "2Nm8rFNVv956eqTf28bkhJG1L5bLgoGyAH2GNzKmzXk3Q8EVpVood4qLJWvHm4se9PSprxvxia5MT3FeoqjhfXr3",
+            "slot": "976",
+            "bytes": 1199,
+            "computeUnits": "4084",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4084 of 200000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "stage fragment 4/4",
+            "signature": "sKBiT7NEEgSNh6BHvFJzPnewic76nvna6MJbm56NnkdLxsF99BVbaP7AR63AdLC6rVGoF9QTHmPgu57j6HgD41L",
+            "slot": "977",
+            "bytes": 736,
+            "computeUnits": "4082",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4082 of 200000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "increment",
+            "signature": "5cnRcqR6UUPmt3SNfChGpwcj32Tu8sZc1GbRvWVEJDQKx9PJpneXtr239KQNM2e2Ewhu6ELtxo5896YNGR7AyZTF",
+            "slot": "978",
+            "bytes": 376,
+            "computeUnits": "910521",
+            "feeLamports": "5000",
+            "logs": [
+              "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+              "Program ComputeBudget111111111111111111111111111111 success",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 910371 of 1399850 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step": "increment 3",
+      "result": {
+        "kind": "confirmed",
+        "signature": "2BT8bDrTcCRSE2mfQRDnSn5PBJPsQg2NiL248uEhZcXwCRZapt6cc5h3F1CXJSznEssAHsgeRFmbLaNrNQM6JQ1F",
+        "slot": "983",
+        "receipt": {
+          "label": "increment",
+          "signature": "2BT8bDrTcCRSE2mfQRDnSn5PBJPsQg2NiL248uEhZcXwCRZapt6cc5h3F1CXJSznEssAHsgeRFmbLaNrNQM6JQ1F",
+          "slot": "983",
+          "bytes": 376,
+          "computeUnits": "910485",
+          "feeLamports": "5000",
+          "logs": [
+            "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+            "Program ComputeBudget111111111111111111111111111111 success",
+            "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+            "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 910335 of 1399850 compute units",
+            "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+          ]
+        },
+        "nonce": "3",
+        "observation": {
+          "status": "observed",
+          "identityStatus": 4,
+          "sequence": "4",
+          "counter": "3",
+          "includesLaterOperations": false,
+          "contextSlot": "983"
+        },
+        "transactions": [
+          {
+            "label": "stage fragment 1/4",
+            "signature": "4tBgtFSTA9RxsEQ37WbShNyKo5xW6z31EjgrGhAsvkZfTq6ASxoGbPZD4fLAD3e2Ged5TxZR4ThziVdz285tfvWT",
+            "slot": "979",
+            "bytes": 1199,
+            "computeUnits": "4112",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4112 of 200000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "stage fragment 2/4",
+            "signature": "4XLWDdpvi4UqKoPr978ienXuXGptEV6YRKYj2CkbGiopfPG7T2NM7aJ7CjkHPt5uiheecbarMvYYsh8V3P2ZQisy",
+            "slot": "980",
+            "bytes": 1199,
+            "computeUnits": "4084",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4084 of 200000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "stage fragment 3/4",
+            "signature": "5frPwBAZfL29grVotiTXu8431kMcLBj59LEd6qyFzeSF17JFtofPYcvVCeM6bm91buzKEc5gmmTz9VRmSXQ6ZAmX",
+            "slot": "981",
+            "bytes": 1199,
+            "computeUnits": "4084",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4084 of 200000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "stage fragment 4/4",
+            "signature": "3455fa6G6sEYfNbudCPeEkZJxprs9JstUeBY341oxhoqB9HRhbwCtBLiWduypFynL79HRbVjdECM2PdoqJs7SXP9",
+            "slot": "982",
+            "bytes": 736,
+            "computeUnits": "4082",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4082 of 200000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "increment",
+            "signature": "2BT8bDrTcCRSE2mfQRDnSn5PBJPsQg2NiL248uEhZcXwCRZapt6cc5h3F1CXJSznEssAHsgeRFmbLaNrNQM6JQ1F",
+            "slot": "983",
+            "bytes": 376,
+            "computeUnits": "910485",
+            "feeLamports": "5000",
+            "logs": [
+              "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+              "Program ComputeBudget111111111111111111111111111111 success",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 910335 of 1399850 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step": "revoke",
+      "result": {
+        "kind": "confirmed",
+        "signature": "5bfcoBsaN5qS6CoXrC6JKjaW71SdbNgVB7hnLBmkmX1GgH1Gftev4cjZvR4MysB44cEyhkPi7T7qtfrmCSDpWEC4",
+        "slot": "988",
+        "receipt": {
+          "label": "revoke",
+          "signature": "5bfcoBsaN5qS6CoXrC6JKjaW71SdbNgVB7hnLBmkmX1GgH1Gftev4cjZvR4MysB44cEyhkPi7T7qtfrmCSDpWEC4",
+          "slot": "988",
+          "bytes": 343,
+          "computeUnits": "908597",
+          "feeLamports": "5000",
+          "logs": [
+            "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+            "Program ComputeBudget111111111111111111111111111111 success",
+            "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+            "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 908447 of 1399850 compute units",
+            "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+          ]
+        },
+        "nonce": "4",
+        "observation": {
+          "status": "observed",
+          "identityStatus": 5,
+          "sequence": "5",
+          "includesLaterOperations": false,
+          "contextSlot": "988"
+        },
+        "transactions": [
+          {
+            "label": "stage fragment 1/4",
+            "signature": "4ybH7JbwaEna3Ro2rNZ7WzyFS7KNjKm2dDPHx5sBUFJUQNUTgYmk1DqFKPtLbHchFW7psZMm3Xe5hgqGA4YoXmat",
+            "slot": "984",
+            "bytes": 1199,
+            "computeUnits": "4112",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4112 of 200000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "stage fragment 2/4",
+            "signature": "42VBEbE5RATfbZajFcGPybLSsMg2ewPxwBWQ1gMWjtnEGCv2fzRPGPskKtuTT1WJQwTzbHAJJE6A8ntBgAeysa6P",
+            "slot": "985",
+            "bytes": 1199,
+            "computeUnits": "4084",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4084 of 200000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "stage fragment 3/4",
+            "signature": "5e5xAbfDcwzSvm919MbtcTFZzf5PR88Q7Z5eFk1bsAUcDfMHbH39G6snG7Bm16MMq9qJMbBxNqTwYfRJTotbQanK",
+            "slot": "986",
+            "bytes": 1199,
+            "computeUnits": "4084",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4084 of 200000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "stage fragment 4/4",
+            "signature": "3cUoFLU68uSq9DHRSKwmDmYZP9iLhEgyF8CWspMLfMkSahbanBsMhLkDbb8gc88JGqpbgysEJ5qpVgHR47MX1MgA",
+            "slot": "987",
+            "bytes": 736,
+            "computeUnits": "4082",
+            "feeLamports": "5000",
+            "logs": [
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 4082 of 200000 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          },
+          {
+            "label": "revoke",
+            "signature": "5bfcoBsaN5qS6CoXrC6JKjaW71SdbNgVB7hnLBmkmX1GgH1Gftev4cjZvR4MysB44cEyhkPi7T7qtfrmCSDpWEC4",
+            "slot": "988",
+            "bytes": 343,
+            "computeUnits": "908597",
+            "feeLamports": "5000",
+            "logs": [
+              "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+              "Program ComputeBudget111111111111111111111111111111 success",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 908447 of 1399850 compute units",
+              "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step": "close revoked",
+      "result": {
+        "label": "close revoked key material",
+        "signature": "63MYPRmsTs9gFzYUWpynJAGdT2w9WvfU8RUuTT9uRmmVgMk5cdCnFgdYutwuAPQEbnNeQeLChR9At7xgsay4zwmR",
+        "slot": "989",
+        "bytes": 270,
+        "computeUnits": "7554",
+        "feeLamports": "5000",
+        "logs": [
+          "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV invoke [1]",
+          "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV consumed 7554 of 200000 compute units",
+          "Program FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV success"
+        ]
+      },
+      "balanceBefore": "19682543120",
+      "balanceAfter": "19971183240"
+    }
+  ],
+  "signed": 5
+}

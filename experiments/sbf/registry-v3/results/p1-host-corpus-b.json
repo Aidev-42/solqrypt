@@ -1,0 +1,42 @@
+{
+  "format": "solqrypt-m56-host-scratch/1",
+  "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "flags": [
+    "-std=c11",
+    "-O1",
+    "-g",
+    "-fno-omit-frame-pointer",
+    "-fsanitize=address,undefined",
+    "-fno-sanitize-recover=all",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-function",
+    "-Wno-unused-parameter"
+  ],
+  "corpus": {
+    "file": "corpus-b.json",
+    "sha256": "38888fa3af4349a1c758db65af503309c1f3fa3f5f573889b454a0031ad83fb8",
+    "inputs": 225,
+    "valid": 25
+  },
+  "results": {
+    "hint_count_over_omega:-6": 25,
+    "hint_indices_unordered:-6": 25,
+    "hint_nonzero_padding:-6": 25,
+    "tamper_ctilde:-6": 25,
+    "tamper_z:-6": 25,
+    "valid:0": 25,
+    "wrong_key:-6": 25,
+    "wrong_message:-6": 25,
+    "z_out_of_bound:-6": 25
+  },
+  "v3EqualsM541": true,
+  "agreesWithHost": true,
+  "mismatches": [],
+  "harnessNotes": [
+    "# rejected arguments: NULL, short by 1, misaligned by 1..31: all SQK_BAD_ARGUMENT, no writes",
+    "# scratch bytes 9216, alignment 32"
+  ],
+  "sanitizerReports": 0,
+  "sanitizerNegativeControl": "heap-buffer-overflow detected (one byte past an exact-size scratch)"
+}

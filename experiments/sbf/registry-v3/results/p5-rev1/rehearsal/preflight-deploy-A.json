@@ -1,0 +1,324 @@
+{
+  "tool": "solqrypt-devnet-preflight",
+  "version": 2,
+  "time": "2026-12-23T09:31:09.331Z",
+  "purpose": "deploy",
+  "mode": "rehearsal-devnet-elf",
+  "rehearsal": true,
+  "network": "devnet",
+  "endpointHost": "127.0.0.1:8899",
+  "genesisHash": "FArQtzeagnhjheP6EMhShVtK8rk63bWh7mLfcqGv6Pte",
+  "programSha256": "a1d075c4f141542213ae4b7e4dd15d5ee16aac16a4d8c64f196aec6951fb4324",
+  "programBytes": 95280,
+  "programId": "oLgAcm7XR3woEFY4oBrv3qXNKbXtKqdngChDQEyRCtL",
+  "programIdState": "unused",
+  "roles": {
+    "deployer": "CmuNfC79zRk49CQVFVEDEWZMpHVHxMyERZMLzorgjXz1",
+    "owner-a": "GNJ5kTyyypZGftbWwCFHScbYFQCKa6B5go7EgUbVS6nw",
+    "relayer": "EJQV1Kry1wzjwB61SyiJjQtCB7sRajwfQRokSZvHNuMg",
+    "owner-b": "CwW9eMx6P6TfQEcBr9qzAAgRV2HLvLoyupagUdJn8X8p"
+  },
+  "lamportsPerByte": "6960",
+  "estimate": {
+    "programBytes": 95280,
+    "writeTransactions": 105,
+    "roles": {
+      "deployer": {
+        "peak": "1330866520",
+        "spent": "666569320",
+        "recovered": "664297200",
+        "locked": "665494320",
+        "signatures": 215,
+        "lines": [
+          {
+            "item": "buffer (refunded when the program is deployed)",
+            "lamports": "664297200"
+          },
+          {
+            "item": "ProgramData",
+            "lamports": "664352880"
+          },
+          {
+            "item": "program account",
+            "lamports": "1141440"
+          },
+          {
+            "item": "fees (215 signatures)",
+            "lamports": "1075000"
+          }
+        ]
+      },
+      "owner-a": {
+        "peak": "317471880",
+        "spent": "4083960",
+        "recovered": "313387920",
+        "locked": "4008960",
+        "signatures": 15,
+        "lines": [
+          {
+            "item": "identity (stays as REVOKED tombstone)",
+            "lamports": "2672640"
+          },
+          {
+            "item": "key account",
+            "lamports": "15367680"
+          },
+          {
+            "item": "precomputation",
+            "lamports": "273277440"
+          },
+          {
+            "item": "owner stage",
+            "lamports": "24742800"
+          },
+          {
+            "item": "counter (no closing instruction)",
+            "lamports": "1336320"
+          },
+          {
+            "item": "fees (15 signatures)",
+            "lamports": "75000"
+          }
+        ]
+      },
+      "relayer": {
+        "peak": "24877800",
+        "spent": "135000",
+        "recovered": "24742800",
+        "locked": "0",
+        "signatures": 27,
+        "lines": [
+          {
+            "item": "relayer stage",
+            "lamports": "24742800"
+          },
+          {
+            "item": "fees (27 signatures)",
+            "lamports": "135000"
+          }
+        ]
+      },
+      "owner-b": {
+        "peak": "42808120",
+        "spent": "2697640",
+        "recovered": "40110480",
+        "locked": "2672640",
+        "signatures": 5,
+        "lines": [
+          {
+            "item": "identity (EMPTY after cancellation; stays)",
+            "lamports": "2672640"
+          },
+          {
+            "item": "key account (returned by Cancel)",
+            "lamports": "15367680"
+          },
+          {
+            "item": "owner stage",
+            "lamports": "24742800"
+          },
+          {
+            "item": "fees (5 signatures)",
+            "lamports": "25000"
+          }
+        ]
+      }
+    },
+    "totalPeak": "1716024320",
+    "totalSpent": "673485920",
+    "recommended": {
+      "deployer": "1670000000",
+      "owner-a": "400000000",
+      "relayer": "40000000",
+      "owner-b": "60000000"
+    },
+    "totalRecommended": "2170000000"
+  },
+  "checks": [
+    {
+      "id": "endpoint",
+      "status": "pass",
+      "detail": {
+        "host": "127.0.0.1:8899",
+        "protocol": "http:"
+      }
+    },
+    {
+      "id": "genesis-hash",
+      "status": "pass",
+      "detail": {
+        "genesis": "FArQtzeagnhjheP6EMhShVtK8rk63bWh7mLfcqGv6Pte",
+        "expected": "a local validator"
+      }
+    },
+    {
+      "id": "cluster-version",
+      "status": "pass",
+      "detail": {
+        "version": "4.4.2"
+      }
+    },
+    {
+      "id": "feature-simd-0500",
+      "status": "pass",
+      "detail": {
+        "active": true,
+        "slot": "0",
+        "contextSlot": "98",
+        "note": "sBPF v3 is required for deployment; the Devnet build is sBPF v3"
+      }
+    },
+    {
+      "id": "feature-transaction-v1",
+      "status": "info",
+      "detail": {
+        "active": true,
+        "slot": "0",
+        "note": "the client sends legacy transactions only (E10)"
+      }
+    },
+    {
+      "id": "feature-rent-steps",
+      "status": "info",
+      "detail": {
+        "SIMD-0437-1 rent 6,333": {
+          "active": true,
+          "slot": "0"
+        },
+        "SIMD-0437-2 rent 5,080": {
+          "active": true,
+          "slot": "0"
+        },
+        "SIMD-0437-3 rent 2,575": {
+          "active": false,
+          "slot": null
+        },
+        "SIMD-0437-4 rent 1,322": {
+          "active": false,
+          "slot": null
+        },
+        "SIMD-0437-5 rent 696": {
+          "active": false,
+          "slot": null
+        }
+      }
+    },
+    {
+      "id": "transaction-format",
+      "status": "pass",
+      "detail": {
+        "client": "legacy (1,232 bytes)",
+        "largestMeasuredP4": 1216,
+        "note": "legacy transactions are accepted by every current cluster"
+      }
+    },
+    {
+      "id": "program-elf",
+      "status": "pass",
+      "detail": {
+        "ok": true,
+        "machine": 247,
+        "flags": 3,
+        "bytes": 95280,
+        "sha256": "a1d075c4f141542213ae4b7e4dd15d5ee16aac16a4d8c64f196aec6951fb4324",
+        "problems": []
+      }
+    },
+    {
+      "id": "loader-v3",
+      "status": "pass",
+      "detail": {
+        "present": true,
+        "executable": true
+      }
+    },
+    {
+      "id": "program-id",
+      "status": "pass",
+      "detail": {
+        "programId": "oLgAcm7XR3woEFY4oBrv3qXNKbXtKqdngChDQEyRCtL",
+        "state": "unused (confirmed absent)",
+        "contextSlot": "98"
+      }
+    },
+    {
+      "id": "rent",
+      "status": "pass",
+      "detail": {
+        "lamportsPerByte": "6960",
+        "formulaMatches": true,
+        "perAccount": {
+          "36": "1141440",
+          "64": "1336320",
+          "256": "2672640",
+          "2080": "15367680",
+          "3427": "24742800",
+          "39136": "273277440",
+          "95317": "664297200",
+          "95325": "664352880"
+        }
+      }
+    },
+    {
+      "id": "fees",
+      "status": "info",
+      "detail": {
+        "lamportsPerSignature": 5000,
+        "priorityFee": 0,
+        "deployWriteTransactions": 105
+      }
+    },
+    {
+      "id": "roles",
+      "status": "pass",
+      "detail": {
+        "required": ["deployer", "owner-a", "relayer", "owner-b"],
+        "configured": ["deployer", "owner-a", "relayer", "owner-b"],
+        "missing": []
+      }
+    },
+    {
+      "id": "balance-deployer",
+      "status": "pass",
+      "detail": {
+        "address": "CmuNfC79zRk49CQVFVEDEWZMpHVHxMyERZMLzorgjXz1",
+        "balance": "10.000000000",
+        "peakRequired": "1.330866520",
+        "recommended": "1.670000000"
+      }
+    },
+    {
+      "id": "balance-owner-a",
+      "status": "pass",
+      "detail": {
+        "address": "GNJ5kTyyypZGftbWwCFHScbYFQCKa6B5go7EgUbVS6nw",
+        "balance": "10.000000000",
+        "peakRequired": "0.317471880",
+        "recommended": "0.400000000"
+      }
+    },
+    {
+      "id": "balance-relayer",
+      "status": "pass",
+      "detail": {
+        "address": "EJQV1Kry1wzjwB61SyiJjQtCB7sRajwfQRokSZvHNuMg",
+        "balance": "10.000000000",
+        "peakRequired": "0.024877800",
+        "recommended": "0.040000000"
+      }
+    },
+    {
+      "id": "balance-owner-b",
+      "status": "pass",
+      "detail": {
+        "address": "CwW9eMx6P6TfQEcBr9qzAAgRV2HLvLoyupagUdJn8X8p",
+        "balance": "10.000000000",
+        "peakRequired": "0.042808120",
+        "recommended": "0.060000000"
+      }
+    }
+  ],
+  "ready": true,
+  "blockers": [],
+  "status": "ready"
+}

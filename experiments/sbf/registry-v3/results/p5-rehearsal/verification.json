@@ -1,0 +1,16 @@
+{
+  "tool": "solqrypt-devnet-verify-evidence",
+  "time": "2026-12-22T21:56:47.336Z",
+  "cluster": "rehearsal-localnet",
+  "verified": 154,
+  "mismatches": [],
+  "program": {
+    "programId": "Hxi5zYoTkLGzpYJ6PXvCvaKo5YpJHaW5fD3FbiLCTdo6",
+    "programDataAddress": "9EXan6zpX4Ki7AsrYFzrYkKCSkAraozeFt9rzx3DKqFs",
+    "programDataSha256": "66a4c1b2ef3c02b1b29654868d7e43cf0375366dfa76fa9bfd970714eaa3a6bc",
+    "elfBytes": 95232,
+    "lastDeploySlot": "301",
+    "upgradeAuthority": "5K5xYb7LTWR89vmpwBhNvt23YamkbdNH5GKNEQQJpLWj"
+  },
+  "pass": true
+}

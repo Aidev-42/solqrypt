@@ -1,0 +1,38 @@
+{
+  "name": "@solqrypt/registry",
+  "version": "0.1.0-preview.1",
+  "private": false,
+  "description": "Experimental TypeScript client for the SolQrypt ML-DSA-65 key registry (M5.6). Local validator and Devnet only; Mainnet is rejected. ML-DSA operations are performed by @solqrypt/sdk; this package contains no cryptographic implementations.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "engines": {
+    "node": "^22.13.0 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "example:mock": "vitest run test/examples.test.ts -t mock-workflow",
+    "integration:local": "bash integration/run-local.sh"
+  },
+  "dependencies": {
+    "@solana/kit": "8.7.0",
+    "@solqrypt/sdk": "0.1.0-preview.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "preview"
+  }
+}

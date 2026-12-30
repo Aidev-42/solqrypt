@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "lib": ["ES2023", "DOM"],
+    "paths": {
+      "@solqrypt/sdk": ["../typescript/src/index.ts"],
+      "@solqrypt/sdk/node": ["../typescript/src/node.ts"],
+      "@solqrypt/sdk/wasm": ["../typescript/src/wasm.ts"],
+      "@solqrypt/registry": ["./src/index.ts"]
+    }
+  },
+  "include": ["src", "test", "examples", "integration", "devnet", "vitest.config.ts"]
+}

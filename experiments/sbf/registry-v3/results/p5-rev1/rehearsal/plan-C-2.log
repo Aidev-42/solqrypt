@@ -1,0 +1,21 @@
+{
+  "state": "not-started",
+  "reasons": [],
+  "buffer": {
+    "address": "EQzRK61pT9EQLX7TM1NJxDjjLmQo5F2cqmk7k48Sz1tv",
+    "exists": false,
+    "owner": null,
+    "authority": null,
+    "lamports": null,
+    "chunks": null
+  },
+  "program": {
+    "exists": false,
+    "programData": null,
+    "sha256": null,
+    "upgradeAuthority": null
+  },
+  "contextSlot": "3632"
+}
+next: nothing on-chain; deploy-devnet.sh can start (a new evidence directory is not needed if this one holds only the intent)
+Nothing was changed.

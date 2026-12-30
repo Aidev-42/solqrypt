@@ -1,0 +1,18 @@
+== 1 Agave CLI
+solana-cli 4.4.2 (src:1def29ed; feat:9fd5a0b5, client:Agave)
+== 2 URL
+== 3 genesis hash
+CDdE7mhaTFfGcFw7Si3fnisQPbRX95WCPvr6bZDSWsEP
+== 4 binary
+a1d075c4f141542213ae4b7e4dd15d5ee16aac16a4d8c64f196aec6951fb4324  registry-v3-devnet.so (95280 bytes, sBPF v3)
+== 5 keys
+deployer 5K5xYb7LTWR89vmpwBhNvt23YamkbdNH5GKNEQQJpLWj; upgrade authority HfzuYfzG9Lw8ZKCuVR5qjMempWUMyiBTUJZDP4cvkR7F; program FWyyhBSdBmN2WeWamMFv1RhY9gnRxL4KLXgSTRg5HNd2; buffer CdEdQHAXEzfUPLhZHgkERw2KYhCECFrGXxu9EyHkv8Zu
+== 6 preflight
+preflight 2026-12-22T21:44:13.185Z: rehearsal; deployer peak requirement 1.330866520 SOL, balance 10.000000000 SOL
+== 7 approval
+About to deploy registry-v3-devnet.so (a1d075c4f141542213ae4b7e4dd15d5ee16aac16a4d8c64f196aec6951fb4324) as FWyyhBSdBmN2WeWamMFv1RhY9gnRxL4KLXgSTRg5HNd2
+  cluster http://127.0.0.1:8899 (genesis CDdE7mhaTFfGcFw7Si3fnisQPbRX95WCPvr6bZDSWsEP), upgrade authority HfzuYfzG9Lw8ZKCuVR5qjMempWUMyiBTUJZDP4cvkR7F, fee payer 5K5xYb7LTWR89vmpwBhNvt23YamkbdNH5GKNEQQJpLWj
+== deploy
+== verify
+deployment recorded: FWyyhBSdBmN2WeWamMFv1RhY9gnRxL4KLXgSTRg5HNd2, ProgramData SHA-256 a1d075c4f141542213ae4b7e4dd15d5ee16aac16a4d8c64f196aec6951fb4324; 107 finalized transactions (0 failed); deployer spent 0.666569320 SOL (estimate 0.666569320)
+Deployed FWyyhBSdBmN2WeWamMFv1RhY9gnRxL4KLXgSTRg5HNd2; evidence in /home/claude/m56/p5runs/final/deploy. Next: preflight with --program-id (expects 'deployed with exactly this build'), then acceptance-devnet.ts.

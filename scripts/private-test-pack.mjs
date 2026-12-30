@@ -11,8 +11,8 @@
 //      test pack never takes, converts or overwrites one;
 //   2. run `npm pack --ignore-scripts` in a new, uniquely named staging directory inside the
 //      destination, which skips the release `prepack` check for this one command only (step 1
-//      replaces it). No environment variable, configuration or package.json change is involved,
-//      so nothing persists that could affect a later release pack. Because npm writes only into
+//      replaces it). Public preview metadata is converted only in a temporary package copy.
+//      The source package.json and integrity manifest remain unchanged. Because npm writes only into
 //      the staging directory, an existing release tarball (which has npm's plain file name) or any
 //      other file in the destination is never overwritten;
 //   3. verify the staged tarball itself: it must contain package.json and native-integrity.json;
@@ -33,6 +33,7 @@
 
 import { spawnSync } from 'node:child_process';
 import {
+  cpSync,
   existsSync,
   linkSync,
   mkdirSync,
@@ -40,6 +41,7 @@ import {
   readFileSync,
   readdirSync,
   rmSync,
+  writeFileSync,
 } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -76,6 +78,91 @@ export function npmTarballName(name, version) {
 }
 
 /**
+ * Converts only approved public preview SDK metadata for private local packing.
+ * The original public manifest is never modified.
+ */
+export function privatePreviewMetadata(manifest) {
+  if (
+    manifest.name !== '@solqrypt/sdk' ||
+    manifest.version !== '0.1.0-preview.1' ||
+    manifest.private !== false ||
+    manifest.publishConfig?.access !== 'public' ||
+    manifest.publishConfig?.tag !== 'preview' ||
+    Object.keys(manifest.publishConfig).length !== 2
+  ) {
+    throw new Error('unsupported public SDK metadata for private test packing');
+  }
+
+  const allowedFiles = [
+    'dist',
+    'native-integrity.json',
+    'src',
+    'types',
+    'wasm/solqrypt_wasm.js',
+    'wasm/solqrypt_wasm_bg.wasm',
+  ];
+
+  if (
+    !Array.isArray(manifest.files) ||
+    manifest.files.length !== allowedFiles.length ||
+    !allowedFiles.every((file) => manifest.files.includes(file))
+  ) {
+    throw new Error('unexpected SDK file inventory for private test packing');
+  }
+
+  for (const field of ['dependencies', 'optionalDependencies']) {
+    if (Object.hasOwn(manifest, field)) {
+      throw new Error('unexpected SDK dependency metadata');
+    }
+  }
+
+  for (const hook of [
+    'preinstall',
+    'install',
+    'postinstall',
+    'prepare',
+    'prepublish',
+    'preprepare',
+    'postprepare',
+  ]) {
+    if (Object.hasOwn(manifest.scripts ?? {}, hook)) {
+      throw new Error('unexpected installation lifecycle hook');
+    }
+  }
+
+  const result = { ...manifest, private: true };
+  delete result.publishConfig;
+  return result;
+}
+
+function stagePrivatePreview(source, destination, manifest) {
+  mkdirSync(destination);
+
+  for (const file of ['LICENSE', 'README.md', ...manifest.files]) {
+    const target = join(destination, file);
+    mkdirSync(dirname(target), { recursive: true });
+
+    cpSync(join(source, file), target, {
+      recursive: true,
+      force: false,
+      errorOnExist: true,
+    });
+  }
+
+  writeFileSync(join(destination, 'package.json'), JSON.stringify(manifest, null, 2) + '\n', {
+    flag: 'wx',
+  });
+
+  const problems = packageArtifactProblems(destination, {
+    mode: 'private-test-local',
+  });
+
+  if (problems.length > 0) {
+    throw new Error(`invalid staged private preview: ${problems.join('; ')}`);
+  }
+}
+
+/**
  * Packs the SDK in `sdkDirectory` as a private test package into `destination` and verifies the
  * tarball. Returns `{ tarball, listing, manifest }`. Throws when any step fails.
  *
@@ -94,6 +181,8 @@ export function packPrivateTestSdk({ sdkDirectory, destination, npmCli, run = sp
   const sdkVersion = readSdkVersion(join(sdkDirectory, 'package.json'));
   const expected = readManifestFile(join(sdkDirectory, PACKAGE_MANIFEST_FILE));
   const sdkPackage = JSON.parse(readFileSync(join(sdkDirectory, 'package.json'), 'utf8'));
+  const previewMetadata =
+    sdkPackage.private === true ? undefined : privatePreviewMetadata(sdkPackage);
   const packedName = npmTarballName(sdkPackage.name, sdkVersion);
   const tarball = join(destination, packedName.replace(/\.tgz$/, PRIVATE_TEST_SUFFIX));
   if (existsSync(tarball)) {
@@ -102,20 +191,28 @@ export function packPrivateTestSdk({ sdkDirectory, destination, npmCli, run = sp
 
   const staging = mkdtempSync(join(destination, '.private-test-pack-'));
   try {
+    let packSource = sdkDirectory;
+    let packDirectory = staging;
+    if (previewMetadata !== undefined) {
+      packSource = join(staging, 'package-source');
+      packDirectory = join(staging, 'tarballs');
+      mkdirSync(packDirectory);
+      stagePrivatePreview(sdkDirectory, packSource, previewMetadata);
+    }
     runOrThrow(
       run,
       process.execPath,
-      [npmCli, 'pack', '--ignore-scripts', '--offline', '--pack-destination', staging],
-      { cwd: sdkDirectory },
+      [npmCli, 'pack', '--ignore-scripts', '--offline', '--pack-destination', packDirectory],
+      { cwd: packSource },
       'npm pack --ignore-scripts',
     );
-    const created = readdirSync(staging);
+    const created = readdirSync(packDirectory);
     if (created.length !== 1 || created[0] !== packedName) {
       throw new Error(
         `npm pack produced ${created.length === 0 ? 'nothing' : created.join(', ')} instead of ${packedName}`,
       );
     }
-    const staged = join(staging, packedName);
+    const staged = join(packDirectory, packedName);
 
     const listing = listTarball(staged, run);
     for (const required of ['package.json', PACKAGE_MANIFEST_FILE]) {
@@ -147,6 +244,16 @@ export function packPrivateTestSdk({ sdkDirectory, destination, npmCli, run = sp
     );
     if (packedPackage.private !== true) {
       throw new Error('the packed tarball is not marked private');
+    }
+    if (previewMetadata !== undefined) {
+      if (
+        Object.hasOwn(packedPackage, 'publishConfig') ||
+        Object.hasOwn(packedPackage, 'optionalDependencies') ||
+        packedPackage.name !== sdkPackage.name ||
+        packedPackage.version !== sdkVersion
+      ) {
+        throw new Error('invalid packed private preview metadata');
+      }
     }
     if (packedPackage.scripts?.prepack !== sdkPackage.scripts?.prepack) {
       throw new Error('the packed tarball does not keep the release prepack script');

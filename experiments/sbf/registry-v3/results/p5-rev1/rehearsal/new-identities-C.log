@@ -1,0 +1,21 @@
+Disposable Devnet keypairs created in /tmp/tmp.fMbOcsD6IF/keys/C (mode 700; files 600):
+{
+  "deployer": "3pc2nrwXgpiuxJWH8wY1rzA95KwuvyzwpiQDEhSXfQtg",
+  "upgrade-authority": "j8a8ZBqTLT3otEcmF6TfGxdEenFKtUH8Txeu3AgnR9F",
+  "program-id": "CMzG9TRHQXAuhFZ91FfSPAtpPsY5zUnc8Xwafwx6rYwQ",
+  "buffer": "EQzRK61pT9EQLX7TM1NJxDjjLmQo5F2cqmk7k48Sz1tv",
+  "owner-a": "APFyRThxRtHn9UrDhs2zPMZKnjAEAx9wafJBbrXBRGED",
+  "relayer": "DFrRxECH9R2mQd5E74Xjz6rUsrpU7zemxmxjoUbYjvvm",
+  "owner-b": "362VATgwAa7bAAmhm2zx3PgGfSF4NgAcPuc6dHStVDJk"
+}
+
+Next (no funds have been moved):
+  1. Run the preflight with these public addresses to get the exact SOL each role needs:
+     node sdk/registry/devnet/preflight.ts --purpose deploy --url https://api.devnet.solana.com \
+       --program-id CMzG9TRHQXAuhFZ91FfSPAtpPsY5zUnc8Xwafwx6rYwQ \
+       --deployer 3pc2nrwXgpiuxJWH8wY1rzA95KwuvyzwpiQDEhSXfQtg \
+       --owner-a APFyRThxRtHn9UrDhs2zPMZKnjAEAx9wafJBbrXBRGED \
+       --relayer DFrRxECH9R2mQd5E74Xjz6rUsrpU7zemxmxjoUbYjvvm \
+       --owner-b 362VATgwAa7bAAmhm2zx3PgGfSF4NgAcPuc6dHStVDJk --out preflight.json
+  2. Obtain Devnet SOL yourself (faucet.solana.com) for deployer, owner-a, relayer, owner-b.
+  3. Back up nothing to the repository; delete /tmp/tmp.fMbOcsD6IF/keys/C when the review is complete.

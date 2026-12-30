@@ -1,0 +1,25 @@
+--- A native-generated key
+PASS [A native-generated key] offline: native and wasm signatures with the transferred key verify in the other backend
+PASS [A native-generated key] enrollment with a native proof: activation confirmed, ACTIVE
+PASS [A native-generated key] increment 1 signed by wasm: confirmed, counter 1 observed
+PASS [A native-generated key] increment 2 signed by native: confirmed, counter 2 observed
+PASS [A native-generated key] increment 3 signed by wasm: confirmed, counter 3 observed
+PASS [A native-generated key] native-signed authorization confirmed once; resubmitting it → consumed-externally
+PASS [A native-generated key] revocation signed by wasm: confirmed, REVOKED observed
+PASS [A native-generated key] increment after revocation signed by native → REVOKED, nothing signed or sent
+PASS [A native-generated key] increment after revocation signed by wasm → REVOKED, nothing signed or sent
+PASS [A native-generated key] rent recovered exactly after revocation
+PASS [A native-generated key] counter = 4 confirmed increments; signatures: origin 2 + proof, other 2 + revocation
+--- B wasm-generated key
+PASS [B wasm-generated key] offline: wasm and native signatures with the transferred key verify in the other backend
+PASS [B wasm-generated key] enrollment with a wasm proof: activation confirmed, ACTIVE
+PASS [B wasm-generated key] increment 1 signed by native: confirmed, counter 1 observed
+PASS [B wasm-generated key] increment 2 signed by wasm: confirmed, counter 2 observed
+PASS [B wasm-generated key] increment 3 signed by native: confirmed, counter 3 observed
+PASS [B wasm-generated key] wasm-signed authorization confirmed once; resubmitting it → consumed-externally
+PASS [B wasm-generated key] revocation signed by native: confirmed, REVOKED observed
+PASS [B wasm-generated key] increment after revocation signed by wasm → REVOKED, nothing signed or sent
+PASS [B wasm-generated key] increment after revocation signed by native → REVOKED, nothing signed or sent
+PASS [B wasm-generated key] rent recovered exactly after revocation
+PASS [B wasm-generated key] counter = 4 confirmed increments; signatures: origin 2 + proof, other 2 + revocation
+22/22 checks passed

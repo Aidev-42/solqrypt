@@ -1,0 +1,29 @@
+M5.6 P2 toolchain and binaries (sandbox: Ubuntu 24.04, x86-64, 2 cores)
+
+sBPF build: platform-tools v1.59, rustc 1.95.0-dev (96d65bc22 2026-12-03), target sbpfv3-solana-solana
+host Rust: rustc 1.97.0 (2d8144b78 2026-07-07)
+host C: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 (AddressSanitizer, UndefinedBehaviorSanitizer)
+Python: solders 0.29.0 (LiteSVM)
+Node: v22.23.5
+
+Local validator: Agave v4.4.2 prebuilt release
+  https://github.com/anza-xyz/agave/releases/download/v4.4.2/solana-release-x86_64-unknown-linux-gnu.tar.bz2
+  archive SHA-256 165d29fa81f8a0bce57c647124e38b3e0f1a03fedbb29c2d197df1a780467b1b
+  version.yml commit 1def29ed73e3b6ab84dae0a0df02658b412ae67a = git ls-remote tag v4.4.2
+  solana-cli 4.4.2 (src:1def29ed; feat:9fd5a0b5, client:Agave)
+  solana-test-validator 4.4.2 (src:1def29ed; feat:9fd5a0b5, client:Agave)
+
+Corpora (host tests):
+  corpus A  38888fa3af4349a1c758db65af503309c1f3fa3f5f573889b454a0031ad83fb8  m540-vectors generate 25 (= M5.4.0 corpus-a.json = corpus-b.json)
+  corpus C  b7f7c2e2769095608e9fb4f64b03ac9bbe1ef8eac9aeef186dc8e44e0d31bc2d  vectors 25..49 of m540-vectors generate 50 (host/make_corpus.py)
+
+sBPF v3 binaries (unchanged from P1):
+66a4c1b2ef3c02b1b29654868d7e43cf0375366dfa76fa9bfd970714eaa3a6bc  registry-v3-localnet.so
+a1d075c4f141542213ae4b7e4dd15d5ee16aac16a4d8c64f196aec6951fb4324  registry-v3-devnet.so
+ee6901c6951778dd6dd84a14031f52b4d4caa3311311bfb3645846b82996d03d  registry-v3-altnet.so
+67c78175f89f878732e04f32880d9a84ed9060c4a2a4c844d51c614fb85c7d55  registry-v3-guard.so
+55f9530e5f8ab1d7e47b0d4e44eaea17e27286ca6937d98f4721c94061d0b2be  registry-v3-boundprobe.so
+
+M5.5 binaries used for the SIMD-0500 rejection test (unchanged, from ../registry/build.sh):
+8d2b466b074173126b0951cde082dccd7286d8dcf6f72281a815558ea28e6f80  registry-reference.so (sBPF v1)
+bdc354738b05a7703a8db62574af94ebd7b31433cbf2f840b7e4266b836481ca  registry-candidate.so (sBPF v2)

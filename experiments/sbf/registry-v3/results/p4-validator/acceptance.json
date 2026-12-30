@@ -1,0 +1,3385 @@
+{
+  "backend": "native",
+  "sdkRuntime": "node-native",
+  "program": "FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV",
+  "url": "http://127.0.0.1:8899",
+  "durationSeconds": 188.755069895,
+  "summary": {
+    "checks": 73,
+    "passed": 73,
+    "failed": 0,
+    "byMode": {
+      "real": 62,
+      "client-interruption": 5,
+      "injected-fault": 6
+    }
+  },
+  "checks": [
+    {
+      "scenario": "S0 connection and program checks",
+      "mode": "real",
+      "check": "client created (localnet genesis, loader-v3 program, ProgramData SHA-256)",
+      "pass": true,
+      "detail": {
+        "genesis": "HiwmA5CKJgiMmzQYsnSizUrRGBoyTYxXoXaTTd3K5RmV",
+        "program": "FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV"
+      }
+    },
+    {
+      "scenario": "S0 connection and program checks",
+      "mode": "real",
+      "check": "wrong expected ProgramData SHA-256 → PROGRAM_MISMATCH",
+      "pass": true,
+      "detail": "PROGRAM_MISMATCH"
+    },
+    {
+      "scenario": "S0 connection and program checks",
+      "mode": "real",
+      "check": "rent queried from the validator",
+      "pass": true,
+      "detail": {
+        "rentLamports": {
+          "identity": "2672640",
+          "key": "15367680",
+          "precompute": "273277440",
+          "stage": "24742800",
+          "counter": "1336320"
+        },
+        "baseFeeLamports": "65000",
+        "signatures": 13,
+        "transactions": 11,
+        "recoverableLamports": "313387920"
+      }
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "check": "identity 1: ACTIVE, sequence 1, on-chain key digest = digest of our ML-DSA-65 key",
+      "pass": true,
+      "detail": {
+        "owner": "7UkKVaZYqQmPjSPHBCT8JQMNvHBpnzrBjmG9Z7Yb5xiM",
+        "identity": "CZJ15y781cNRpZtSvUziMRkFdZ5Bz2Z4RRVxRwsEz185",
+        "transactions": 11
+      }
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "check": "identity 1: one ML-DSA signature (proof of possession)",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "check": "identity 1: activation observed in a coherent snapshot",
+      "pass": true,
+      "detail": {
+        "status": "observed",
+        "identityStatus": 4,
+        "sequence": "1",
+        "includesLaterOperations": false,
+        "contextSlot": "24"
+      }
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "check": "identity 2: ACTIVE, sequence 1, on-chain key digest = digest of our ML-DSA-65 key",
+      "pass": true,
+      "detail": {
+        "owner": "BAsJ729moA8SXQesSJV2zqKTsvyGiDQFHkAYLr5suHNS",
+        "identity": "HvPuB62zn6mgUpmTiftypJ8aj9PjUSH9K461yyrZwuWW",
+        "transactions": 11
+      }
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "check": "identity 2: one ML-DSA signature (proof of possession)",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "check": "identity 2: activation observed in a coherent snapshot",
+      "pass": true,
+      "detail": {
+        "status": "observed",
+        "identityStatus": 4,
+        "sequence": "1",
+        "includesLaterOperations": false,
+        "contextSlot": "36"
+      }
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "check": "identity 3: ACTIVE, sequence 1, on-chain key digest = digest of our ML-DSA-65 key",
+      "pass": true,
+      "detail": {
+        "owner": "41B5PoPXditd3MPzNADjaudz2QQsLrPbJuwsv5S3z6iq",
+        "identity": "8HAaDAZ89BgdLLfACPTZW2GjYcbGjGDPFMXhZrSSzwnt",
+        "transactions": 11
+      }
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "check": "identity 3: one ML-DSA signature (proof of possession)",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "check": "identity 3: activation observed in a coherent snapshot",
+      "pass": true,
+      "detail": {
+        "status": "observed",
+        "identityStatus": 4,
+        "sequence": "1",
+        "includesLaterOperations": false,
+        "contextSlot": "48"
+      }
+    },
+    {
+      "scenario": "S2 proof of possession enforced by the program",
+      "mode": "real",
+      "check": "activation with a signature from another key → INVALID_SIGNATURE",
+      "pass": true,
+      "detail": {
+        "code": "INVALID_SIGNATURE",
+        "simulated": true
+      }
+    },
+    {
+      "scenario": "S2 proof of possession enforced by the program",
+      "mode": "real",
+      "check": "identity stays PENDING_PROOF",
+      "pass": true,
+      "detail": 3
+    },
+    {
+      "scenario": "S2 proof of possession enforced by the program",
+      "mode": "real",
+      "check": "the same proof submitted as a landed transaction → INVALID_SIGNATURE on the ledger",
+      "pass": true,
+      "detail": {
+        "error": {
+          "code": "INVALID_SIGNATURE",
+          "programErrorCode": 65,
+          "instructionIndex": 1,
+          "description": "instruction 1: custom error 65"
+        },
+        "signature": "5i3qmHSXkG22yyKH8ZbG6JxbYdwxEvv5ap7FvGaku8kEc91q1fe8sqmP8fYTNnCdubqX9LrmJxWnYqAS8RToLYJx",
+        "slot": "60"
+      }
+    },
+    {
+      "scenario": "S2 proof of possession enforced by the program",
+      "mode": "real",
+      "check": "cancellation returns key and precomputation rent exactly (minus the fee)",
+      "pass": true,
+      "detail": {
+        "recovered": "288640120",
+        "expected": "288640120"
+      }
+    },
+    {
+      "scenario": "S2 proof of possession enforced by the program",
+      "mode": "real",
+      "check": "identity EMPTY with generation 1 after cancellation",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "check": "increment 1: confirmed, nonce 1, counter 1 observed",
+      "pass": true,
+      "detail": {
+        "status": "observed",
+        "identityStatus": 4,
+        "sequence": "2",
+        "counter": "1",
+        "includesLaterOperations": false,
+        "contextSlot": "68"
+      }
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "check": "increment 2: confirmed, nonce 2, counter 2 observed",
+      "pass": true,
+      "detail": {
+        "status": "observed",
+        "identityStatus": 4,
+        "sequence": "3",
+        "counter": "2",
+        "includesLaterOperations": false,
+        "contextSlot": "73"
+      }
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "check": "increment 3: confirmed, nonce 3, counter 3 observed",
+      "pass": true,
+      "detail": {
+        "status": "observed",
+        "identityStatus": 4,
+        "sequence": "4",
+        "counter": "3",
+        "includesLaterOperations": false,
+        "contextSlot": "78"
+      }
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "check": "increment 4: confirmed, nonce 4, counter 4 observed",
+      "pass": true,
+      "detail": {
+        "status": "observed",
+        "identityStatus": 4,
+        "sequence": "5",
+        "counter": "4",
+        "includesLaterOperations": false,
+        "contextSlot": "83"
+      }
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "check": "increment 5: confirmed, nonce 5, counter 5 observed",
+      "pass": true,
+      "detail": {
+        "status": "observed",
+        "identityStatus": 4,
+        "sequence": "6",
+        "counter": "5",
+        "includesLaterOperations": false,
+        "contextSlot": "88"
+      }
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "check": "increment 6: confirmed, nonce 6, counter 6 observed",
+      "pass": true,
+      "detail": {
+        "status": "observed",
+        "identityStatus": 4,
+        "sequence": "7",
+        "counter": "6",
+        "includesLaterOperations": false,
+        "contextSlot": "93"
+      }
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "check": "increment 7: confirmed, nonce 7, counter 7 observed",
+      "pass": true,
+      "detail": {
+        "status": "observed",
+        "identityStatus": 4,
+        "sequence": "8",
+        "counter": "7",
+        "includesLaterOperations": false,
+        "contextSlot": "98"
+      }
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "check": "increment 8: confirmed, nonce 8, counter 8 observed",
+      "pass": true,
+      "detail": {
+        "status": "observed",
+        "identityStatus": 4,
+        "sequence": "9",
+        "counter": "8",
+        "includesLaterOperations": false,
+        "contextSlot": "103"
+      }
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "check": "increment 9: confirmed, nonce 9, counter 9 observed",
+      "pass": true,
+      "detail": {
+        "status": "observed",
+        "identityStatus": 4,
+        "sequence": "10",
+        "counter": "9",
+        "includesLaterOperations": false,
+        "contextSlot": "108"
+      }
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "check": "increment 10: confirmed, nonce 10, counter 10 observed",
+      "pass": true,
+      "detail": {
+        "status": "observed",
+        "identityStatus": 4,
+        "sequence": "11",
+        "counter": "10",
+        "includesLaterOperations": false,
+        "contextSlot": "113"
+      }
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "check": "on-chain counter 10, last nonce 10, sequence 11",
+      "pass": true,
+      "detail": {
+        "counter": "10",
+        "sequence": "11"
+      }
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "check": "authorizer signed 11 times (1 proof + 10 increments)",
+      "pass": true,
+      "detail": 11
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "check": "every confirmed outcome consumed a distinct nonce",
+      "pass": true,
+      "detail": ["1", "2", "3", "4"]
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "check": "on-chain counter = number of confirmed outcomes (no duplicate or lost effect)",
+      "pass": true,
+      "detail": {
+        "counter": "4",
+        "confirmed": 4,
+        "kinds": [
+          "confirmed",
+          "consumed-externally",
+          "confirmed",
+          "consumed-externally",
+          "confirmed",
+          "consumed-externally",
+          "consumed-externally",
+          "confirmed"
+        ]
+      }
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "check": "each client signed at most once per call",
+      "pass": true,
+      "detail": {
+        "first": 4,
+        "second": 4
+      }
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "check": "only documented outcomes (confirmed, consumed-externally, rejected, STALE_AUTHORIZATION)",
+      "pass": true,
+      "detail": [
+        "confirmed",
+        "consumed-externally",
+        "confirmed",
+        "consumed-externally",
+        "confirmed",
+        "consumed-externally",
+        "consumed-externally",
+        "confirmed"
+      ]
+    },
+    {
+      "scenario": "S5 real getMultipleAccounts observations",
+      "mode": "real",
+      "check": "every observed outcome: context slot ≥ confirmed slot and coherent under the state machine",
+      "pass": true,
+      "detail": {
+        "observed": 17
+      }
+    },
+    {
+      "scenario": "S5 real getMultipleAccounts observations",
+      "mode": "real",
+      "check": "getMultipleAccounts returns both accounts at one context slot, equal to single reads",
+      "pass": true,
+      "detail": {
+        "contextSlot": "135"
+      }
+    },
+    {
+      "scenario": "S5 real getMultipleAccounts observations",
+      "mode": "real",
+      "check": "the client read its post-confirmation observations with getMultipleAccounts",
+      "pass": true,
+      "detail": {
+        "requested": 16
+      }
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "mode": "real",
+      "check": "explicit prepare / sign / submit: confirmed",
+      "pass": true,
+      "detail": "confirmed"
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "mode": "real",
+      "check": "client: resubmitting the consumed authorization → consumed-externally, nothing signed or sent",
+      "pass": true,
+      "detail": {
+        "kind": "consumed-externally",
+        "sends": 0
+      }
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "mode": "real",
+      "check": "program: the accepted authorization staged again and submitted → NONCE_MISMATCH",
+      "pass": true,
+      "detail": {
+        "code": "NONCE_MISMATCH",
+        "programErrorCode": 103,
+        "instructionIndex": 1,
+        "description": "instruction 1: custom error 103"
+      }
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "mode": "real",
+      "check": "program: the old signature under the current nonce uploads, then verification fails (INVALID_SIGNATURE)",
+      "pass": true,
+      "detail": {
+        "code": "INVALID_SIGNATURE",
+        "programErrorCode": 65,
+        "instructionIndex": 1,
+        "description": "instruction 1: custom error 65"
+      }
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "mode": "real",
+      "check": "counter unchanged by the replays",
+      "pass": true,
+      "detail": {
+        "counterBefore": "11",
+        "counterAfter": "11"
+      }
+    },
+    {
+      "scenario": "S7 expired authorization",
+      "mode": "real",
+      "check": "client: submitting after expiry → STALE_AUTHORIZATION, nothing sent",
+      "pass": true,
+      "detail": {
+        "code": "STALE_AUTHORIZATION",
+        "expirySlot": "215",
+        "slot": "216"
+      }
+    },
+    {
+      "scenario": "S7 expired authorization",
+      "mode": "real",
+      "check": "program: the fully staged authorization after its expiry slot → EXPIRED",
+      "pass": true,
+      "detail": {
+        "code": "EXPIRED",
+        "programErrorCode": 104,
+        "instructionIndex": 1,
+        "description": "instruction 1: custom error 104"
+      }
+    },
+    {
+      "scenario": "S7 expired authorization",
+      "mode": "real",
+      "check": "counter unchanged",
+      "pass": true,
+      "detail": {
+        "counterBefore": "11",
+        "counterAfter": "11"
+      }
+    },
+    {
+      "scenario": "S8 invalid ML-DSA signature",
+      "mode": "real",
+      "check": "a corrupted ML-DSA-65 signature → rejected INVALID_SIGNATURE",
+      "pass": true,
+      "detail": {
+        "code": "INVALID_SIGNATURE",
+        "simulated": true
+      }
+    },
+    {
+      "scenario": "S8 invalid ML-DSA signature",
+      "mode": "real",
+      "check": "counter unchanged; one signature",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "scenario": "S8 invalid ML-DSA signature",
+      "mode": "real",
+      "check": "the staged corrupted signature submitted as a landed transaction → INVALID_SIGNATURE on the ledger",
+      "pass": true,
+      "detail": {
+        "error": {
+          "code": "INVALID_SIGNATURE",
+          "programErrorCode": 65,
+          "instructionIndex": 1,
+          "description": "instruction 1: custom error 65"
+        },
+        "signature": "3NKLq8ubP6cADGfP1mLW6SFrBHkq4EWgHrBp5e9PkBKYifvhrLbWkLhoeLzsNjJxh32ttgbJLXvZGVxuQA8Atz2i",
+        "slot": "222"
+      }
+    },
+    {
+      "scenario": "S9 interrupted uploads and recovery",
+      "mode": "client-interruption",
+      "check": "enrollment stopped after 5 confirmed transactions (ABORTED)",
+      "pass": true,
+      "detail": {
+        "code": "ABORTED",
+        "nextStep": {
+          "identity": "AJVGCipbE9nA33wTmXuJTqGpz3DFdfjPgLit1dcWnzfM",
+          "keyDigest": "<32 bytes>",
+          "nextStep": "precompute",
+          "current": {
+            "identity": {
+              "address": "AJVGCipbE9nA33wTmXuJTqGpz3DFdfjPgLit1dcWnzfM",
+              "status": 3,
+              "bump": 254,
+              "programId": "FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV",
+              "owner": "Gr6pbTTpXzuPsAr7GftWR4Qv1d87DVM6Z9tTroqXU4bV",
+              "generation": "0",
+              "sequence": "0",
+              "keyAccount": "8bN87a68vx9BpNfeayekyjeRseFpPhhCvQSkYXKUpKty",
+              "keyDigest": "<32 bytes>",
+              "precompute": "5qToHjo8CAxXgrjqa7Tt2kQmg5YWEL7dXdxMNuuFERoz",
+              "activatedSlot": "0",
+              "revokedSlot": "0",
+              "lamports": "2672640"
+            },
+            "key": {
+              "address": "8bN87a68vx9BpNfeayekyjeRseFpPhhCvQSkYXKUpKty",
+              "sealed": true,
+              "bump": 254,
+              "received": 1952,
+              "identity": "AJVGCipbE9nA33wTmXuJTqGpz3DFdfjPgLit1dcWnzfM",
+              "generation": "0",
+              "digest": "<32 bytes>",
+              "publicKeyPrefix": "<1952 bytes>",
+              "lamports": "15367680"
+            },
+            "precompute": {
+              "address": "5qToHjo8CAxXgrjqa7Tt2kQmg5YWEL7dXdxMNuuFERoz",
+              "state": "deriving",
+              "bump": 253,
+              "cursor": 22,
+              "length": 39136,
+              "programId": "FfN1m7MpooGtzAUbzbewMfp9McpTqcyTJkp9T11CLtQV",
+              "authority": "AJVGCipbE9nA33wTmXuJTqGpz3DFdfjPgLit1dcWnzfM",
+              "keyAccount": "8bN87a68vx9BpNfeayekyjeRseFpPhhCvQSkYXKUpKty",
+              "keyDigest": "<32 bytes>",
+              "recipient": "Gr6pbTTpXzuPsAr7GftWR4Qv1d87DVM6Z9tTroqXU4bV",
+              "initSlot": "227",
+              "committed": false,
+              "keyCopy": "<1952 bytes>",
+              "lamports": "273277440"
+            }
+          }
+        }
+      }
+    },
+    {
+      "scenario": "S9 interrupted uploads and recovery",
+      "mode": "client-interruption",
+      "check": "a new client resumes from chain state and activates",
+      "pass": true,
+      "detail": {
+        "resumedFrom": "precompute",
+        "transactions": 6
+      }
+    },
+    {
+      "scenario": "S9 interrupted uploads and recovery",
+      "mode": "client-interruption",
+      "check": "one proof signature in total (interrupted before the proof)",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "scenario": "S9 interrupted uploads and recovery",
+      "mode": "client-interruption",
+      "check": "staging stopped after 2 of 4 fragments",
+      "pass": true,
+      "detail": {
+        "code": "ABORTED",
+        "used": 1886
+      }
+    },
+    {
+      "scenario": "S9 interrupted uploads and recovery",
+      "mode": "client-interruption",
+      "check": "resumed at the byte-identical prefix: only fragments 3/4 and 4/4 re-sent, then confirmed",
+      "pass": true,
+      "detail": ["stage fragment 3/4", "stage fragment 4/4", "increment"]
+    },
+    {
+      "scenario": "S10 ambiguous transaction reconciliation",
+      "mode": "injected-fault",
+      "check": "(a) withheld operation → ambiguous",
+      "pass": true,
+      "detail": "ambiguous"
+    },
+    {
+      "scenario": "S10 ambiguous transaction reconciliation",
+      "mode": "injected-fault",
+      "check": "(a) resolve(): confirmed with the late-landed signature; observation unavailable (F4); nothing sent",
+      "pass": true,
+      "detail": {
+        "kind": "confirmed",
+        "observation": "unavailable",
+        "sends": 0
+      }
+    },
+    {
+      "scenario": "S10 ambiguous transaction reconciliation",
+      "mode": "injected-fault",
+      "check": "(a) one ML-DSA signature for the operation",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "scenario": "S10 ambiguous transaction reconciliation",
+      "mode": "injected-fault",
+      "check": "(b) lost send response → confirmed through status polling, one signature",
+      "pass": true,
+      "detail": {
+        "kind": "confirmed",
+        "injected": [
+          {
+            "fault": "forward-lose-response",
+            "at": 4
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "S10 ambiguous transaction reconciliation",
+      "mode": "injected-fault",
+      "check": "(c) withheld until expiry → rebuilt with the same ML-DSA signature and confirmed; the withheld transaction never landed",
+      "pass": true,
+      "detail": {
+        "kind": "confirmed",
+        "withheld": "2SxKxy7wgWdqigWgPod73UPkpwUWviPYshqJqT7d6cNML5KN1uQCzfJvU8xfVw1Rhbs8xHbwDs2zRxrCvMS9a3E3",
+        "confirmed": "2crBgiNJNo9R4ZUrwJMoqNgLbB8oQKCD8aLpDKs3cYYnqCf56FywhVvHt5pK7sBXpNxzrxzuRNfSU3Dus4QMS79P"
+      }
+    },
+    {
+      "scenario": "S10 ambiguous transaction reconciliation",
+      "mode": "injected-fault",
+      "check": "(d) F1: confirmed with receipt when post-confirmation reads fail (observation unavailable)",
+      "pass": true,
+      "detail": "unavailable"
+    },
+    {
+      "scenario": "S10 ambiguous transaction reconciliation",
+      "mode": "real",
+      "check": "on-chain counter = confirmed increments of this identity",
+      "pass": true,
+      "detail": {
+        "counter": "16",
+        "confirmed": 16
+      }
+    },
+    {
+      "scenario": "S11 revocation and terminal state",
+      "mode": "real",
+      "check": "revocation confirmed; REVOKED observed in a coherent snapshot",
+      "pass": true,
+      "detail": {
+        "status": "observed",
+        "identityStatus": 5,
+        "sequence": "18",
+        "includesLaterOperations": false,
+        "contextSlot": "433"
+      }
+    },
+    {
+      "scenario": "S11 revocation and terminal state",
+      "mode": "real",
+      "check": "program: an increment staged before the revocation → INVALID_STATE",
+      "pass": true,
+      "detail": {
+        "code": "INVALID_STATE",
+        "programErrorCode": 101,
+        "instructionIndex": 1,
+        "description": "instruction 1: custom error 101"
+      }
+    },
+    {
+      "scenario": "S11 revocation and terminal state",
+      "mode": "real",
+      "check": "client: increment after revocation → REVOKED, nothing signed or sent",
+      "pass": true,
+      "detail": "REVOKED"
+    },
+    {
+      "scenario": "S11 revocation and terminal state",
+      "mode": "real",
+      "check": "client: re-enrollment of a revoked identity refused",
+      "pass": true,
+      "detail": "REVOKED"
+    },
+    {
+      "scenario": "S12 rent recovery and account lifecycle",
+      "mode": "real",
+      "check": "closeRevoked returns key + precomputation rent exactly (minus the fee)",
+      "pass": true,
+      "detail": {
+        "recovered": "288640120",
+        "expected": "288640120"
+      }
+    },
+    {
+      "scenario": "S12 rent recovery and account lifecycle",
+      "mode": "real",
+      "check": "key and precomputation accounts closed; identity kept as a REVOKED tombstone",
+      "pass": true,
+      "detail": {
+        "status": 5
+      }
+    },
+    {
+      "scenario": "S12 rent recovery and account lifecycle",
+      "mode": "real",
+      "check": "closeStage returns the stage rent exactly to each relayer",
+      "pass": true,
+      "detail": [
+        {
+          "relayer": "2BBWuMQHEDmyGTCLXA94xEj6k3janqhpjrmrAFo5DKcU",
+          "recovered": "24737800"
+        },
+        {
+          "relayer": "HpnjWSL6B1RBPv67riWL95EBXFRqdfoBpExXXM9DJviQ",
+          "recovered": "24737800"
+        }
+      ]
+    },
+    {
+      "scenario": "S12 rent recovery and account lifecycle",
+      "mode": "real",
+      "check": "identity and counter accounts remain (no instruction closes them; rent measured)",
+      "pass": true,
+      "detail": {
+        "identityRent": "2672640",
+        "counterRent": "1336320"
+      }
+    },
+    {
+      "scenario": "S13 no duplicate effects or re-signing",
+      "mode": "real",
+      "check": "identity BAsJ729moA8SXQesSJV2zqKTsvyGiDQFHkAYLr5suHNS: counter = confirmed increments; sequence = 1 + confirmed operations",
+      "pass": true,
+      "detail": {
+        "counter": "4",
+        "sequence": "5"
+      }
+    },
+    {
+      "scenario": "S13 no duplicate effects or re-signing",
+      "mode": "real",
+      "check": "no confirmed operation reported twice",
+      "pass": true,
+      "detail": 24
+    },
+    {
+      "scenario": "S13 no duplicate effects or re-signing",
+      "mode": "real",
+      "check": "receipt accounting: every confirmed outcome has exactly one client receipt; receipts are distinct",
+      "pass": true,
+      "detail": {
+        "receipts": 180,
+        "distinctReceipts": 180,
+        "duplicateReceipts": 0,
+        "confirmedOutcomes": 24,
+        "confirmedWithoutReceipt": [],
+        "duplicateReceiptsIgnored": 0
+      }
+    },
+    {
+      "scenario": "S13 no duplicate effects or re-signing",
+      "mode": "real",
+      "check": "final receipt verification: one status per signature (response count = request count)",
+      "pass": true,
+      "detail": {
+        "requested": 180,
+        "responses": 180
+      }
+    },
+    {
+      "scenario": "S13 no duplicate effects or re-signing",
+      "mode": "real",
+      "check": "final receipt verification: every successful operation landed without error at confirmed or finalized commitment",
+      "pass": true,
+      "detail": {
+        "checked": 180,
+        "failures": []
+      }
+    },
+    {
+      "scenario": "S13 no duplicate effects or re-signing",
+      "mode": "real",
+      "check": "final receipt verification: every low-level transaction landed at confirmed or finalized commitment with exactly its recorded result (error code, program error code, instruction index)",
+      "pass": true,
+      "detail": {
+        "requested": 18,
+        "distinct": 18,
+        "responses": 18,
+        "failures": []
+      }
+    }
+  ],
+  "scenarioErrors": [],
+  "measurements": {
+    "transactions": {
+      "begin + create stage": {
+        "bytes": {
+          "n": 4,
+          "min": 311,
+          "median": 311,
+          "max": 311
+        },
+        "computeUnits": {
+          "n": 4,
+          "min": 52781,
+          "median": 54281,
+          "max": 57281
+        },
+        "feeLamports": {
+          "n": 4,
+          "min": 5000,
+          "median": 5000,
+          "max": 5000
+        }
+      },
+      "upload key 1/2": {
+        "bytes": {
+          "n": 4,
+          "min": 1216,
+          "median": 1216,
+          "max": 1216
+        },
+        "computeUnits": {
+          "n": 4,
+          "min": 3941,
+          "median": 3941,
+          "max": 3941
+        },
+        "feeLamports": {
+          "n": 4,
+          "min": 5000,
+          "median": 5000,
+          "max": 5000
+        }
+      },
+      "upload key 2/2 (seal)": {
+        "bytes": {
+          "n": 4,
+          "min": 1216,
+          "median": 1216,
+          "max": 1216
+        },
+        "computeUnits": {
+          "n": 4,
+          "min": 5101,
+          "median": 5101,
+          "max": 5101
+        },
+        "feeLamports": {
+          "n": 4,
+          "min": 5000,
+          "median": 5000,
+          "max": 5000
+        }
+      },
+      "precompute init grow x3 derive 0-6": {
+        "bytes": {
+          "n": 4,
+          "min": 380,
+          "median": 380,
+          "max": 380
+        },
+        "computeUnits": {
+          "n": 4,
+          "min": 439887,
+          "median": 441387,
+          "max": 444387
+        },
+        "feeLamports": {
+          "n": 4,
+          "min": 5000,
+          "median": 5000,
+          "max": 5000
+        }
+      },
+      "precompute derive 7-21": {
+        "bytes": {
+          "n": 4,
+          "min": 314,
+          "median": 314,
+          "max": 314
+        },
+        "computeUnits": {
+          "n": 4,
+          "min": 1019457,
+          "median": 1019473,
+          "max": 1019553
+        },
+        "feeLamports": {
+          "n": 4,
+          "min": 5000,
+          "median": 5000,
+          "max": 5000
+        }
+      },
+      "precompute derive 22-36 finalize": {
+        "bytes": {
+          "n": 5,
+          "min": 322,
+          "median": 322,
+          "max": 322
+        },
+        "computeUnits": {
+          "n": 5,
+          "min": 1046331,
+          "median": 1046379,
+          "max": 1046395
+        },
+        "feeLamports": {
+          "n": 5,
+          "min": 5000,
+          "median": 5000,
+          "max": 5000
+        }
+      },
+      "stage fragment 1/4": {
+        "bytes": {
+          "n": 30,
+          "min": 1199,
+          "median": 1199,
+          "max": 1199
+        },
+        "computeUnits": {
+          "n": 30,
+          "min": 4112,
+          "median": 4112,
+          "max": 4112
+        },
+        "feeLamports": {
+          "n": 30,
+          "min": 5000,
+          "median": 5000,
+          "max": 5000
+        }
+      },
+      "stage fragment 2/4": {
+        "bytes": {
+          "n": 30,
+          "min": 1199,
+          "median": 1199,
+          "max": 1199
+        },
+        "computeUnits": {
+          "n": 30,
+          "min": 4084,
+          "median": 4084,
+          "max": 4084
+        },
+        "feeLamports": {
+          "n": 30,
+          "min": 5000,
+          "median": 5000,
+          "max": 5000
+        }
+      },
+      "stage fragment 3/4": {
+        "bytes": {
+          "n": 31,
+          "min": 1199,
+          "median": 1199,
+          "max": 1199
+        },
+        "computeUnits": {
+          "n": 31,
+          "min": 4084,
+          "median": 4084,
+          "max": 4084
+        },
+        "feeLamports": {
+          "n": 31,
+          "min": 5000,
+          "median": 5000,
+          "max": 5000
+        }
+      },
+      "stage fragment 4/4": {
+        "bytes": {
+          "n": 31,
+          "min": 736,
+          "median": 736,
+          "max": 736
+        },
+        "computeUnits": {
+          "n": 31,
+          "min": 4082,
+          "median": 4082,
+          "max": 4082
+        },
+        "feeLamports": {
+          "n": 31,
+          "min": 5000,
+          "median": 5000,
+          "max": 5000
+        }
+      },
+      "activate (proof of possession)": {
+        "bytes": {
+          "n": 4,
+          "min": 343,
+          "median": 343,
+          "max": 343
+        },
+        "computeUnits": {
+          "n": 4,
+          "min": 908554,
+          "median": 908688,
+          "max": 908721
+        },
+        "feeLamports": {
+          "n": 4,
+          "min": 5000,
+          "median": 5000,
+          "max": 5000
+        }
+      },
+      "cancel enrollment": {
+        "bytes": {
+          "n": 1,
+          "min": 270,
+          "median": 270,
+          "max": 270
+        },
+        "computeUnits": {
+          "n": 1,
+          "min": 7599,
+          "median": 7599,
+          "max": 7599
+        },
+        "feeLamports": {
+          "n": 1,
+          "min": 5000,
+          "median": 5000,
+          "max": 5000
+        }
+      },
+      "create counter": {
+        "bytes": {
+          "n": 1,
+          "min": 270,
+          "median": 270,
+          "max": 270
+        },
+        "computeUnits": {
+          "n": 1,
+          "min": 7077,
+          "median": 7077,
+          "max": 7077
+        },
+        "feeLamports": {
+          "n": 1,
+          "min": 5000,
+          "median": 5000,
+          "max": 5000
+        }
+      },
+      "create stage": {
+        "bytes": {
+          "n": 3,
+          "min": 270,
+          "median": 270,
+          "max": 270
+        },
+        "computeUnits": {
+          "n": 3,
+          "min": 27267,
+          "median": 28767,
+          "max": 30267
+        },
+        "feeLamports": {
+          "n": 3,
+          "min": 5000,
+          "median": 5000,
+          "max": 5000
+        }
+      },
+      "increment": {
+        "bytes": {
+          "n": 20,
+          "min": 376,
+          "median": 376,
+          "max": 376
+        },
+        "computeUnits": {
+          "n": 20,
+          "min": 910255,
+          "median": 910415,
+          "max": 910577
+        },
+        "feeLamports": {
+          "n": 20,
+          "min": 5000,
+          "median": 5000,
+          "max": 5000
+        }
+      },
+      "revoke": {
+        "bytes": {
+          "n": 1,
+          "min": 343,
+          "median": 343,
+          "max": 343
+        },
+        "computeUnits": {
+          "n": 1,
+          "min": 908660,
+          "median": 908660,
+          "max": 908660
+        },
+        "feeLamports": {
+          "n": 1,
+          "min": 5000,
+          "median": 5000,
+          "max": 5000
+        }
+      },
+      "close revoked key material": {
+        "bytes": {
+          "n": 1,
+          "min": 270,
+          "median": 270,
+          "max": 270
+        },
+        "computeUnits": {
+          "n": 1,
+          "min": 7554,
+          "median": 7554,
+          "max": 7554
+        },
+        "feeLamports": {
+          "n": 1,
+          "min": 5000,
+          "median": 5000,
+          "max": 5000
+        }
+      },
+      "close stage": {
+        "bytes": {
+          "n": 2,
+          "min": 204,
+          "median": 204,
+          "max": 204
+        },
+        "computeUnits": {
+          "n": 2,
+          "min": 1942,
+          "median": 1942,
+          "max": 1942
+        },
+        "feeLamports": {
+          "n": 2,
+          "min": 5000,
+          "median": 5000,
+          "max": 5000
+        }
+      }
+    },
+    "operationLatencyMs": {
+      "enroll (complete)": {
+        "n": 3,
+        "min": 4791.627079,
+        "median": 4892.978918000001,
+        "max": 4975.235213
+      },
+      "increment (stage + operation)": {
+        "n": 10,
+        "min": 2152.683014999995,
+        "median": 2253.721061,
+        "max": 2493.8929100000023
+      },
+      "increment with one blockhash expiry": {
+        "n": 1,
+        "min": 67068.53760600001,
+        "median": 67068.53760600001,
+        "max": 67068.53760600001
+      }
+    },
+    "rpcLatencyMs": {
+      "getGenesisHash": {
+        "n": 105,
+        "min": 0.45363999999972293,
+        "median": 1.0478990000010526,
+        "max": 23.633207000000027
+      },
+      "getAccountInfo": {
+        "n": 531,
+        "min": 0.4292309999873396,
+        "median": 1.4623050000009243,
+        "max": 28.268426000002364
+      },
+      "getMinimumBalanceForRentExemption": {
+        "n": 5,
+        "min": 0.9203960000000393,
+        "median": 1.4162079999999833,
+        "max": 2.089029000000039
+      },
+      "getLatestBlockhash": {
+        "n": 154,
+        "min": 0.4862960000173189,
+        "median": 1.1562530000010156,
+        "max": 12.981978000010713
+      },
+      "simulateTransaction": {
+        "n": 154,
+        "min": 0.8219959999987623,
+        "median": 1.8228779999990365,
+        "max": 12.839379999990342
+      },
+      "sendTransaction": {
+        "n": 152,
+        "min": 0.5368979999911971,
+        "median": 1.217848000000231,
+        "max": 17.639757999997528
+      },
+      "getSignatureStatuses": {
+        "n": 399,
+        "min": 0.6429530000023078,
+        "median": 1.98446399999375,
+        "max": 20.405752999999095
+      },
+      "getBlockHeight": {
+        "n": 246,
+        "min": 0.4908700000087265,
+        "median": 1.4119389999978011,
+        "max": 8.869057000003522
+      },
+      "getTransaction": {
+        "n": 153,
+        "min": 1.6470550000012736,
+        "median": 3.4480360000015935,
+        "max": 13.155597000000853
+      },
+      "getSlot": {
+        "n": 153,
+        "min": 0.4307509999998729,
+        "median": 1.00887800000055,
+        "max": 7.519050999999308
+      },
+      "getMultipleAccounts": {
+        "n": 20,
+        "min": 0.82648099999642,
+        "median": 1.5229060000019672,
+        "max": 5.3443600000000515
+      }
+    },
+    "rentLamports": {
+      "identity": "2672640",
+      "key": "15367680",
+      "precompute": "273277440",
+      "stage": "24742800",
+      "counter": "1336320"
+    },
+    "outcomeKinds": {
+      "confirmed": 24,
+      "consumed-externally": 4
+    },
+    "validatorTransactions": 198,
+    "receiptAccounting": {
+      "clientReceipts": 180,
+      "lowLevelTransactions": 18,
+      "duplicateReceiptsIgnored": 0,
+      "excluded": [
+        "faucet transfers (local airdrops) and the program deployment (made by run-local.sh)",
+        "S10 c: the withheld first operation transaction, which expired and never landed (the rebuilt one is a receipt)",
+        "S10 a: none excluded; the withheld transaction was later sent by the test and is counted once, as the receipt of the resolved outcome",
+        "client refusals caught in simulation (S2, S8): nothing landed; the same authorizations were then sent through the low-level path and are counted there"
+      ]
+    }
+  },
+  "receipts": [
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "begin + create stage",
+      "signature": "67r1kpwtn5hYF6rW8ZVVkHjcJJZYMT94jgpfWQHZwByh1dGgqfBbgTNRHa4mQ3X9mUC9JLp5qHyyVMo475TdbmY3",
+      "slot": "14",
+      "bytes": 311,
+      "computeUnits": "52781",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "upload key 1/2",
+      "signature": "64W7dXpS2eBaggyFj6HeFXx4Xt1YYLiJk7kRs4V1LjqfcSSKuwSLMmwyP611Mf9xXsS1Yf3wrFj9Af9hjf4AZDws",
+      "slot": "15",
+      "bytes": 1216,
+      "computeUnits": "3941",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "upload key 2/2 (seal)",
+      "signature": "Co4UJi25dieZWimmZm6MoAPRrFH3oGDQR5P49XDTv42SKqn6KX73ku869H47fKq7iNoZvrUPypRSpkCX9MbnoT6",
+      "slot": "16",
+      "bytes": 1216,
+      "computeUnits": "5101",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "precompute init grow x3 derive 0-6",
+      "signature": "2YKRLhdhiSmsMiH21NNqLuSno1dLHFJhRS2zZ6wnQtEC69EvnqY1n7scz6oRX2uy3gbBRZu4LhPRB4RYzF3nZZif",
+      "slot": "17",
+      "bytes": 380,
+      "computeUnits": "444387",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "precompute derive 7-21",
+      "signature": "2uXSXLzZbGWFNJYnWNv8oCNqQ2Ajp6G2TSfW33K1hjWmzp89dmgk3xaREJRDpmw7JegPZJpSzAAfpbR4oV8ycA7E",
+      "slot": "18",
+      "bytes": 314,
+      "computeUnits": "1019473",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "precompute derive 22-36 finalize",
+      "signature": "3C5mwFAghqYGLfLGqEA7JYhZdcHU4955Rz5b4bdtt8UinHkBf5siayyWuxfNwnZo994fhydbG1Eow4H1KGH5FUY4",
+      "slot": "19",
+      "bytes": 322,
+      "computeUnits": "1046363",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "2EX4zPN1DUqXAtpJKfa2wXz6nM2rPWh5h324Svsm5BCoXxDyvZbStCBPLCbc13moNFNB6dW621PtEUpfihyuSB5M",
+      "slot": "20",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "3gpRCoKvFecQdwrGsPuf9umDv373UUns78jLhuihnANWFSSnoUbRAQrKZXR44WivHwjt7qJqhaa6T5a1ntrkyENi",
+      "slot": "21",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "5nZEeDr3xX9gtL6R3YowGqAirrGzfnH8uUrn2WkV6xNhJ2SBiJwQzf5BGEnixXqoe2mCeUiuHMtKRwhYKgMxCvUA",
+      "slot": "22",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "62HqmhbZLxNz55abYT93xiuhiKiczvAXZtJNVpH2uF237T7JSvgjXs4WPG25mcxiH9NKaZMd76wvgEVVdcBNMWsk",
+      "slot": "23",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "activate (proof of possession)",
+      "signature": "2nAeBtfritSNGjsKKDA9Q6BKDrRPTvxDyag4rxAe3tz9pFaLj35VX8YF9R33iWzqp8HoNvzaQHoATq9FqGqnbtXm",
+      "slot": "24",
+      "bytes": 343,
+      "computeUnits": "908721",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "begin + create stage",
+      "signature": "2MWcB2afyyKvKviM2orYjmjRjzihBPc4JvwqDGXBZHgMq65EEq5Tsc2uYN2vMwsmLnKfhYo1B36XAijW8a2rNLot",
+      "slot": "26",
+      "bytes": 311,
+      "computeUnits": "57281",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "upload key 1/2",
+      "signature": "5zxEce5ZjoWrFD8gqP3WALU63ye2uQJmw3g2XqqgY9hr4ptuAaqjwfe5beFaz9gEtgLC2bzgZroiVug5PZEgvRu5",
+      "slot": "27",
+      "bytes": 1216,
+      "computeUnits": "3941",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "upload key 2/2 (seal)",
+      "signature": "QMXhBYBQ427Jms1xZrY5EW5YVAXCFvTXNUreNKX1qr3Ay2XdAWcGQKSttDcdtHjxa8QTzWwFcmn27YLaDSAESDP",
+      "slot": "28",
+      "bytes": 1216,
+      "computeUnits": "5101",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "precompute init grow x3 derive 0-6",
+      "signature": "K3ssC3R3F9F1ywsEQi2uEmHgVmmq5bWuVZXosBGQvNnMY3bCjpJwLDL1cj2wN6pkyRsadMyPe71ctGvR3EiGmZL",
+      "slot": "29",
+      "bytes": 380,
+      "computeUnits": "441387",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "precompute derive 7-21",
+      "signature": "5xjgLPwhasT6J9Qyem9fvZ7MNZhjEWazGk8K4kQQWtCvDEWgekXd9YsNYJEBuNeavx3mhy3avLqRfXrA3h8dxrNj",
+      "slot": "30",
+      "bytes": 314,
+      "computeUnits": "1019473",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "precompute derive 22-36 finalize",
+      "signature": "24oVs2LMCpRpdYkmJNoKNrJXTi153ydsUmLo7xHm9Q2G7fqCcS1i7Fi93Tvw8kkUZhUWr7S7kZjVdBAku1KcQfxp",
+      "slot": "31",
+      "bytes": 322,
+      "computeUnits": "1046395",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "t77yQgocGyBtn9615UUMwRH4XmTaiq7yJANpJjEjgdNpFQS8LxVE7jMBmswWFR8xhsJCgogihQEj7WHoACRLxWh",
+      "slot": "32",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "4wbx77ckCgBV7MEojLW2byoGgpfSJvoJjxJnqHKjF9idGGtKbJy9ANwEThQJcJ6TYK2JArKC5NGb55ExXHS7ZXfx",
+      "slot": "33",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "At7ZTYKUNa8tSUQoc7tUXQKewbBgFjVQRGFbWrCLjwaXVBD4tvuc4xYevRXDaqbDjNRVdCmGxC7zKoZdCoPMtXE",
+      "slot": "34",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "8TVr8gDSxjQpHYfL5CkEsvMDjVAoxVuxb152KqWk7yV3Jrp2DazQr6Db7NP7ybL6gAz2u3VxXtHEgrFqeqtSeiv",
+      "slot": "35",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "activate (proof of possession)",
+      "signature": "44fGHZA7tF6yiLZrhMpHvBD3yhg5oZwrYW8dPuV4x5eBoCWz5ByLZqdP2kemkw3n8LRRsRJkvo7YQkXvyeK7buj8",
+      "slot": "36",
+      "bytes": 343,
+      "computeUnits": "908688",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "begin + create stage",
+      "signature": "3Fnazg7JaFkaBE7HgBWJZmkh1RdCFtVnNesLW5y1E1vxPurGa2kT3SenQB231p83mCFnhskP7VxYj3pdPpZhjtEW",
+      "slot": "38",
+      "bytes": 311,
+      "computeUnits": "54281",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "upload key 1/2",
+      "signature": "2xHQJmvNodEVehk1msDg1U78iv9QVJ25i5ukpZc7HxDWk3NUapqN11A59RsHxUYX9tbR4nJKXVBR6m3c5rSx6KQw",
+      "slot": "39",
+      "bytes": 1216,
+      "computeUnits": "3941",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "upload key 2/2 (seal)",
+      "signature": "XVcAi8HYueyyeGmT5AUsCwsA8i8areEMrtqduc4wwRPGQ6NNRufhwR3hEofBUyHoBnMtBtsMXeQo5DoPieudk8a",
+      "slot": "40",
+      "bytes": 1216,
+      "computeUnits": "5101",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "precompute init grow x3 derive 0-6",
+      "signature": "3i1koTZ5VBPFSvB5Y4Q9qhNajBJJZCcoGbmT8YYm1LMVDFbz64x47gnrn678VpTYUc36iDKEGixY43TPCXwe8cgR",
+      "slot": "41",
+      "bytes": 380,
+      "computeUnits": "439887",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "precompute derive 7-21",
+      "signature": "34pZXZj64JBsrhTuSJ7V8wFgESEfjRz57tgUNYDwNoKJqsyEEcigW1EMyU5UsQRz3azUs5gz873JLMzdVARcjrvY",
+      "slot": "42",
+      "bytes": 314,
+      "computeUnits": "1019553",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "precompute derive 22-36 finalize",
+      "signature": "4rBEyAvqSNQBewh9ByrNLgNkgKQDcXppH7ssZf7vNEUXEW7fLqgxsHehoFzWgtjuTB4Cb1re2CuUmxtmHFTHAuM1",
+      "slot": "43",
+      "bytes": 322,
+      "computeUnits": "1046395",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "2GvYke84RDK6WREMjm2pehqxpbyeze3UJanbXBsmMmEDSkHJ9bP6wrYzn8vdRssjQu8zrE3Dv25B3QYGarkfcFWD",
+      "slot": "44",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "V3Q2r5xLYh1RuijjHbT6dn2ruWy7JAXohNFZq2oJNmfP8Aj6JMdeqSiwvALUqfdFQ6FyzGngi7SaVHHs6CdwecP",
+      "slot": "45",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "2p1Ud7A5XQYAhrzerVWXg2S28XbwTQ5JPzSzSU5hL1kTeX4pa2F6CRgLLNQ81ocrhdoSWVMfxobUuN6ZJz8cZbuj",
+      "slot": "46",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "5hVGFPLYYW5FtRseXNbZEECeZQGRMhcfnXN1UnrVEdrSW1mne7RQhB3oYqGgY6Ytgwhi57rngP1msXpqR2qapHhQ",
+      "slot": "47",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S1 enrollment and activation",
+      "mode": "real",
+      "label": "activate (proof of possession)",
+      "signature": "2SsgBMv6it2eyHdQgdXN1NDGdmCdoo9sRJLdrxLwkBwJUaeg5VY6SEZ4QpRD5JBhtDSFNwio2HfuJVyBbBW4Ry3d",
+      "slot": "48",
+      "bytes": 343,
+      "computeUnits": "908679",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S2 proof of possession enforced by the program",
+      "mode": "real",
+      "label": "begin + create stage",
+      "signature": "27nqNCSFTi8ifj3v5gb5JN7afVnxb1hhW7exA5ErNDq5WKg6rm7DHZxoo63ainuKPAZ9fNM9jNV3AsSnKWZmYJkD",
+      "slot": "50",
+      "bytes": 311,
+      "computeUnits": "52781",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S2 proof of possession enforced by the program",
+      "mode": "real",
+      "label": "upload key 1/2",
+      "signature": "4fYyauwPmkPRMJyasGHAnYG2EGacLeMDuVhRAUzhu3qVjWZxb4Cxecz2ZrYyWwar4vqsSHXhD7zPXB5NZDY45CnS",
+      "slot": "51",
+      "bytes": 1216,
+      "computeUnits": "3941",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S2 proof of possession enforced by the program",
+      "mode": "real",
+      "label": "upload key 2/2 (seal)",
+      "signature": "4x72X8hvnzVttGDt6DDQkGgoJrQJQSNnm1AusZkPsd71fN6DDP1GhaGFrm1nNvwaVrRixZeVKF6q2wHV1UHsx9o8",
+      "slot": "52",
+      "bytes": 1216,
+      "computeUnits": "5101",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S2 proof of possession enforced by the program",
+      "mode": "real",
+      "label": "precompute init grow x3 derive 0-6",
+      "signature": "3yRs3WTt1cykoDLWdTa83mzy2tEVVuxriAe1kqht4iGHVMoZphFR69xkQNZpANu4YnvM8VyYgtsDQKJMWSBq1ho4",
+      "slot": "53",
+      "bytes": 380,
+      "computeUnits": "439887",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S2 proof of possession enforced by the program",
+      "mode": "real",
+      "label": "precompute derive 7-21",
+      "signature": "34WY8H754NwK6yP2p4V9PoNPvunWEr4bSVwvhvmZcQnWxToAPyEC73AaWmCFtXdDP2yE7jARgT7ehWmNkmpwTtei",
+      "slot": "54",
+      "bytes": 314,
+      "computeUnits": "1019457",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S2 proof of possession enforced by the program",
+      "mode": "real",
+      "label": "precompute derive 22-36 finalize",
+      "signature": "41eJaxNp4HZCbeGcd4gPt4LJhDvg889sdp4Vux13ssrX32GRi129hQW2eRHJNGVS1q4DXqC7yu7MrqhTDYEmKZvG",
+      "slot": "55",
+      "bytes": 322,
+      "computeUnits": "1046379",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S2 proof of possession enforced by the program",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "2vP1Mt4gef1gc7pUjS3M9peELHcsGyaZEQaTddTaMv4HGG2oAgfS2y3sUKw2U1hRgZLxSM4LV4mAGd5ZUoUZVZ6Y",
+      "slot": "56",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S2 proof of possession enforced by the program",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "633mdLGGCMFhQVmJzrGUaq9VpKgPKqG86io9dXBkreZ5mwGvA6fj6Jd87C36WxB1n35qUZmc8cQZ2DCTgPYn3698",
+      "slot": "57",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S2 proof of possession enforced by the program",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "4mKPL22j5Amq1q3aybCVKDjAk3hyUvqYQpwzGyoqzLKynEihTmn63wWMoVudtph4uDAQtjA5ni65yTRN2B242upS",
+      "slot": "58",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S2 proof of possession enforced by the program",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "5yCpSNKj9Q7wfdxRdsgE663fx2PMqxBz3qXRhCs88w5sHpTYndCAPfjQdKJpiBHAxZXxfPZCWmft4y9AV9ZEz9Ez",
+      "slot": "59",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S2 proof of possession enforced by the program",
+      "mode": "real",
+      "label": "cancel enrollment",
+      "signature": "2joZacHfXVWhddevwRf6Q9YDrZFr4FDnACGeur28QnQNbfqHpMBk3wjaLofysgFDdAWHh7CTcVz9duG9kndCyAY9",
+      "slot": "61",
+      "bytes": 270,
+      "computeUnits": "7599",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "create counter",
+      "signature": "5jLAnGP64iHkf12z2TXunUF7K6bsAVZJ1d485mdRwi6xUCiMytpH44h7qRHYup6S3jZtDgnpkMCJLHuszdkT3sCo",
+      "slot": "62",
+      "bytes": 270,
+      "computeUnits": "7077",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "create stage",
+      "signature": "3V8tdmiWtyA28efH3wj1SLkimTHHzp8dj47qBEACCuXQgo5hLr622QbqCHHBosPG95BfccqNtsDu1BJ3K7V5tSKu",
+      "slot": "63",
+      "bytes": 270,
+      "computeUnits": "28767",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "2DfE3p1fqv8ikn84S2Ua69AWfQHY5wVa9pDUSnAJhRNWv6f4LAK51ShSzde2UtUMsjXgX5PnCjFQv4eN8vyg4gXP",
+      "slot": "64",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "5PLgjMLtbAts2rCX8NU5LepaYBFix9bmnGpXeP5RFYDoVvdEEbtsvgomN25sNatanNQWJnP6vPjJNybdMxsUkwP6",
+      "slot": "65",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "3NUuNVdrcR7UXNh9vNVVqfnRrv4pS88acbHdJ5nLHNGK2FZ58c5isZJdAy9znKkb5AdMhkyc8zqypt75RDc3QRTi",
+      "slot": "66",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "5MuGbyeUucYCQUr5RzgP11BCeg8jrt6oTuqTmJFqif9mRWEqw7Pycub3Cccanm1Ejj4B8C9Bf4k6mYGa1yVDEzpK",
+      "slot": "67",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "increment",
+      "signature": "3UkxLRAZtFvhE4qyMW1RooNA161VL8q4YrLvuUrLgLAxsyUgwwFvPFo1nRuGGa2vMeucnoNxmnHgThPPcSCo415a",
+      "slot": "68",
+      "bytes": 376,
+      "computeUnits": "910283",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "5fniC3RdjGD7AyXqo1pYvs1JMcohtW34Q12f1BxcPgkUqoQMP6so2t11hJaDxd78hJJZD9R55uGtz77YLQm6ga2A",
+      "slot": "69",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "5ToDWN6dy8EoUrKEZ9h5nUTdKnGeSfbwmChcbXCgsr1MMCJx1FxvWUuKVCbNrjGMWeKavVvUZcuUgZjL5BsfYz17",
+      "slot": "70",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "FskxCfQ3c9k51N232TcpusjLJGLu3GpyKfd88yjfkzdEh88CXsewbXw7UQQGTvjJ2KSiaQhar57Qqq1BbEuTsqh",
+      "slot": "71",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "2mFKJP9fc4MNSkA73pGHLXfWbryhSqiV2YXqQyD31rVAb3sT512jW7gMyufhhv6neF6KTiVqFmcwgSPN3vYmkycf",
+      "slot": "72",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "increment",
+      "signature": "3miX7vCfr6sMGjeHpw97KYojz7bVa5LHTJVHoxeGvH9EYJe9gYys9J8DwVHVYSuxab5Qb7Gn7DiFDqfLaLZbNroP",
+      "slot": "73",
+      "bytes": 376,
+      "computeUnits": "910341",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "27UBdnYMPWBGmCpYpn4Y8qbCar8WtaD6GWxiR4t5qwfVTib1zG6rCVb3qLWNWS3gKMRx4TXaSRQ4j6tm1K9wMyF2",
+      "slot": "74",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "5VFiWubKVt9KcdUeG2XSRAcV4nVY26LaWr2JutzqYmdmikfQGSjrupjaVtXNceATNwn2QKKYF5GzUvpWr8gqMkYs",
+      "slot": "75",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "3dcKoESUrTKuAD3ov6JMXovGTsahdZGdgvGZFhpNhgrLKVhbP7onLjcd8pn27S84uUtbQLMxFgNCgak2SeLPxAvg",
+      "slot": "76",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "5yueU7X3sRLK9UxjR6xQeEiwpAfmiECtd37nKomzp1sPPJNEcC39GQVkD5wa1DyCrdu1zXoVb2GZTxjsv4cj86Ln",
+      "slot": "77",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "increment",
+      "signature": "2G2hbLFSECKStEFiRt2d3FHyJcN2mdNTbLsjKdk2SjpHUTLLKm9pKSZnhcMZAaxAAFyo3NnQKUU3qaZG9L7NANuM",
+      "slot": "78",
+      "bytes": 376,
+      "computeUnits": "910577",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "4HgVKeSoNyLWMEFRfyRPS3K6GtWi6wHbiRT9VMhZNuCEwLXeWpvVLZeDoCUUT56pVthbkZbL9RUAMjoHrWsDRF7t",
+      "slot": "79",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "3ccHENYpywZuMGNtpYeRngJKrPaY5oybBcQVNWiaW1M9nDixSZ523ibcPu463N5z7Ej1T4pw2zTdtW4U1EoSCFk6",
+      "slot": "80",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "NJtR4EuEpjvpjiW5nKXXjNXnhVqYF9UXkeiHEqQK2pBTJsC8FKH7S5RZvttUF1DPaBSCuS1uMs85hV5N2FyGXGD",
+      "slot": "81",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "46evpxUDtKdAgapGjitMVg1WM51AZXhPz3141tVc24mNyyEtoUet9aKgqf3gdz18TF5XTc85iNYtioNxTie13JJZ",
+      "slot": "82",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "increment",
+      "signature": "381VQ8VT2CpG54mUwffXhTdmNMvLWRzhcckC51qnLvgXyTnd7PsNUAsa2qYbB2UvvMD6JHamCDUVpEJcV2yfpMQF",
+      "slot": "83",
+      "bytes": 376,
+      "computeUnits": "910396",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "4FaFbhGMsKhfVyRA3gkoepgddHTGJfDropD3dG1jceZ9qmXMbZFfkWKKwMACjXNTDLQ6Gw8sHju4hLfKTZ5u67xo",
+      "slot": "84",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "NeK8Znr5sa5j92VBEcNEC4Sqq3Zxi8GvSy8oe44zzejSM7bUsthgg8rkasqMxGruUEE9zzzanLDQuxhB9jQ6nrg",
+      "slot": "85",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "2Zaa8DkW27U8cyKNX7Vs9CaLJNQVZFsZv4jBUpSfekuS7KSvHcmrooyuHrRRtcV1PSbvkzY1w6uqdbrsWSr9JcaK",
+      "slot": "86",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "4LC6ctnUWWLCtN8v39khg2pX842fvchEZdDgGtjApB5tTZUdGhi5PPHiVjnnbpcCrTik4bK5Rb3iGwBZM3s8ftjq",
+      "slot": "87",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "increment",
+      "signature": "62Z5k8YWxmVrp2ex9bZBbL7nLWm5A92GpnJWmMDULiGSaGtbhbDJkdsEHKYUZzBoPBuTx656u89Mj31vZbAfCwYo",
+      "slot": "88",
+      "bytes": 376,
+      "computeUnits": "910415",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "53i9pXxZ5qU9WBPFVuPMDNSFBaXKPCS3k7vfVfoC6dZ2MXPWQSSRx1VrpuovWJeoWC6eAkq2gkFNH3L6a8zBkeey",
+      "slot": "89",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "2gZsW2Zc25K7JehYL3qxP1Umq9zbGZTEkbEjT8HX4y4vHPDSb7bFuBCoAsPC8MBBtzf26FLZtWqzwHDb2MuR97nx",
+      "slot": "90",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "5zAgZ4wo7iJm8uh5vrftp5G7KQyTmkj3TGD7s524mSBpiN9DndicLCiSVJ8rcyteqpYmv8Kv1dXhaCG9toPpEDoo",
+      "slot": "91",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "4Npvp4vVbtU1X8mVXth22dV9pJRFGW7gWP9fNBqVHTFAaj2LMMdxgDS7Xpn3PWi3rVqcUvT4v1XXvmzwXekuxCGc",
+      "slot": "92",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "increment",
+      "signature": "61Cf8F5BsLgf6PGTPraX9zjy8DX9hLwqcogT1mzuNCqHpFdt2PbddYp55Uh8uqcNkCD3c4RX5r625TFMrRdyLoTp",
+      "slot": "93",
+      "bytes": 376,
+      "computeUnits": "910270",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "2hFhdkmAoK8VWtddA6jDY2bi4voSLFuKBQnG2qDmQnr2bij64od2gjjCzR8Gypzg66DvcDJH5So67iyymugN8fz5",
+      "slot": "94",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "5TyKcaxzuojrCZjfbiN91VMiWS1rPdEd7sarhGVsVXRiywDd4Vq5fQeiuuQG2pWe6pLZVu5GhjgB6M1tGTGiN2je",
+      "slot": "95",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "56HLTaL7TizvSuMvQnuPfTLjLaQP2MJAzugv9cSirED7iVZUfrXjK47ySGk2J37z9qVUNkqwW1wTrBu2NeLxrByr",
+      "slot": "96",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "9rZHabaVbqrQtuhuY7DouEwJukFHTXCrcqGnN9LZPe2N6KWVnBHAno3hHjsF54iHmQsPrZTZqAsQRpfVcY5AwH2",
+      "slot": "97",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "increment",
+      "signature": "2oV3mjs7DTG9C6R2orsSD92WPSaGaJD3TztTqEXZHZ3GsZCbBsoqGj6jJ7eZSQDfvWJhTLPPHXcokBx91hwAdweU",
+      "slot": "98",
+      "bytes": 376,
+      "computeUnits": "910311",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "4mNY4Y6BuekvGE87MRARoGU814r6zbLJHqUkQgkqwtqW6hFLNCPMhgZ5i2rNbXer26ikzkdrP9BRWfMojo8kaPAv",
+      "slot": "99",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "5sjezPdP7U2T74sK9ZYT1ZsQHwxGzZcWNQ7UV4JShjZQTfAEzwL3jxKoWJwfmARKgikHF5DMc3fFXKtnaoZzoiRP",
+      "slot": "100",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "4UUNkeEKrpNXySnhGcjTHmk25JRG4v7mc2m3evQ44uCTaFeNYmJGDzCsHPJvD9U7yy3h1Mph4vKQ5ZrgXniY6ZXi",
+      "slot": "101",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "5TsR3zUUQpSP2do1Ghej38h7UDYArPu6iQPUXSEE3VRk9QUAmJVAtM67YcCMCqjSKMdJYuVinhsMPJF4LrrzBEWe",
+      "slot": "102",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "increment",
+      "signature": "iTZ7WqfDfB6GtHbWdqH1v2Pwoh6fLiqiZBSmZsubrw16jH8iXh5NKt9yNEh59R8yReLkztFaijQZyJU56Yb881o",
+      "slot": "103",
+      "bytes": 376,
+      "computeUnits": "910416",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "2YA23bUthcraceLgfVyHh7GBmdEunGwoZFqx5ckkqoTbQjdmmMTbz1d9iQ4oigSLatJGU1GC4Gm7u3ZZArZVBvoW",
+      "slot": "104",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "eGNXN8skLo4ttt5ViCW469hPYaUGSu9cGATMNtHvYCLCkPuXjPhAVcKkMXT8AfRZpgXhWT1Ba8SKCY85Ah62J9T",
+      "slot": "105",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "3mkqvhNRdiX7Lxjn4mMAJJCEcPLWLK9sB5BY3Zu3REUickMHWP48ZTQ7x76t4ruH52Q5h6XgL6V5DUsP23UvfujT",
+      "slot": "106",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "67AiVeAvBKpFrvJNXSQ4veBLtZQcRqBSi9JEnqg8qxrrhvixT9xdS8XgAHnVvHXdFsiJk8iFen38XcnzsxKnLzAq",
+      "slot": "107",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "increment",
+      "signature": "5kxx85qR2YCanjdYuYijYqNez82dzKt6bYACvzPJYfLMkAF5k2veWfN56Ktz5n32WZenyD8Gb7thFMa6u9JJSz2n",
+      "slot": "108",
+      "bytes": 376,
+      "computeUnits": "910409",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "4SSFUCxt3bA7CVAEYS7sFdyqJGjdncR3F2mjtWdBRFof4L7UqeL7nkvFotNLvxesUQKHMmqCXf5ga8ZXnTR1am8X",
+      "slot": "109",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "47B7VcYXJkRyU2r3xZRME7LyVLh5qCoDzXjnGbQTqRHMfP4JxYLDKYBeyH78cJQB35PjMq26Yo41pQpQo59TuWL",
+      "slot": "110",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "3ezyvGTh8G6exakYh9oaMEdVNGXcQXAMNvJ1BCzU5fVTSUTfstcDbbmVz3GRrvPzkPAAJQeGLh2ALo7rCeD3V7G5",
+      "slot": "111",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "47aTnXirSpnnkPsWUJ52Pi2odsfHaRqHdH3VVmzjJ5FcZGK6B4PUUYKKdy1chNk1x19hyJbNknQGJsHaVZSmoX6W",
+      "slot": "112",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S3 counter and repeated increments",
+      "mode": "real",
+      "label": "increment",
+      "signature": "65cYt7S32Y6pAFmM8a3BV2YnU9PFaCFamFKGNpdyxYquqQV8jtV9jmfApTPQ3hiffbsXw3iEEHCrnHcBUpoEsKNV",
+      "slot": "113",
+      "bytes": 376,
+      "computeUnits": "910424",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "create stage",
+      "signature": "3nMjw2UaCTKVM1kDWt6wxRxRFafMmWcgTB2eBKg312rv1e6jWWeJKsANzmhgGumgsMEK5yFD2LSdBF4fN6nxM55U",
+      "slot": "115",
+      "bytes": 270,
+      "computeUnits": "27267",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "4TSuj9VXbnqQ9mAVFGFerkjVReHKquAqcawhxXyizMEx7LhEZCV2c3fKtXLVn87y93QZbMerSN7vvsZYwt5MvtYH",
+      "slot": "116",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "4pc5vBLQ5DFtTzL48X4zveZCkspZZxe9Lo9uVPQXZc3YxBGrdi6S2wcrtX8ig6MyjM13CURb1kCzmGXykrBKzdB",
+      "slot": "117",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "2FMJEPEWSj9zmqNZieJ1YbrT18bdcUojDJHdfBwzjjvevgpmSg5pisdcDQk9PXRa58w9FgTE2wNyX4J8dmTMJRsg",
+      "slot": "118",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "inet6uwBcAeJy9ESwZSQumB6equHWy3TtBCRse1tcwZpf7RXZvcnXtoKG34DHjzmTbNjymccfGkvcLAgVQqNNDn",
+      "slot": "119",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "increment",
+      "signature": "5kmFgyf9uW9jZxHuN69uv9ACtJJPnuiUkXUKg6qAHGKPkRV6xttrEy7ptJTFe72g32PwQznp7YjBne1KKepXSiSt",
+      "slot": "120",
+      "bytes": 376,
+      "computeUnits": "910539",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "create stage",
+      "signature": "37pjQgArTDoPxveXT3KELuSZsVoFYEvjgvDZ425jAe4Rrg6wBM87oGLsQyqb8TbwiFcKUeMazgc15mUuRfmZt3N9",
+      "slot": "115",
+      "bytes": 270,
+      "computeUnits": "30267",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "2pQ2ckNvmWMedRonCUprcai1e4EQoD6R9dajUYbHUZEvH3XwMaBYndWYn6bzFH9MdqRvYyaSUvzyk6rF3E9Bxoma",
+      "slot": "116",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "3E33PJY8zh5jCVKNGHCe2ZQ6AESJyxjVW7EgAPRVegf2zCpNcFJwCrBUQMJh6wsdFjYS5jPZQESP7fLRK3bUtTcF",
+      "slot": "117",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "PVsHZTXBkYteKym1uWpFNANpFWe353LtsvFWqAoaUF5dCycRmnPhN1TXj7XvovHamyMrZ5UbdNeJzrkWBd3eDgN",
+      "slot": "118",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "FHj8AVm9Y7xG5irGo2AEEBg9C9f3dzuCYWkSwwmhQAcmmcpUxEP1JTKC7M5iAayDR3mKtRDvxtE6wvv8JJHP8rT",
+      "slot": "119",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "c9RhbajLQaW5XAg5hGk13693cv8K1mEouMNqMx1DvWtLddpNATbpHARAqkvxmKiFokrBWiWVuvZjRoVZoPZy4jS",
+      "slot": "121",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "56V6TFvX1eYFtarzADByq9rMZ8SRvZGooPU3SsieX9UQByS6UvF2eH2NQqBt48av7nJNLZ4FxAxeRKpY5oN1Dyoz",
+      "slot": "122",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "2FSH4296zE7gak98FH395iLuXu5FamDnWNR26L5jBc6Mcm6v45f8mWUrTZncpxiAPtfYWcbMSChhEfnz6BdnRu3t",
+      "slot": "123",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "4Qh8egXN5EYP3kCg9D4Vrn3jTT2UdoiaaRS9gM4nczJsLXXUPfne7FyducKCsAy3XWJHVrXXGFNjSaRtXDj3CN9d",
+      "slot": "124",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "increment",
+      "signature": "4QUC2N2CECcQy4TmN8bsXtd9w5oKhJDPssN7dWUoFVMzb73d9iT88QMQUHWSJFVtxFftoYgG4Zs9ipZY1PLwGtWo",
+      "slot": "125",
+      "bytes": 376,
+      "computeUnits": "910441",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "4LLtiNZ2Gs3f21fMYHFxhypjsK11ry7vJBKyA1BmxD7NcasFxSuv72jUmSMci2UETw8DgeV8TWt11mZpLAP3KNaj",
+      "slot": "121",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "2tCLjkJUGJfaPVNWg3nD7MeM48qswCnHRY1cuQavCwqs5qSTTigUDuM6zc31KvbVX6VrALzNv62rnYfwzS6pmKfp",
+      "slot": "122",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "XMNYSSg6FgH4yJkKiZdTPhUmPArGo3azBSkpZYv7ANC826rE5qFV6FdyiP35HrSXCJXGynJRQeuAPB6xNcivP7W",
+      "slot": "123",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "4RTYnYEsaGVCnNFT5qc69wzTvNrPpdk2ZJirBGNgqv3Uu4WtaNFhTt6fwGdgM2asEcYgZHUdZmdHuDBbTPFpCez2",
+      "slot": "124",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "4haRUK1FB8bKVJAeP6R8zioBKiK5z4GLQe6v3KgvPbJwSoUiAYutnKUv7J8wUvjqx66XdHr1wf6Vz4V9dtzy5eL9",
+      "slot": "126",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "5q48Rt1uqKehuBuettGgKSucQJvbouaLvo1EjcNAdHD1GrYutZqK8pWFaf4DD5CUgE8qiSX6Gmo3v27oUvqM4Kgo",
+      "slot": "127",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "632pp65BFaBaUT6mqWFiKSEvtAavoryPqYtqsYiGBGFFJYxNzYSqcvLsJh5UJriqWyhoGTZwSvw71Vts2pjHovbt",
+      "slot": "128",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "4B9Kh3XKjjVgg7EhL3xk11PrmMXFuVy2QseF9oweTyeDQGJM6JQxUhR4VXf1qEhof3FhGQmeJpbFogEKjkjVp2u2",
+      "slot": "129",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "increment",
+      "signature": "4BQYMxtKkJSUuHPMPhaD3itMRbqo7PfWyp1kuEuMjPwXBGKxXGe4HYz4fMHD9YHo3m91DBpgb96Cx9P7p8btAUEs",
+      "slot": "130",
+      "bytes": 376,
+      "computeUnits": "910255",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "4TLxyAZZqNPU9g3XQbkm2GAStz9i6qzrfxbn3JwjT2miNM1jkMBBSFDpAy3DFenUo9dLBwefuD13WroeUdeCNCT8",
+      "slot": "126",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "3umAKiw3eUFZ28hyBqZoys6Lsgr3w8wfvRemr6k9ywqGSxkHNguPEbaDgmYxzPQ4TSp1yg2L7rUrVkoduBChbm3t",
+      "slot": "127",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "5YnvpwdmX5U2GmB7AnNuEwBKjrq4yRGpzpsFRgypMz35pZBPH3eFSsxXRD452rYYbPQMzUL8FSNYKHfjWHwZQ7dw",
+      "slot": "128",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "5qrSeNGbUSKiFjmEuKWbgYFCZPvCyUnDg7pujgRoNqggxaXHHwEL8LrzHrRZkBXzQ6N6LjUJWg7C8mNETTvfQVRC",
+      "slot": "129",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "5EwGavtTu5kVJh7dPx9wfruNiFhL7vTYsScuHutyBpoa1tmQZ7Qeskk1C6qeNKVuYDiJUhNQaY8WfTWn1a9rEc8i",
+      "slot": "131",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "4tWBfgCpNtpyHBspi4ccVTRiMHrbM469xYrvG1CRR7sfkG6oigZHyj73yPPQRBTsdpcLB8SjZ71ZEBz3tyK3XBA2",
+      "slot": "132",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "5WgPoeakmXawxhRUaVw6fuwetoVBGydNpfcCija43jbqYbXR2nvSEqZ3CJvj8s61fW8R4T92EFtJ2ot95ALjGoBo",
+      "slot": "133",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "4h3WrEjV1dAvZJ5CozKuiYA1gcda2ejqES5Bnq6omyu4mPyYy7dNJj7U6ch6JfSGGJUsEmtEZTf82d6dhZmKMbZy",
+      "slot": "134",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "5ZFLjdK1FrJgtcXC5DwkryFBGq5Xne3vrsa6qfazzLk75AaVRL6x82NRnbS3KPgQzi1QX9V3tBnwhu7ZveMQ2AqF",
+      "slot": "131",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "4ec4J1rWSPp3D1rNk5vACVYaWhgbxk9sBZrKpxmiEuvuyQfzhkVYbXBgSukWjyixvmme615r9GGivkT4rCe6YAFM",
+      "slot": "132",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "2aPkeUjsngSBWEAHcQy8Afkewius6ymXLLWPFUkhUTQz39fqUzsuxmSHiUnUDmLstMoEoacJitgvZp5RjM9TZsdt",
+      "slot": "133",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "2hC7hJ55Ce6se5ksZpQm9AJU8JwB9BKVsGXufrNi96WWcxLfGsvMsT2u9ZorFiWqb7JaZYLHdJWwk3WiY45cVYFw",
+      "slot": "134",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S4 concurrent clients and independent relayers",
+      "mode": "real",
+      "label": "increment",
+      "signature": "2JdBNNQX2wkXSWpwWMuKHC5fUcCeacTTYNpWpXaZr9WdjkGTQvvsfmqTZ1CEanwpc3PwSGdAX3NahbB7zNPTiAAt",
+      "slot": "135",
+      "bytes": 376,
+      "computeUnits": "910459",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "5gPqdaRLHqnJQPyj3XC1X8fZzTPaVUoYMjGiAN921F44g5qMyTLyk3reMSc7YYpxLHAdWvBuNL3SoUqdWembwpMQ",
+      "slot": "136",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "4hfKnGWrfLfTNnYVVpr8oWLGXF6vebG6MGGHoLZXyBDaVbKe4TKnqxDKNLsBAQXHWXcF23VBrpGdhpNXxFbh112B",
+      "slot": "137",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "2ZnHFFHJGWthSw7cjnoTyXLy3gaBTMEzQcQ8fBudEUkLKqsv9S1rZstkPz6UnuKn7u5vzBoLgnFhvUhamsSrGYYS",
+      "slot": "138",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "5i5A4eNsaSo1vySbwDX61dZ47ZbJh1yEom4u279fJGHbt77JGDzJzxtpiYmWZhV9FLiMdFVYa2JKx5Hy2jRqFQGq",
+      "slot": "139",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "mode": "real",
+      "label": "increment",
+      "signature": "shLjrtsCPXXHikQ1Trs1cGCnHqLJT81F4qtbvVyfo5ypgNYhWDQvzWpSkQN3tXGAkE2jdrVUq86TGEhQ79Cykeh",
+      "slot": "140",
+      "bytes": 376,
+      "computeUnits": "910463",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S7 expired authorization",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "5q2SgXNuTqxtzvUcGmXimLYK1NLE2yuLrsJBe3UZ8U3i3PCqVQuQ4GedawgEusWbFdLjojB5eeP2b7LfYnZKX1C2",
+      "slot": "156",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S7 expired authorization",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "zpCTPajy9Nq3xtE77U9LRvR86WiEvoL5yAznokzNywC1iTPpqE4xbfbpSSZKMfBGVRkjWQLYAQ8B5pkYMCA2Ap9",
+      "slot": "157",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S7 expired authorization",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "4XMSNog6PQSdCrnU9AqgXpPhAtWsQynKagp9S1gSLmRdRYUYeesvgEqPbZhkzF8S8ynG8wENjoVzCGZvE8ei16VL",
+      "slot": "158",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S7 expired authorization",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "2iv4ZPZp8u7K2FhRRHUGKf9EE4jU5jwXjEW3u65QwEbPPG6ys5D4maXEpMvLL5hUEmvjpk3FzdpuUcZo1jKZ5Vy4",
+      "slot": "159",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S8 invalid ML-DSA signature",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "27qcUAE3HKWepmb1eZyuzpAnptUiC6hTCXEj3oKMmMqTZ4yWRQLgvtDYiNQAfkfFcYYjXNmNFfxreDsCzD7ec6Uu",
+      "slot": "218",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S8 invalid ML-DSA signature",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "3n6xjUGnpqEFsuiSTceWDUVo3swLewroUTn52KTwZevp7EkYiNrh8Fts35Up2mDFBDRsXDovpVnkTYHwtkUVZDLr",
+      "slot": "219",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S8 invalid ML-DSA signature",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "2dwaoP6Yb7kJ3gi4nC3aZ7ABsdpgrG5zxJaUvxAvgPTo8xqXDvCR7ufiZc7C66sup2ovecqXwekEHtRPjStQQkNQ",
+      "slot": "220",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S8 invalid ML-DSA signature",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "51m4ej8WkfVMreT6EydYJyPV568xA4rEW35VRckJ2SfnCTFfuShpNyGqrG4g91T8QEqK9gWDzUTsaer6h2MzW9gs",
+      "slot": "221",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S9 interrupted uploads and recovery",
+      "mode": "client-interruption",
+      "label": "precompute derive 22-36 finalize",
+      "signature": "4ZuXvtyQzX7jPgVNJp2Z6pzFhCQDd6ybAKPtDpqLoeT6NQo4PLuKo9G2MFnbXivY3ELVoJX5FNX4WfhztdDnGeMk",
+      "slot": "229",
+      "bytes": 322,
+      "computeUnits": "1046331",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S9 interrupted uploads and recovery",
+      "mode": "client-interruption",
+      "label": "stage fragment 1/4",
+      "signature": "Zvidhi4rVJfPikPy541y4BAgS9jYWQVAG5ajsdvnBYHN4PWgh8vuNAHGG3VHw1jdxfU428AYteCsTSjiMM71JB4",
+      "slot": "230",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S9 interrupted uploads and recovery",
+      "mode": "client-interruption",
+      "label": "stage fragment 2/4",
+      "signature": "2hX3mARdRBLdyPWN52xJkEDnrHukafSNuWHcAUc5fuXxgswBCjcGMu9PWEeFaTwhXXvnYRmGYwF3y9V5N2wgBVjR",
+      "slot": "231",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S9 interrupted uploads and recovery",
+      "mode": "client-interruption",
+      "label": "stage fragment 3/4",
+      "signature": "48K4rkqtvJY36esNkGmSNBgJLkhAsfXdbfxfFX1QMAipHRksTDtUUqdevFWfToNxfqY9r9hRqNU6N3HSiKzkk5ij",
+      "slot": "232",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S9 interrupted uploads and recovery",
+      "mode": "client-interruption",
+      "label": "stage fragment 4/4",
+      "signature": "2QKBK8YnPjmJnBvGnccr7Urhqxi84mnQgepJaqcrHk7Phv8v3yhdqfy8LSaveL4JTs9vS2jVkL98YSZbqQhL7X55",
+      "slot": "233",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S9 interrupted uploads and recovery",
+      "mode": "client-interruption",
+      "label": "activate (proof of possession)",
+      "signature": "3VjahQbwLbbB4hV7Q8o8zo4YzB8vwjTfcRjT8N6jy8qXzSbdzuH6AWfZd2QkZb9s537EbBgRdUdcHQ12XGNpi8kU",
+      "slot": "234",
+      "bytes": 343,
+      "computeUnits": "908554",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S9 interrupted uploads and recovery",
+      "mode": "client-interruption",
+      "label": "stage fragment 3/4",
+      "signature": "2aQBt5f34PhQov4B2PPEF7Na1sqgKyjPhoyjhmceaKs3Cki3wJpLKYxRTQwbHCWrSrqmFHFMt1HBYPcycvNr34nh",
+      "slot": "238",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S9 interrupted uploads and recovery",
+      "mode": "client-interruption",
+      "label": "stage fragment 4/4",
+      "signature": "J8adfGXd2ei3tLQUH5oRV55uJMmWzcdsE13mwA6TL9UUBLRST2X4HmzXV9iUi885Dfzc53umhSPZvAou9QX2FfD",
+      "slot": "239",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S9 interrupted uploads and recovery",
+      "mode": "client-interruption",
+      "label": "increment",
+      "signature": "56weMSURzjKpGuUPk3SL3AaXwNQ3DEcwspuasRUaePnZS4D44YjRF9aPPMQ9ZvmQMwuwJCYMKaD1ywMU8vqxz33u",
+      "slot": "240",
+      "bytes": 376,
+      "computeUnits": "910330",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S10 ambiguous transaction reconciliation",
+      "mode": "injected-fault",
+      "label": "increment",
+      "signature": "2a3XtWYV6Htz7BnrJqdAU8prh92KUym9NEPSxQiozdxvyAADKyjCXcdJLc1WPvV9aq4K98LWMq2pknQ1nDGbdp93",
+      "slot": "250",
+      "bytes": 376,
+      "computeUnits": "910546",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S10 ambiguous transaction reconciliation",
+      "mode": "injected-fault",
+      "label": "stage fragment 1/4",
+      "signature": "4zykeiK41i1fzNT988eQbq1u96edpHquNsiN4wui9e9NCjJfCztFaCPTFEs1Hqrj1ujj3pJMEWGMGcUMR7hVt9p4",
+      "slot": "255",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S10 ambiguous transaction reconciliation",
+      "mode": "injected-fault",
+      "label": "stage fragment 2/4",
+      "signature": "3aCiwtZtFRPrKMCkEwv5xEqtDT9o2mTd4AUNzYGVS77q3F6FieVcdj7QFvJiDg4wN9ee8hST86bQ7sZnVpRMrLWW",
+      "slot": "256",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S10 ambiguous transaction reconciliation",
+      "mode": "injected-fault",
+      "label": "stage fragment 3/4",
+      "signature": "5P4dKnSwaR21evMAvkUxjJE8e78mGbfjL2rSUAHUofYKHf4kAsJRf2hqn7ufHd1zrteQa5xjJMF4gvDVZgTZnwBj",
+      "slot": "257",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S10 ambiguous transaction reconciliation",
+      "mode": "injected-fault",
+      "label": "stage fragment 4/4",
+      "signature": "31STCHFD9mmX4sfCV3vnARfyNFGxoRVjNMyWiEsM3uq82yNkuXVs5oyNx59MqzAQB4LUBV2857ahZeX7TFSZJQ1B",
+      "slot": "258",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S10 ambiguous transaction reconciliation",
+      "mode": "injected-fault",
+      "label": "increment",
+      "signature": "46hogZBsRqdEhXSPyULp1Eps2ZkpghrmfeV5v7CiAZASzVhHY8f1Ajz1cVY2exrVGy8PziHrNiwkQEaNjZSHvEL4",
+      "slot": "259",
+      "bytes": 376,
+      "computeUnits": "910482",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S10 ambiguous transaction reconciliation",
+      "mode": "injected-fault",
+      "label": "stage fragment 1/4",
+      "signature": "rpkV3AT6j1xiuEUjSC389hJVn411ivBSgGf8FfRWDBmqVdEoca6zQjwveoVphvTjCNJF5xjNePYoAY7tygJnsv7",
+      "slot": "260",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S10 ambiguous transaction reconciliation",
+      "mode": "injected-fault",
+      "label": "stage fragment 2/4",
+      "signature": "4woTzdeVvNN14nx9NfXnv9ubMBRb3ZenDbm5kQSgasGx2UAzXf986obbSTdPrW533HFQm31mS1zdVicDXgkpcgeV",
+      "slot": "261",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S10 ambiguous transaction reconciliation",
+      "mode": "injected-fault",
+      "label": "stage fragment 3/4",
+      "signature": "5DCACte83GrioxvmLDTYa5dBvLiXbe1KwV16H2ZXtJdrahBkoPVq6235FAxn89iyuQmLexjqUBoX4kQ4eNCp9KCk",
+      "slot": "262",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S10 ambiguous transaction reconciliation",
+      "mode": "injected-fault",
+      "label": "stage fragment 4/4",
+      "signature": "LbojVKWdhqEfJEbKh3iQpVFkippbDNZriTZQswKfesWSxMD69deGXCSmYEF68EexTnU5eq6BveHRgzN1YXqZY6E",
+      "slot": "263",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S10 ambiguous transaction reconciliation",
+      "mode": "injected-fault",
+      "label": "increment",
+      "signature": "2crBgiNJNo9R4ZUrwJMoqNgLbB8oQKCD8aLpDKs3cYYnqCf56FywhVvHt5pK7sBXpNxzrxzuRNfSU3Dus4QMS79P",
+      "slot": "415",
+      "bytes": 376,
+      "computeUnits": "910359",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S10 ambiguous transaction reconciliation",
+      "mode": "injected-fault",
+      "label": "stage fragment 1/4",
+      "signature": "5PbDuGao5b95esMArUwwPckKVgAd54S3PDPjbfg7bg4CxCXLKFNcDjnZ8yaNhrQXPMRnQzgazz9hBomckhADabhf",
+      "slot": "416",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S10 ambiguous transaction reconciliation",
+      "mode": "injected-fault",
+      "label": "stage fragment 2/4",
+      "signature": "Lz5cRr8WveETqFhfaNRZvibdrMJ6fTirtjBUscgNyANx49cg3chpy55atHikwJtj8y7LsmocdrUMkvYEcXGBiSS",
+      "slot": "417",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S10 ambiguous transaction reconciliation",
+      "mode": "injected-fault",
+      "label": "stage fragment 3/4",
+      "signature": "5x3xUozKxcDRbBaD8PxUyVyjvGDWeRSzPjnkUNKaK6U2JaYFekoWoozVgtm5bj7riMtcrdUesqEPJjsFG6Ryx7BP",
+      "slot": "418",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S10 ambiguous transaction reconciliation",
+      "mode": "injected-fault",
+      "label": "stage fragment 4/4",
+      "signature": "5H3EtAvmarWLtp6qEABhr88xmkCWGEXenhhhYP9iJraJVXLwBFTbvxxtHqDXgfYUu1ZsdP2tSgpZV2xEoyjxgEQv",
+      "slot": "419",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S10 ambiguous transaction reconciliation",
+      "mode": "injected-fault",
+      "label": "increment",
+      "signature": "3bzRCnQmbBiotjgZPCh3csjAgXQq5XVQWUcoY2ZbBASzZ6axD9ayMStNuTSajoJ8ZCAERS61THBRSiEuYRC9qWCS",
+      "slot": "420",
+      "bytes": 376,
+      "computeUnits": "910276",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S11 revocation and terminal state",
+      "mode": "real",
+      "label": "stage fragment 1/4",
+      "signature": "k6V7zdgCYPuUb7gppGYME4Hiih2DUmNLsSaH4kbY7mNmxQw3cnECWY5tRZKTRsBemRuFqKwFjNutu2MKhk6cEM7",
+      "slot": "429",
+      "bytes": 1199,
+      "computeUnits": "4112",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S11 revocation and terminal state",
+      "mode": "real",
+      "label": "stage fragment 2/4",
+      "signature": "BLRSLRgTPjayoxgbvBaEndYBjhUXkD3aSgVfeSbVH38XDiYH8VgCjWNWsd7M6yCRVANwaiq3nfXdBdLhV1SLY1i",
+      "slot": "430",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S11 revocation and terminal state",
+      "mode": "real",
+      "label": "stage fragment 3/4",
+      "signature": "51UWPUS6W6AZuy48rJzad6PwHgGtp21J2Wn8Qiou8YKHjts1593pGDZBuHVWbYue24CSgoTto9fMCSr1hzrG3Zwi",
+      "slot": "431",
+      "bytes": 1199,
+      "computeUnits": "4084",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S11 revocation and terminal state",
+      "mode": "real",
+      "label": "stage fragment 4/4",
+      "signature": "2E7QhzXi4MRu1mYPFrt3qD65XVnWin8nXz32pHJWgaAUfnf9TicwVMJkttLAwj6c8Nq6frpkpvEuY9ckPHrUsN9k",
+      "slot": "432",
+      "bytes": 736,
+      "computeUnits": "4082",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S11 revocation and terminal state",
+      "mode": "real",
+      "label": "revoke",
+      "signature": "nPdfsHzyZZMqzWwggQzrsCwVUaBXmABmeU8mRq9zYQZ4RuxSpZc2kEQNygV5eZXv1SkcQL9XciTPnAdxACa1fzM",
+      "slot": "433",
+      "bytes": 343,
+      "computeUnits": "908660",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S12 rent recovery and account lifecycle",
+      "mode": "real",
+      "label": "close revoked key material",
+      "signature": "2KKp1CRrK9epbUJ8c7NgaVNrziLtCr5jhMWh74Cvg75Zznaxpi4caQeKnV5cJfEwi75wkTBEGWs7AQYTtQuDrQMZ",
+      "slot": "435",
+      "bytes": 270,
+      "computeUnits": "7554",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S12 rent recovery and account lifecycle",
+      "mode": "real",
+      "label": "close stage",
+      "signature": "3cyno1qJ8GQhyuJ3KrEWcA2W5oZEKZPe9Sk2NFCDEEWEy8YXxPX7LqWgZcgdyd5shMDRmRBSPLMsDqWZT5ApA66y",
+      "slot": "436",
+      "bytes": 204,
+      "computeUnits": "1942",
+      "feeLamports": "5000"
+    },
+    {
+      "scenario": "S12 rent recovery and account lifecycle",
+      "mode": "real",
+      "label": "close stage",
+      "signature": "2HWTiG8EWYgvBRgdNn5Q8M87oLVXvfuqTUPXdVkeLxdhAu84ry5QALEiC3KrDZ2h2MTgTzat4MvUhoqFMRkK2JR6",
+      "slot": "437",
+      "bytes": 204,
+      "computeUnits": "1942",
+      "feeLamports": "5000"
+    }
+  ],
+  "raw": [
+    {
+      "scenario": "S2 proof of possession enforced by the program",
+      "result": {
+        "label": "raw activation with the foreign-key proof",
+        "signature": "5i3qmHSXkG22yyKH8ZbG6JxbYdwxEvv5ap7FvGaku8kEc91q1fe8sqmP8fYTNnCdubqX9LrmJxWnYqAS8RToLYJx",
+        "slot": "60",
+        "bytes": 343,
+        "error": {
+          "code": "INVALID_SIGNATURE",
+          "programErrorCode": 65,
+          "instructionIndex": 1,
+          "description": "instruction 1: custom error 65"
+        },
+        "computeUnits": "908450",
+        "feeLamports": "5000"
+      }
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "result": {
+        "label": "raw create stage",
+        "signature": "2PuiHMgqhF712Czg5x4duxxnJTriqvSVrZJPgdNTEyJWhT2Z42cREMA4toUupZf2jhqSz5aPMUjq25ZMZo5qKMiR",
+        "slot": "142",
+        "bytes": 270,
+        "error": null,
+        "computeUnits": "25767",
+        "feeLamports": "5000"
+      }
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "result": {
+        "label": "raw replay fragment 1/4 (old nonce)",
+        "signature": "2F3wAMENE233UdwZmDJXSQLJLZgbTUYiqLc9qPsvDZ4GMnU5vg8frGKPMsNmjAagFd9PEBiunFBix4kYM118SESm",
+        "slot": "143",
+        "bytes": 1199,
+        "error": null,
+        "computeUnits": "4112",
+        "feeLamports": "5000"
+      }
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "result": {
+        "label": "raw replay fragment 2/4 (old nonce)",
+        "signature": "4bvo31eLtRcnVGT7LjmjkeLqcgbFQPrDMdXPTDGudYxnbcse1RwUau9aJzewjsWiKhb22F2tkdq6vm9C87NhKjHM",
+        "slot": "144",
+        "bytes": 1199,
+        "error": null,
+        "computeUnits": "4084",
+        "feeLamports": "5000"
+      }
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "result": {
+        "label": "raw replay fragment 3/4 (old nonce)",
+        "signature": "62ZodzE8a55GsUFcrgAdwGh4SeRkGHhGQKUGeC4wsGPRw674Q2Fc4NQwZ6Ad5sB8tD3gC7Dzb2dttTQaW64xPZPC",
+        "slot": "145",
+        "bytes": 1199,
+        "error": null,
+        "computeUnits": "4084",
+        "feeLamports": "5000"
+      }
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "result": {
+        "label": "raw replay fragment 4/4 (old nonce)",
+        "signature": "3ea8ViHfXFHpmXtdLgpVFn3idn7JeyLA7GKJQfA3tksaqXN8b93QpsdGPNLeKRtjzjTsUt7SmQUQdLBBTyxRZWJz",
+        "slot": "146",
+        "bytes": 736,
+        "error": null,
+        "computeUnits": "4082",
+        "feeLamports": "5000"
+      }
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "result": {
+        "label": "raw increment replaying the accepted authorization",
+        "signature": "484Rma1PcduUbAVTgw6oh8QRRUnysyp9wqh6Pv4gUWBujrRdPyy7objX2hXvfBTGpDZ7WDn2aex44sEWNo75M94Y",
+        "slot": "147",
+        "bytes": 376,
+        "error": {
+          "code": "NONCE_MISMATCH",
+          "programErrorCode": 103,
+          "instructionIndex": 1,
+          "description": "instruction 1: custom error 103"
+        },
+        "computeUnits": "7760",
+        "feeLamports": "5000"
+      }
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "result": {
+        "label": "raw stage reset",
+        "signature": "4AbDAvfTiXWmioaWTSoVn3Vn6BmCzLEwNbUvnbjLvaSsxQ5HiLMmJSwcHybkTCRXb95Bs8qwMsPp69ePaUntv4pR",
+        "slot": "148",
+        "bytes": 204,
+        "error": null,
+        "computeUnits": "1942",
+        "feeLamports": "5000"
+      }
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "result": {
+        "label": "raw stage reset",
+        "signature": "4ZcfuMh86LtxEQue2kaJi56w3RXDJ2jhY95UuWDY3eXmXv1EyMkPAVqcnY1xN4c8hid3pxBUnjraE9eMVJu36kBJ",
+        "slot": "149",
+        "bytes": 270,
+        "error": null,
+        "computeUnits": "25767",
+        "feeLamports": "5000"
+      }
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "result": {
+        "label": "raw rebound fragment 1/4",
+        "signature": "5bjWvNRLXLniEe2QrEwQ3WTezgiKZQnHkwrZbP2Zie1F6HosoCEgmX9CuAmz1Rw4M7zmsZQEdJhGG25B9yVXot2F",
+        "slot": "150",
+        "bytes": 1199,
+        "error": null,
+        "computeUnits": "4112",
+        "feeLamports": "5000"
+      }
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "result": {
+        "label": "raw rebound fragment 2/4",
+        "signature": "5JKGRqTa2Px67zw7G9DgR8TkbA8jvxdidKFPqvJmiUFePY4gNHzfdcc76QuhQuT4zk4tQdxEoHZ5AKQouxZboKwz",
+        "slot": "151",
+        "bytes": 1199,
+        "error": null,
+        "computeUnits": "4084",
+        "feeLamports": "5000"
+      }
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "result": {
+        "label": "raw rebound fragment 3/4",
+        "signature": "3p8w9VUaZ1yJEUjFrnmSd8URNSJX1KWg6puYjGt2NV25YUETHK7MwwxwrhF6GiXcRLhteyRzqTY7AgUtQTUTvhoz",
+        "slot": "152",
+        "bytes": 1199,
+        "error": null,
+        "computeUnits": "4084",
+        "feeLamports": "5000"
+      }
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "result": {
+        "label": "raw rebound fragment 4/4",
+        "signature": "3P7vkpEJ8KceykhpCk5GhGHrfsJErCfoaFShwhLRtQT6qPjPMd4ua1bXYcR3FcYZTMAd2oT7taCFXaTRaFFUWzvA",
+        "slot": "153",
+        "bytes": 736,
+        "error": null,
+        "computeUnits": "4082",
+        "feeLamports": "5000"
+      }
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "result": {
+        "label": "raw increment with the old signature under the current nonce",
+        "signature": "qpJyu6NazRZc3yVxYX6a9gYQXZw8xHFKQxE1eFL5osj9C61FZmodaKMETmzqJ6eG6xFgqsMb4z3jiXYg65LqWcP",
+        "slot": "154",
+        "bytes": 376,
+        "error": {
+          "code": "INVALID_SIGNATURE",
+          "programErrorCode": 65,
+          "instructionIndex": 1,
+          "description": "instruction 1: custom error 65"
+        },
+        "computeUnits": "910308",
+        "feeLamports": "5000"
+      }
+    },
+    {
+      "scenario": "S6 replay rejection",
+      "result": {
+        "label": "raw close stage",
+        "signature": "3TrtkRiYpoBYi9vEd5K2azATMEUbkcgcqVJb4NDh9vCSP1iRt7YgY1QbJMauNRsGPCjPsGAHNd7CEQWbT2rByKFT",
+        "slot": "155",
+        "bytes": 204,
+        "error": null,
+        "computeUnits": "1942",
+        "feeLamports": "5000"
+      }
+    },
+    {
+      "scenario": "S7 expired authorization",
+      "result": {
+        "label": "raw increment after expiry",
+        "signature": "47ddc2oBcisdCBCkQB4tjuZNquUo59fHUNbQkqKRyQy8JkAvBYEmiCoEDChSqUvvWCuXSACraXQFYK7QK9FDVN6S",
+        "slot": "217",
+        "bytes": 376,
+        "error": {
+          "code": "EXPIRED",
+          "programErrorCode": 104,
+          "instructionIndex": 1,
+          "description": "instruction 1: custom error 104"
+        },
+        "computeUnits": "7885",
+        "feeLamports": "5000"
+      }
+    },
+    {
+      "scenario": "S8 invalid ML-DSA signature",
+      "result": {
+        "label": "raw increment with the corrupted signature",
+        "signature": "3NKLq8ubP6cADGfP1mLW6SFrBHkq4EWgHrBp5e9PkBKYifvhrLbWkLhoeLzsNjJxh32ttgbJLXvZGVxuQA8Atz2i",
+        "slot": "222",
+        "bytes": 376,
+        "error": {
+          "code": "INVALID_SIGNATURE",
+          "programErrorCode": 65,
+          "instructionIndex": 1,
+          "description": "instruction 1: custom error 65"
+        },
+        "computeUnits": "910180",
+        "feeLamports": "5000"
+      }
+    },
+    {
+      "scenario": "S11 revocation and terminal state",
+      "result": {
+        "label": "raw increment staged before the revocation",
+        "signature": "B4imz8asKTiXg5VdZm76JLT4Y99uNZ66nNAaQ9b3wynP9CvF721Hq3MyrbEn1CdiH4RRX7wKrazD9QvfvbuWVDY",
+        "slot": "434",
+        "bytes": 376,
+        "error": {
+          "code": "INVALID_STATE",
+          "programErrorCode": 101,
+          "instructionIndex": 1,
+          "description": "instruction 1: custom error 101"
+        },
+        "computeUnits": "2264",
+        "feeLamports": "5000"
+      }
+    }
+  ]
+}

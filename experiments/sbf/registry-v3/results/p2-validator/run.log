@@ -1,0 +1,6 @@
+deploy m55-sbpf-v1 (registry-reference.so): exit 1
+deploy m55-sbpf-v2 (registry-candidate.so): exit 1
+SIMD-0500 enforced: both legacy binaries rejected
+closed the 2 buffers left by the rejected deployments: 5moA5BeBQqx5dx4p6PQLn91KEMAfTpaG4dCujFE22QLw ChLrz5MAx6SoWcQDmjujgPvKDpJJvJPMbDNEogfsv3CD
+deploy registry-v3 (registry-v3-localnet.so): exit 0
+local validator evidence complete
