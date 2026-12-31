@@ -20,7 +20,7 @@ doctest = false
 solqrypt-core.workspace = true
 solqrypt-runtime = { path = "../runtime" }
 zeroize.workspace = true
-napi = { version = "=3.16.3", default-features = false, features = ["napi8"] }
+napi = { version = "=3.17.0", default-features = false, features = ["napi8"] }
 napi-derive = "=3.7.2"
 
 [build-dependencies]
