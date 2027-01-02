@@ -2,14 +2,14 @@
 
 TypeScript SDK for SolQrypt, an experimental post-quantum security toolkit for Solana.
 
-> **Status: experimental. Public developer preview.** This package has
+> **Status: experimental. Private Preview 2 preparation.** This package has
 > not been independently security-audited and is not FIPS validated or certified. It does
 > **not** currently protect Solana wallets, accounts or transactions against quantum
-> attacks: Solana transactions are still authorized with Ed25519 signatures.
+> attacks. Native transaction and consensus integration is outside the accepted scope.
 
 The SDK contains no cryptographic implementation. All cryptography runs in the Rust core,
 which is reached through a WebAssembly module (shipped in this package) or through a Node.js
-native addon (**not** shipped in this package). Supported algorithms: ML-KEM-768, ML-DSA-65
+native addon (**not** shipped in this package). Supported algorithms: ML-KEM-768, ML-DSA-44, ML-DSA-65
 and all 12 SLH-DSA variants, plus Keystore v1.
 
 ## Entry points
@@ -28,15 +28,16 @@ The declarations do not need the DOM library or the Node.js type definitions.
 
 ## Installation
 
-For a published preview, install the exact preview version:
+Preview 2 is not published. Only after separately authorized publication, install
+the exact preview version:
 
-    npm install @solqrypt/sdk@0.1.0-preview.1
+    npm install @solqrypt/sdk@0.1.0-preview.2
 
 The public preview distribution declares the two matching native platform packages
 as pinned optional dependencies. Supported hosts can install their native package
 automatically. To install only the SDK and its WebAssembly runtime:
 
-    npm install --omit=optional @solqrypt/sdk@0.1.0-preview.1
+    npm install --omit=optional @solqrypt/sdk@0.1.0-preview.2
 
 The commands above require the preview to be available from the npm registry.
 For offline evaluation, use the reviewed local tarballs instead. Private local

@@ -3,7 +3,7 @@
 use core::fmt;
 
 use solqrypt_backend_fips203::MlKem768PrivateKey;
-use solqrypt_backend_fips204::MlDsa65PrivateKey;
+use solqrypt_backend_fips204::{MlDsa44PrivateKey, MlDsa65PrivateKey};
 use solqrypt_backend_fips205::{
     SlhDsaSha2_128fPrivateKey, SlhDsaSha2_128sPrivateKey, SlhDsaSha2_192fPrivateKey,
     SlhDsaSha2_192sPrivateKey, SlhDsaSha2_256fPrivateKey, SlhDsaSha2_256sPrivateKey,
@@ -16,11 +16,12 @@ use crate::error::{ErrorCode, Result, RuntimeError};
 
 /// The concrete private key behind a handle.
 ///
-/// The ML-DSA-65 key is boxed because it is stored inline and is about 17 KiB,
+/// The ML-DSA keys are boxed because their expanded representations are large,
 /// which would otherwise be copied each time a handle is moved. Dropping the
 /// box drops, and therefore wipes, the key before the memory is released.
 pub(crate) enum KeyMaterial {
     MlDsa65(Box<MlDsa65PrivateKey>),
+    MlDsa44(Box<MlDsa44PrivateKey>),
     MlKem768(MlKem768PrivateKey),
     SlhDsaSha2_128s(SlhDsaSha2_128sPrivateKey),
     SlhDsaShake128s(SlhDsaShake128sPrivateKey),

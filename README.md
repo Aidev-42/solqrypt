@@ -2,9 +2,9 @@
 
 An open-source post-quantum security toolkit for the Solana ecosystem.
 
-> **Status: experimental developer preview (0.1.0-preview.1).**
+> **Status: experimental private Preview 2 preparation (0.1.0-preview.2).**
 > Not independently security-audited.
-> SolQrypt performs real ML-DSA-65 and SLH-DSA (all 12 FIPS 205 variants) signing
+> SolQrypt performs real ML-DSA-44, ML-DSA-65 and SLH-DSA (all 12 FIPS 205 variants) signing
 > and ML-KEM-768 key encapsulation through established libraries, from Rust, from
 > Node.js (native addon) and from browsers (WebAssembly). The algorithms follow
 > FIPS 203, FIPS 204 and FIPS 205, but SolQrypt is **not FIPS validated or
@@ -28,6 +28,13 @@ terminal journal records were corrected. The M6 source has not been exercised
 on public Devnet. M6.3 demonstrated the private installed-package workflow on WSL2 with Node-native and WASM-on-Node, including the registry lifecycle on two disposable local validators. M6.6 subsequently accepted runtime validation, offline preview packaging and local integration on Linux and Windows. Publication requires separate authorization. HOLD DEVNET remains active. Earlier A9 full-suite
 exceptions remain open. No result here establishes production readiness.
 
+## Private Preview 2 candidate
+
+M8.9 accepted ML-DSA-44 and the other 14 algorithms in the private Linux and Windows
+native/WASM developer kit. Preview 2 is a new versioned source candidate: fresh
+builds and installed-consumer acceptance are pending. See [Preview 2 validation](docs/preview2-validation.md).
+HOLD DEVNET and HOLD PUBLICATION remain active.
+
 ## Project vision
 
 SolQrypt aims to give developers tools to integrate, test and evaluate
@@ -42,7 +49,7 @@ financial functionality.
 - Interfaces for keys, signatures, key encapsulation, serialization and errors.
 - A wiping, redacted container for secret bytes (Rust).
 - Recorded Solana runtime limits that constrain post-quantum designs.
-- ML-DSA-65 (FIPS 204), ML-KEM-768 (FIPS 203) and all 12 SLH-DSA (FIPS 205) variants,
+- ML-DSA-44 and ML-DSA-65 (FIPS 204), ML-KEM-768 (FIPS 203) and all 12 SLH-DSA (FIPS 205) variants,
   each with a linked backend, and the Keystore v1 format.
 - A shared Rust runtime with two bindings: a Node.js native addon and WebAssembly.
   See [docs/runtimes.md](docs/runtimes.md).
@@ -60,6 +67,7 @@ financial functionality.
 | Algorithm identifier | Standard | Purpose           | Implemented |
 | -------------------- | -------- | ----------------- | ----------- |
 | ML-DSA-65            | FIPS 204 | Signature         | Yes         |
+| ML-DSA-44            | FIPS 204 | Signature         | Yes         |
 | SLH-DSA-SHA2-128s    | FIPS 205 | Signature         | Yes         |
 | SLH-DSA-SHAKE-128s   | FIPS 205 | Signature         | Yes         |
 | SLH-DSA-SHA2-128f    | FIPS 205 | Signature         | Yes         |
@@ -87,7 +95,7 @@ bytes (`-256f`), see [docs/architecture.md](docs/architecture.md).
  solqrypt-cli ───────┐
  solqrypt-solana ────┤
                      ▼
-              solqrypt-core ◀── backend-fips204 (ML-DSA-65)
+              solqrypt-core ◀── backend-fips204 (ML-DSA-44/65)
                      ▲          backend-fips205 (12 SLH-DSA variants)
                      │          backend-fips203 (ML-KEM-768)
                      │          keystore (Keystore v1)
@@ -119,7 +127,7 @@ See [docs/architecture.md](docs/architecture.md),
 | Path                          | Contents                                            |
 | ----------------------------- | --------------------------------------------------- |
 | `packages/core`               | `solqrypt-core`: identifiers and interfaces         |
-| `packages/backend-fips204`    | ML-DSA-65 backend (FIPS 204)                        |
+| `packages/backend-fips204`    | ML-DSA-44/65 backend (FIPS 204)                     |
 | `packages/backend-fips203`    | ML-KEM-768 backend (FIPS 203)                       |
 | `packages/backend-fips205`    | SLH-DSA backend, 12 variants (FIPS 205)             |
 | `packages/keystore`           | Keystore v1: Argon2id and AES-256-GCM               |
@@ -219,17 +227,17 @@ Later items are proposals, each subject to approval.
 | 1         | Foundation and repository architecture                                                      | Delivered                                       |
 | 2         | Cross-platform SDK: Node.js native addon and WebAssembly; ML-DSA-65 and ML-KEM-768 backends | Delivered                                       |
 | 3         | SLH-DSA: all 12 variants in the Rust backend, TypeScript SDK and CLI (ML-KEM is in M2)      | Implemented (M3.3)                              |
-| 4         | TypeScript bindings to the Rust core                                                        | Implemented in M2; npm publication pending      |
+| 4         | TypeScript bindings to the Rust core                                                        | Implemented in M2; Preview 1 released           |
 | 5         | On-chain verification research on local validator and Devnet                                | Experimental registry; Rev8 native Alpha closed |
 | 6         | Local evidence hardening and developer preview                                              | M6.6 local acceptance complete                  |
-| 7         | Public developer preview release                                                            | In preparation; publication not authorized      |
+| 7         | Public developer preview release                                                            | Preview 1 released; Preview 2 private           |
 
 Milestone 4 ("TypeScript bindings to the Rust core") has no separate scope definition
 in this repository beyond that roadmap line. Its binding work was implemented as part of
 Milestone 2: the Node.js native addon and the WebAssembly module over the shared Rust
 runtime, and the `@solqrypt/sdk/node` and `@solqrypt/sdk/wasm` entry points
 (see [ADR 0006](docs/adr/0006-runtimes.md) and [docs/runtimes.md](docs/runtimes.md)).
-What is not done: the public preview has not been published to npm, and no Milestone 4
+What is not done: Preview 2 has not been published to npm, and no Milestone 4
 acceptance criteria are recorded. The row is therefore marked as implemented in
 Milestone 2, with the open items above, rather than as a separately delivered milestone.
 
@@ -263,8 +271,9 @@ or certification. The Rust tests are split into `test-fast` and `test-crypto` in
 because the SLH-DSA tests are very slow without compiler optimizations; see
 [docs/runtimes.md](docs/runtimes.md).
 
-ML-DSA-44 is not implemented. Independent security review has not
-happened.
+ML-DSA-44 was not implemented in the public preview described above. The private
+M8.9 developer kit adds it and passed local runtime acceptance. Preview 2 must
+be rebuilt and revalidated. Independent security review has not happened.
 
 The results of later milestones are recorded in [docs/runtimes.md](docs/runtimes.md) (package
 layout and native platform packages, Milestone 4.1) and in
@@ -274,8 +283,8 @@ layout and native platform packages, Milestone 4.1) and in
 ## Security disclaimer
 
 SolQrypt is experimental software with no independent security audit. Using post-quantum algorithms in an application does **not**
-make a Solana account, wallet or transaction quantum-resistant: transactions
-are still authorized with Ed25519 signatures. The native addon's integrity check does not make
+make a Solana account, wallet or transaction quantum-resistant. Native Solana
+transaction and consensus integration is outside the accepted scope. The native addon's integrity check does not make
 loading native code safe against an attacker who can change the SDK, the process or the host. See
 [SECURITY.md](SECURITY.md).
 

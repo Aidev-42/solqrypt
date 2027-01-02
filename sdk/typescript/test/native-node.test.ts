@@ -21,7 +21,7 @@ const EMPTY = new Uint8Array();
 const SLOW_TEST_TIMEOUT_MS = 120_000;
 const PASSWORD = text('a native test password that is long enough');
 
-// Every registry entry is linked: ML-DSA-65, ML-KEM-768 and the 12 SLH-DSA variants.
+// Every registry entry is linked: ML-DSA-65, ML-DSA-44, ML-KEM-768 and the 12 SLH-DSA variants.
 const LINKED_ALGORITHMS = Object.keys(ALGORITHMS) as AlgorithmName[];
 const SLH_DSA_ALGORITHMS = LINKED_ALGORITHMS.filter(
   (name) => ALGORITHMS[name].standard === 'FIPS 205',
@@ -86,14 +86,14 @@ describe('native addon surface', () => {
     expect(addon.nativeVersion()).toBe(sdk.version);
   });
 
-  it('links exactly all 14 implemented algorithms', () => {
+  it('links exactly all 15 implemented algorithms', () => {
     const linked = addon
       .capabilities()
       .filter((capability) => capability.linked)
       .map((capability) => capability.algorithm);
 
     expect(linked.sort()).toEqual([...LINKED_ALGORITHMS].sort());
-    expect(addon.capabilities().map((capability) => capability.algorithm)).toHaveLength(14);
+    expect(addon.capabilities().map((capability) => capability.algorithm)).toHaveLength(15);
   });
 
   it(

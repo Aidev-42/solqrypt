@@ -1,7 +1,7 @@
 [package]
 name = "solqrypt-wasm"
 description = "WebAssembly module for SolQrypt. A thin adapter over solqrypt-runtime; it contains no cryptographic logic."
-version = "0.1.0-preview.1"
+version = "0.1.0-preview.2"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true

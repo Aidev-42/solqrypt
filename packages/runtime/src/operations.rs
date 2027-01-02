@@ -3,7 +3,10 @@
 use solqrypt_backend_fips203::{
     MlKem768Backend, MlKem768Ciphertext, MlKem768PrivateKey, MlKem768PublicKey,
 };
-use solqrypt_backend_fips204::{MlDsa65, MlDsa65PrivateKey, MlDsa65PublicKey, MlDsa65Signature};
+use solqrypt_backend_fips204::{
+    MlDsa44, MlDsa44PrivateKey, MlDsa44PublicKey, MlDsa44Signature, MlDsa65, MlDsa65PrivateKey,
+    MlDsa65PublicKey, MlDsa65Signature,
+};
 use solqrypt_backend_fips205::{
     SlhDsaSha2_128f, SlhDsaSha2_128fPrivateKey, SlhDsaSha2_128fPublicKey, SlhDsaSha2_128fSignature,
     SlhDsaSha2_128s, SlhDsaSha2_128sPrivateKey, SlhDsaSha2_128sPublicKey, SlhDsaSha2_128sSignature,
@@ -87,6 +90,13 @@ pub fn generate_key_pair(algorithm: AlgorithmId) -> Result<(Vec<u8>, PrivateKeyH
                 PrivateKeyHandle::new(algorithm, KeyMaterial::MlDsa65(Box::new(private))),
             ))
         }
+        AlgorithmId::Signature(SignatureAlgorithm::MlDsa44) => {
+            let KeyPair { public, private } = MlDsa44::generate_keypair()?;
+            Ok((
+                public.as_bytes().to_vec(),
+                PrivateKeyHandle::new(algorithm, KeyMaterial::MlDsa44(Box::new(private))),
+            ))
+        }
         AlgorithmId::Signature(SignatureAlgorithm::SlhDsaSha2_128s) => {
             generate_slh_dsa_key_pair!(SlhDsaSha2_128s, SlhDsaSha2_128s, algorithm)
         }
@@ -147,6 +157,10 @@ pub fn sign(key: &PrivateKeyHandle, message: &[u8], context: &[u8]) -> Result<Ve
     match material {
         KeyMaterial::MlDsa65(private) => {
             let signature = MlDsa65::sign(private, message, context)?;
+            Ok(signature.as_bytes().to_vec())
+        }
+        KeyMaterial::MlDsa44(private) => {
+            let signature = MlDsa44::sign(private, message, context)?;
             Ok(signature.as_bytes().to_vec())
         }
         KeyMaterial::SlhDsaSha2_128s(private) => {
@@ -411,6 +425,11 @@ pub fn verify(
             let signature = MlDsa65Signature::decode(algorithm, signature)?;
             Ok(MlDsa65::verify(&public_key, message, context, &signature)?)
         }
+        AlgorithmId::Signature(SignatureAlgorithm::MlDsa44) => {
+            let public_key = MlDsa44PublicKey::decode(algorithm, public_key)?;
+            let signature = MlDsa44Signature::decode(algorithm, signature)?;
+            Ok(MlDsa44::verify(&public_key, message, context, &signature)?)
+        }
         AlgorithmId::Signature(
             SignatureAlgorithm::SlhDsaSha2_128s
             | SignatureAlgorithm::SlhDsaShake128s
@@ -473,6 +492,7 @@ pub fn decapsulate(key: &PrivateKeyHandle, ciphertext: &[u8]) -> Result<SharedSe
             Ok(SharedSecretHandle::new(secret))
         }
         KeyMaterial::MlDsa65(_)
+        | KeyMaterial::MlDsa44(_)
         | KeyMaterial::SlhDsaSha2_128s(_)
         | KeyMaterial::SlhDsaShake128s(_)
         | KeyMaterial::SlhDsaSha2_128f(_)
@@ -499,6 +519,7 @@ pub fn decapsulate(key: &PrivateKeyHandle, ciphertext: &[u8]) -> Result<SharedSe
 pub fn seal_private_key(key: &PrivateKeyHandle, password: &[u8]) -> Result<Vec<u8>> {
     let sealed = match key.material()? {
         KeyMaterial::MlDsa65(private) => keystore::seal_private_key(private.as_ref(), password),
+        KeyMaterial::MlDsa44(private) => keystore::seal_private_key(private.as_ref(), password),
         KeyMaterial::MlKem768(private) => keystore::seal_private_key(private, password),
         KeyMaterial::SlhDsaSha2_128s(private) => keystore::seal_private_key(private, password),
         KeyMaterial::SlhDsaShake128s(private) => keystore::seal_private_key(private, password),
@@ -532,6 +553,9 @@ pub fn open_private_key(encrypted: &[u8], password: &[u8]) -> Result<PrivateKeyH
     let material = match algorithm {
         AlgorithmId::Signature(SignatureAlgorithm::MlDsa65) => KeyMaterial::MlDsa65(Box::new(
             keystore::open_private_key::<MlDsa65PrivateKey>(encrypted, password)?,
+        )),
+        AlgorithmId::Signature(SignatureAlgorithm::MlDsa44) => KeyMaterial::MlDsa44(Box::new(
+            keystore::open_private_key::<MlDsa44PrivateKey>(encrypted, password)?,
         )),
         AlgorithmId::Kem(KemAlgorithm::MlKem768) => KeyMaterial::MlKem768(
             keystore::open_private_key::<MlKem768PrivateKey>(encrypted, password)?,

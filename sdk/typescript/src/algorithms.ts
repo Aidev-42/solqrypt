@@ -66,6 +66,7 @@ function kem(
 
 export const ALGORITHMS = Object.freeze({
   'ML-DSA-65': signature('FIPS 204', 1952, 4032, 3309),
+  'ML-DSA-44': signature('FIPS 204', 1312, 2560, 2420),
   'SLH-DSA-SHA2-128s': signature('FIPS 205', 32, 64, 7856),
   'SLH-DSA-SHAKE-128s': signature('FIPS 205', 32, 64, 7856),
   'SLH-DSA-SHA2-128f': signature('FIPS 205', 32, 64, 17088),

@@ -60,6 +60,7 @@ fn algorithm_names_are_parsed_exactly() {
 
     for name in [
         "ML-DSA-65",
+        "ML-DSA-44",
         "ML-KEM-768",
         "SLH-DSA-SHA2-128s",
         "SLH-DSA-SHAKE-128s",
@@ -76,7 +77,7 @@ fn algorithm_names_are_parsed_exactly() {
         "ml-dsa-65",
         "ML-DSA-65 ",
         "Ed25519",
-        "ML-DSA-44",
+        "ML-DSA-87",
         "__proto__",
     ] {
         assert_eq!(
@@ -102,6 +103,7 @@ fn capabilities_report_exactly_the_linked_backends() {
         let expected = matches!(
             capability.algorithm.name(),
             "ML-DSA-65"
+                | "ML-DSA-44"
                 | "ML-KEM-768"
                 | "SLH-DSA-SHA2-128s"
                 | "SLH-DSA-SHAKE-128s"
@@ -124,6 +126,7 @@ fn capabilities_report_exactly_the_linked_backends() {
 fn self_test_passes_for_all_linked_algorithms() -> TestResult {
     for name in [
         "ML-DSA-65",
+        "ML-DSA-44",
         "ML-KEM-768",
         "SLH-DSA-SHA2-128s",
         "SLH-DSA-SHAKE-128s",
@@ -141,6 +144,68 @@ fn self_test_passes_for_all_linked_algorithms() -> TestResult {
         self_test(algorithm(name))?;
     }
 
+    Ok(())
+}
+
+#[test]
+fn ml_dsa_44_round_trip_and_keystore_preserve_algorithm() -> TestResult {
+    let a44 = algorithm("ML-DSA-44");
+    let a65 = algorithm("ML-DSA-65");
+    let (public_key, mut key) = generate_key_pair(a44)?;
+    let message = b"ML-DSA-44 runtime conformance";
+    let context = b"local fixture";
+    assert_eq!(public_key.len(), 1312);
+    assert_eq!(key.algorithm(), a44);
+    let mut signature = sign(&key, message, context)?;
+    assert_eq!(signature.len(), 2420);
+    verify(a44, &public_key, message, &signature, context)?;
+    assert_eq!(
+        code(verify(a44, &public_key, message, &signature, b"other")),
+        ErrorCode::VerificationFailed
+    );
+    assert_eq!(
+        code(verify(a44, &public_key, b"other", &signature, context)),
+        ErrorCode::VerificationFailed
+    );
+    assert_eq!(
+        code(verify(a65, &public_key, message, &signature, context)),
+        ErrorCode::InvalidLength
+    );
+    assert_eq!(
+        code(verify(
+            a44,
+            &public_key,
+            message,
+            &signature[..2419],
+            context
+        )),
+        ErrorCode::InvalidLength
+    );
+    signature[0] ^= 1;
+    assert_eq!(
+        code(verify(a44, &public_key, message, &signature, context)),
+        ErrorCode::VerificationFailed
+    );
+    let sealed = seal_private_key(&key, PASSWORD)?;
+    assert_eq!(peek_keystore_algorithm(&sealed)?, a44);
+    key.destroy();
+    assert_eq!(
+        code(sign(&key, message, context)),
+        ErrorCode::HandleDestroyed
+    );
+    let mut reopened = open_private_key(&sealed, PASSWORD)?;
+    assert_eq!(reopened.algorithm(), a44);
+    let fresh = sign(&reopened, message, context)?;
+    verify(a44, &public_key, message, &fresh, context)?;
+    assert_eq!(
+        code(open_private_key(&sealed, b"wrong password")),
+        ErrorCode::KeystoreAuthenticationFailed
+    );
+    assert_eq!(
+        code(decapsulate(&reopened, &[])),
+        ErrorCode::AlgorithmMismatch
+    );
+    reopened.destroy();
     Ok(())
 }
 

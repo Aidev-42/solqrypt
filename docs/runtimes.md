@@ -1,9 +1,10 @@
 # Runtimes: Node.js and WebAssembly
 
-Status: experimental public developer preview preparation.
+Status: experimental private Preview 2 preparation.
 
 M6.6 accepted offline runtime and packaging validation for
-`0.1.0-preview.1`. Publication remains unauthorized.
+`0.1.0-preview.1`. The current `0.1.0-preview.2` candidate requires fresh
+builds and acceptance; its publication remains unauthorized.
 Historical results below refer to their named milestones and hosts.
 
 SolQrypt has not been independently security-audited.
@@ -42,7 +43,7 @@ with npm 11.21.3. Microsoft Edge was used for the final Windows
 browser checks. This does not establish support across every
 declared Node.js version, browser, bundler or operating system.
 
-The SDK and Registry preview version is `0.1.0-preview.1`.
+The SDK and Registry target version is `0.1.0-preview.2`.
 The public preview packaging command stages the exact optional
 native dependencies without modifying the source SDK manifest.
 Local test archives remain private and use local integrity manifests.
@@ -58,15 +59,16 @@ HOLD DEVNET remains active.
 `backend.capabilities()` reports, per algorithm, four nested levels:
 
 1. **known**: the algorithm has a registry entry;
-2. **implemented**: the SDK ships an implementation (ML-DSA-65, ML-KEM-768 and the 12 SLH-DSA variants of FIPS 205);
+2. **implemented**: the SDK ships an implementation (ML-DSA-44, ML-DSA-65, ML-KEM-768 and the 12 SLH-DSA variants of FIPS 205);
 3. **available**: the loaded artifact has a backend linked for it;
 4. **runtimeSupported**: a real round trip succeeded on this host (randomness,
    key generation, sign/verify or encapsulate/decapsulate). It is computed once
    and cached.
 
-All 14 registry entries are implemented. "Implemented" describes software support in
+Preview 1 implements 14 registry entries. M8.9 accepted private artifacts with
+ML-DSA-44 as a fifteenth entry. Fresh Preview 2 artifacts remain pending. "Implemented" describes software support in
 this repository; it is not a FIPS validation or certification. Algorithms outside the
-registry, such as ML-DSA-44, are not implemented, and asking for one fails with
+registry, such as ML-DSA-87, are not implemented, and asking for one fails with
 `UNKNOWN_ALGORITHM` or `ALGORITHM_NOT_IMPLEMENTED`; there is no fallback to another
 algorithm.
 
@@ -201,7 +203,7 @@ Only digests of shared secrets are compared.
 
 ## Package layout (Milestones 4.1.1, 4.1.2 and 4.1.3)
 
-`@solqrypt/sdk` has a public preview packaging workflow, but npm publication remains pending. Private test archives remain separate. Its package layout is:
+`@solqrypt/sdk` has a public preview packaging workflow, but Preview 2 npm publication remains pending. Private test archives remain separate. Its package layout is:
 
 | Subpath                     | Target                                                   | Notes                                                  |
 | --------------------------- | -------------------------------------------------------- | ------------------------------------------------------ |
@@ -421,7 +423,7 @@ Not verified: macOS, Windows CPU architectures other than x64, other Windows ver
 Windows machine (the Visual C++ runtime dependency of the addon is untested), Firefox, Safari, and
 loading `./wasm/module` through a bundler (the browser tests use a native import map).
 
-The historical packages described in this verification subsection were private and unpublished. M6.6 subsequently accepted public preview packaging offline; npm publication remains pending. This is not a security
+The historical packages described in this verification subsection were private and unpublished. M6.6 subsequently accepted public preview packaging offline; Preview 2 npm publication remains pending. This is not a security
 audit and not a FIPS validation or certification, and the project is not production-ready.
 
 #### Local review

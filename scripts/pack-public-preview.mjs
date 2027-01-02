@@ -31,7 +31,7 @@ import {
 import { packageArtifactProblems } from './check-package-artifacts.mjs';
 import { npmTarballName } from './private-test-pack.mjs';
 
-export const VERSION = '0.1.0-preview.1';
+export const VERSION = '0.1.0-preview.2';
 
 export function optionalNativeDependencies() {
   return Object.fromEntries(PLATFORM_TARGETS.map((target) => [target.packageName, VERSION]));

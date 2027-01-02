@@ -172,7 +172,7 @@ export function createPlatformPackage({
 
   const sdk = JSON.parse(readFileSync(join(root, 'sdk', 'typescript', 'package.json'), 'utf8'));
   const sdkVersion = readSdkVersion();
-  if (publicPreview && (sdkVersion !== '0.1.0-preview.1' || sdk.private !== false)) {
+  if (publicPreview && (sdkVersion !== '0.1.0-preview.2' || sdk.private !== false)) {
     throw new Error('public preview requires the approved public SDK candidate');
   }
   const { manifest: integrity, entry } = approvedEntry({

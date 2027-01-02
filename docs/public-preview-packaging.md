@@ -2,8 +2,9 @@
 
 ## Status
 
-SolQrypt version 0.1.0-preview.1 is an experimental
-developer preview candidate.
+SolQrypt version 0.1.0-preview.2 is an experimental
+developer preview source candidate; not published. Fresh version-matched
+builds and consumer validation are required. See [Preview 2 validation](preview2-validation.md).
 
 M6.6 Phase 1 runtime validation and Phase 2 offline npm
 packaging and consumer validation have been accepted within
@@ -35,7 +36,7 @@ Consumers must not compile native addons during installation.
 
 ## Packaging prerequisites
 
-Use the accepted release artifacts:
+Use freshly built, accepted artifacts of the exact target version (not the M8.9 binaries):
 
 - Compiled SDK and Registry TypeScript distribution files.
 - WebAssembly module and matching JavaScript glue.

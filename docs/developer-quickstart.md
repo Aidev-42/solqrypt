@@ -1,10 +1,11 @@
 # Developer Quick Start
 
-**Experimental public developer preview preparation.**
+**Experimental private Preview 2 preparation. HOLD PUBLICATION / HOLD DEVNET.**
 
-Version `0.1.0-preview.1` completed M6.6 offline runtime, packaging
-and local integration acceptance on Linux x64 glibc and Windows x64.
-The public npm release remains pending separate authorization.
+Version `0.1.0-preview.1` is the earlier public preview. M8.9 accepted the private
+Linux and Windows developer kit with ML-DSA-44. Version `0.1.0-preview.2` is a
+private source candidate pending fresh builds and acceptance. Its npm release
+requires separate authorization.
 
 Nothing here authorizes public network activity, public deployment
 or the use of real assets.
@@ -33,8 +34,8 @@ The public packaging workflow is documented in
 
 After authorized npm publication, the intended package versions are:
 
-- `@solqrypt/sdk@0.1.0-preview.1`
-- `@solqrypt/registry@0.1.0-preview.1`
+- `@solqrypt/sdk@0.1.0-preview.2`
+- `@solqrypt/registry@0.1.0-preview.2`
 
 The public SDK archive declares exactly pinned optional dependencies
 for its two native platform packages. Omitting optional dependencies

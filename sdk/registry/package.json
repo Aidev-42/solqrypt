@@ -1,6 +1,6 @@
 {
   "name": "@solqrypt/registry",
-  "version": "0.1.0-preview.1",
+  "version": "0.1.0-preview.2",
   "private": false,
   "description": "Experimental TypeScript client for the SolQrypt ML-DSA-65 key registry (M5.6). Local validator and Devnet only; Mainnet is rejected. ML-DSA operations are performed by @solqrypt/sdk; this package contains no cryptographic implementations.",
   "license": "MIT",
@@ -29,7 +29,7 @@
   },
   "dependencies": {
     "@solana/kit": "8.7.0",
-    "@solqrypt/sdk": "0.1.0-preview.1"
+    "@solqrypt/sdk": "0.1.0-preview.2"
   },
   "publishConfig": {
     "access": "public",

@@ -1,7 +1,7 @@
 # @solqrypt/registry (experimental)
 
 TypeScript client for the SolQrypt ML-DSA-65 key registry program (milestone M5.6, phases P3–P4).
-Experimental developer preview, version 0.1.0-preview.1.
+Experimental private Preview 2 preparation, version 0.1.0-preview.2. Not published.
 
 > **Status.** Experimental. Not independently security-audited, not formally verified,
 > not production ready. Supported client profiles: a local `solana-test-validator`
@@ -83,9 +83,9 @@ and [Registry API guide](../../docs/registry-api.md). The default development pa
 is offline SDK use, followed by a disposable local validator. M6.6 accepted
 offline installed-consumer validation using native and WASM-on-Node backends.
 
-For a published preview, install the exact Registry version:
+Only after separately authorized Preview 2 publication, install the exact Registry version:
 
-    npm install @solqrypt/registry@0.1.0-preview.1
+    npm install @solqrypt/registry@0.1.0-preview.2
 
 This command requires the preview to be available from the npm registry.
 Offline evaluation uses the reviewed local packages. Publication and network

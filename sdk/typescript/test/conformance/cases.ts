@@ -123,9 +123,9 @@ export const conformanceCases: readonly ConformanceCase[] = [
     name: 'unknown algorithm names are rejected',
     async run({ backend }) {
       await rejectsWith(
-        backend.signatureScheme('ML-DSA-44' as 'ML-DSA-65'),
+        backend.signatureScheme('ML-DSA-87' as 'ML-DSA-65'),
         'UNKNOWN_ALGORITHM',
-        'ML-DSA-44 is outside the registry',
+        'ML-DSA-87 is outside the registry',
       );
     },
   },
@@ -147,6 +147,52 @@ export const conformanceCases: readonly ConformanceCase[] = [
       check(pair.publicKey.bytes.constructor === Uint8Array, 'public key is a plain Uint8Array');
       await scheme.verify(pair.publicKey, MESSAGE, signature);
       pair.privateKey.destroy();
+    },
+  },
+  {
+    name: 'ML-DSA-44 signs, enforces context and restores a working keystore key',
+    async run({ backend }) {
+      const { scheme, pair } = await signatureKeys(backend, 'ML-DSA-44');
+      const context = text('ML-DSA-44 conformance');
+      try {
+        check(sameName(pair.publicKey.algorithm, 'ML-DSA-44'), 'public algorithm');
+        check(sameName(pair.privateKey.algorithm, 'ML-DSA-44'), 'private algorithm');
+        check(pair.publicKey.bytes.length === 1312, 'public key size');
+        const signature = await scheme.sign(pair.privateKey, MESSAGE, context);
+        check(signature.length === 2420, 'signature size');
+        await scheme.verify(pair.publicKey, MESSAGE, signature, context);
+        await rejectsWith(
+          scheme.verify(pair.publicKey, text('different message'), signature, context),
+          'VERIFICATION_FAILED',
+          'modified message',
+        );
+        await rejectsWith(
+          scheme.verify(pair.publicKey, MESSAGE, signature, text('other context')),
+          'VERIFICATION_FAILED',
+          'modified context',
+        );
+        await rejectsWith(
+          scheme.verify(pair.publicKey, MESSAGE, signature.slice(1), context),
+          'INVALID_LENGTH',
+          'short signature',
+        );
+        const sealed = await backend.keystore.seal(pair.privateKey, PASSWORD);
+        check(backend.keystore.peekAlgorithm(sealed) === 'ML-DSA-44', 'declared algorithm');
+        const restored = await backend.keystore.open(sealed, PASSWORD);
+        try {
+          check(restored.algorithm === 'ML-DSA-44', 'restored algorithm');
+          const fresh = await scheme.sign(
+            restored as PrivateKeyHandle<'ML-DSA-44'>,
+            MESSAGE,
+            context,
+          );
+          await scheme.verify(pair.publicKey, MESSAGE, fresh, context);
+        } finally {
+          restored.destroy();
+        }
+      } finally {
+        pair.privateKey.destroy();
+      }
     },
   },
   {
