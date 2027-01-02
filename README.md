@@ -127,7 +127,7 @@ See [docs/architecture.md](docs/architecture.md),
 | Path                          | Contents                                            |
 | ----------------------------- | --------------------------------------------------- |
 | `packages/core`               | `solqrypt-core`: identifiers and interfaces         |
-| `packages/backend-fips204`    | ML-DSA-44/65 backend (FIPS 204)                        |
+| `packages/backend-fips204`    | ML-DSA-44/65 backend (FIPS 204)                     |
 | `packages/backend-fips203`    | ML-KEM-768 backend (FIPS 203)                       |
 | `packages/backend-fips205`    | SLH-DSA backend, 12 variants (FIPS 205)             |
 | `packages/keystore`           | Keystore v1: Argon2id and AES-256-GCM               |
@@ -227,10 +227,10 @@ Later items are proposals, each subject to approval.
 | 1         | Foundation and repository architecture                                                      | Delivered                                       |
 | 2         | Cross-platform SDK: Node.js native addon and WebAssembly; ML-DSA-65 and ML-KEM-768 backends | Delivered                                       |
 | 3         | SLH-DSA: all 12 variants in the Rust backend, TypeScript SDK and CLI (ML-KEM is in M2)      | Implemented (M3.3)                              |
-| 4         | TypeScript bindings to the Rust core                                                        | Implemented in M2; Preview 1 released      |
+| 4         | TypeScript bindings to the Rust core                                                        | Implemented in M2; Preview 1 released           |
 | 5         | On-chain verification research on local validator and Devnet                                | Experimental registry; Rev8 native Alpha closed |
 | 6         | Local evidence hardening and developer preview                                              | M6.6 local acceptance complete                  |
-| 7         | Public developer preview release                                                            | Preview 1 released; Preview 2 private      |
+| 7         | Public developer preview release                                                            | Preview 1 released; Preview 2 private           |
 
 Milestone 4 ("TypeScript bindings to the Rust core") has no separate scope definition
 in this repository beyond that roadmap line. Its binding work was implemented as part of

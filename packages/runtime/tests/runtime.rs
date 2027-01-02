@@ -172,7 +172,13 @@ fn ml_dsa_44_round_trip_and_keystore_preserve_algorithm() -> TestResult {
         ErrorCode::InvalidLength
     );
     assert_eq!(
-        code(verify(a44, &public_key, message, &signature[..2419], context)),
+        code(verify(
+            a44,
+            &public_key,
+            message,
+            &signature[..2419],
+            context
+        )),
         ErrorCode::InvalidLength
     );
     signature[0] ^= 1;
@@ -183,7 +189,10 @@ fn ml_dsa_44_round_trip_and_keystore_preserve_algorithm() -> TestResult {
     let sealed = seal_private_key(&key, PASSWORD)?;
     assert_eq!(peek_keystore_algorithm(&sealed)?, a44);
     key.destroy();
-    assert_eq!(code(sign(&key, message, context)), ErrorCode::HandleDestroyed);
+    assert_eq!(
+        code(sign(&key, message, context)),
+        ErrorCode::HandleDestroyed
+    );
     let mut reopened = open_private_key(&sealed, PASSWORD)?;
     assert_eq!(reopened.algorithm(), a44);
     let fresh = sign(&reopened, message, context)?;
