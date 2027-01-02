@@ -31,7 +31,7 @@ describe('algorithm registry', () => {
     expect(actual).toEqual(fixture);
   });
 
-  it('lists the 14 algorithms in the order of the fixture', () => {
+  it('lists the 15 algorithms in the order of the fixture', () => {
     expect(Object.keys(ALGORITHMS)).toEqual(fixture.map((line) => line.split('\t')[0]));
   });
 

@@ -28,8 +28,8 @@ export interface AlgorithmCapability {
 }
 
 /**
- * Algorithms with a cryptographic backend in this version: all 14 registry entries
- * (ML-DSA-65, ML-KEM-768 and the 12 SLH-DSA variants). Implementation support is not
+ * Algorithms with a cryptographic backend in this version: all 15 registry entries
+ * (ML-DSA-65, ML-DSA-44, ML-KEM-768 and the 12 SLH-DSA variants). Implementation support is not
  * a FIPS validation or certification. It must equal what the Rust workspace links; a
  * test compares it with the loaded artifact.
  */

@@ -1,4 +1,7 @@
-//! FIPS 204 ML-DSA-65 cryptographic backend for SolQrypt.
+//! FIPS 204 ML-DSA-44 and ML-DSA-65 cryptographic backends for SolQrypt.
+
+mod ml_dsa_44;
+pub use ml_dsa_44::{MlDsa44, MlDsa44PrivateKey, MlDsa44PublicKey, MlDsa44Signature};
 
 use core::fmt;
 

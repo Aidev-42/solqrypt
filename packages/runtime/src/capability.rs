@@ -1,7 +1,7 @@
 //! What this build can do, and a check that it does it.
 
 use solqrypt_backend_fips203::MlKem768Backend;
-use solqrypt_backend_fips204::MlDsa65;
+use solqrypt_backend_fips204::{MlDsa44, MlDsa65};
 use solqrypt_backend_fips205::{
     SlhDsaSha2_128f, SlhDsaSha2_128s, SlhDsaSha2_192f, SlhDsaSha2_192s, SlhDsaSha2_256f,
     SlhDsaSha2_256s, SlhDsaShake128f, SlhDsaShake128s, SlhDsaShake192f, SlhDsaShake192s,
@@ -30,6 +30,7 @@ fn is_linked(algorithm: AlgorithmId) -> bool {
     match algorithm {
         AlgorithmId::Signature(signature) => {
             signature == <MlDsa65 as SignatureScheme>::ALGORITHM
+                || signature == <MlDsa44 as SignatureScheme>::ALGORITHM
                 || signature == <SlhDsaSha2_128s as SignatureScheme>::ALGORITHM
                 || signature == <SlhDsaShake128s as SignatureScheme>::ALGORITHM
                 || signature == <SlhDsaSha2_128f as SignatureScheme>::ALGORITHM

@@ -9,7 +9,7 @@ use std::{
 };
 
 use solqrypt_backend_fips203::MlKem768Backend;
-use solqrypt_backend_fips204::MlDsa65;
+use solqrypt_backend_fips204::{MlDsa44, MlDsa65};
 use solqrypt_backend_fips205::{
     SlhDsaSha2_128f, SlhDsaSha2_128s, SlhDsaSha2_192f, SlhDsaSha2_192s, SlhDsaSha2_256f,
     SlhDsaSha2_256s, SlhDsaShake128f, SlhDsaShake128s, SlhDsaShake192f, SlhDsaShake192s,
@@ -36,6 +36,7 @@ Commands:
 
 Supported key generation algorithms:
   ML-DSA-65
+  ML-DSA-44
   ML-KEM-768
   SLH-DSA-SHA2-128s  SLH-DSA-SHA2-128f  SLH-DSA-SHA2-192s  SLH-DSA-SHA2-192f
   SLH-DSA-SHA2-256s  SLH-DSA-SHA2-256f  SLH-DSA-SHAKE-128s SLH-DSA-SHAKE-128f
@@ -154,6 +155,7 @@ macro_rules! linked_signature_schemes {
 
 linked_signature_schemes!(
     MlDsa65,
+    MlDsa44,
     SlhDsaSha2_128s,
     SlhDsaShake128s,
     SlhDsaSha2_128f,
@@ -537,11 +539,11 @@ mod tests {
     fn reports_only_linked_backends_as_implemented() {
         let output = run(&["algorithms"]).unwrap();
 
-        // Every registry entry has a linked backend: ML-DSA-65, ML-KEM-768 and 12 SLH-DSA.
+        // Every registry entry has a linked backend: ML-DSA-65, ML-DSA-44, ML-KEM-768 and 12 SLH-DSA.
         let expected: Vec<(&str, &str)> = AlgorithmId::all()
             .map(|algorithm| (algorithm.name(), "yes"))
             .collect();
-        assert_eq!(expected.len(), 14);
+        assert_eq!(expected.len(), 15);
         assert_eq!(
             expected
                 .iter()
@@ -853,11 +855,11 @@ mod tests {
     }
 
     #[test]
-    fn reports_exactly_fourteen_algorithms_all_implemented() {
+    fn reports_exactly_fifteen_algorithms_all_implemented() {
         let output = run(&["algorithms"]).unwrap();
         let rows: Vec<&str> = output.lines().skip(1).collect();
 
-        assert_eq!(rows.len(), 14);
+        assert_eq!(rows.len(), 15);
         assert!(rows.iter().all(|row| row.ends_with("yes")));
     }
 
@@ -865,7 +867,7 @@ mod tests {
     fn keygen_accepts_every_signature_name_and_rejects_unknown_names() {
         // Only names are checked here: key generation itself needs a terminal for the
         // password prompt, so unknown names are the only inputs that return early.
-        for name in ["ML-DSA-44", "SLH-DSA-SHA2-128", "slh-dsa-sha2-128s", ""] {
+        for name in ["ML-DSA-87", "SLH-DSA-SHA2-128", "slh-dsa-sha2-128s", ""] {
             assert!(
                 matches!(
                     run(&["keygen", "--algorithm", name]),

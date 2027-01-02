@@ -84,7 +84,7 @@ export function npmTarballName(name, version) {
 export function privatePreviewMetadata(manifest) {
   if (
     manifest.name !== '@solqrypt/sdk' ||
-    manifest.version !== '0.1.0-preview.1' ||
+    manifest.version !== '0.1.0-preview.2' ||
     manifest.private !== false ||
     manifest.publishConfig?.access !== 'public' ||
     manifest.publishConfig?.tag !== 'preview' ||

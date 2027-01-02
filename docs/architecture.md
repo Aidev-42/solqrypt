@@ -96,7 +96,7 @@ and `fips205` crates (used for the check only; they are not dependencies).
 
 ## Open decisions
 
-- Whether to support ML-DSA-44 next to ML-DSA-65.
+- ML-DSA-44 alongside ML-DSA-65: private M8.1 source candidate, validation pending.
 - Seeded key generation for known-answer tests.
 - Documenting whether ML-DSA-65 signing is hedged or deterministic (the backend calls the
   `fips204` crate's default signing function; this document makes no claim about it).

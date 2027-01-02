@@ -61,7 +61,7 @@ describe('package surface', () => {
       expect(known).toContain(algorithm);
     }
     expect([...IMPLEMENTED_ALGORITHMS].sort()).toEqual([...known].sort());
-    expect(IMPLEMENTED_ALGORITHMS).toHaveLength(14);
+    expect(IMPLEMENTED_ALGORITHMS).toHaveLength(15);
     expect(known.filter((name) => name.startsWith('SLH-DSA-'))).toHaveLength(12);
   });
 

@@ -278,7 +278,7 @@ describe('package manifest', () => {
   it('declares the public preview policy and keeps the SDK ESM-only', () => {
     const manifest = readManifest(SDK_DIRECTORY);
     expect(manifest.private).toBe(false);
-    expect(manifest).toHaveProperty('version', '0.1.0-preview.1');
+    expect(manifest).toHaveProperty('version', '0.1.0-preview.2');
     expect(manifest).toHaveProperty('publishConfig', {
       access: 'public',
       tag: 'preview',
@@ -344,7 +344,7 @@ describe('packed files', () => {
     const readme = readFileSync(join(installed, 'README.md'), 'utf8')
       .replace(/\s+/g, ' ')
       .replace(/> /g, '');
-    expect(readme).toContain('Public developer preview');
+    expect(readme).toContain('Private Preview 2 preparation');
     expect(readme).toContain('not been independently security-audited');
     expect(readme).toContain('not FIPS validated or certified');
     expect(readme).toContain('**not** currently protect Solana wallets');

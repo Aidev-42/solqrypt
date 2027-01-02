@@ -84,12 +84,15 @@ pub enum SignatureAlgorithm {
     SlhDsaSha2_256f,
     /// SLH-DSA-SHAKE-256f (FIPS 205).
     SlhDsaShake256f,
+    /// ML-DSA-44 (FIPS 204).
+    MlDsa44,
 }
 
 impl SignatureAlgorithm {
     /// Every signature algorithm known to this version.
     pub const ALL: &'static [Self] = &[
         Self::MlDsa65,
+        Self::MlDsa44,
         Self::SlhDsaSha2_128s,
         Self::SlhDsaShake128s,
         Self::SlhDsaSha2_128f,
@@ -109,6 +112,7 @@ impl SignatureAlgorithm {
     pub const fn name(self) -> &'static str {
         match self {
             Self::MlDsa65 => "ML-DSA-65",
+            Self::MlDsa44 => "ML-DSA-44",
             Self::SlhDsaSha2_128s => "SLH-DSA-SHA2-128s",
             Self::SlhDsaShake128s => "SLH-DSA-SHAKE-128s",
             Self::SlhDsaSha2_128f => "SLH-DSA-SHA2-128f",
@@ -128,7 +132,7 @@ impl SignatureAlgorithm {
     #[must_use]
     pub const fn standard(self) -> Standard {
         match self {
-            Self::MlDsa65 => Standard::Fips204,
+            Self::MlDsa65 | Self::MlDsa44 => Standard::Fips204,
             Self::SlhDsaSha2_128s
             | Self::SlhDsaShake128s
             | Self::SlhDsaSha2_128f
@@ -152,6 +156,11 @@ impl SignatureAlgorithm {
                 public_key: 1952,
                 private_key: 4032,
                 signature: 3309,
+            },
+            Self::MlDsa44 => SignatureSizes {
+                public_key: 1312,
+                private_key: 2560,
+                signature: 2420,
             },
             Self::SlhDsaSha2_128s | Self::SlhDsaShake128s => SignatureSizes {
                 public_key: 32,
@@ -332,6 +341,7 @@ mod tests {
     #[test]
     fn standards_match_algorithm_families() {
         assert_eq!(SignatureAlgorithm::MlDsa65.standard(), Standard::Fips204);
+        assert_eq!(SignatureAlgorithm::MlDsa44.standard(), Standard::Fips204);
         assert_eq!(
             SignatureAlgorithm::SlhDsaSha2_128s.standard(),
             Standard::Fips205

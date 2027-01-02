@@ -1,6 +1,6 @@
 {
   "name": "@solqrypt/sdk",
-  "version": "0.1.0-preview.1",
+  "version": "0.1.0-preview.2",
   "private": false,
   "description": "TypeScript SDK for SolQrypt. Cryptography is performed by the Rust core, reached through a Node.js native addon or WebAssembly; this package contains no cryptographic implementations.",
   "license": "MIT",
